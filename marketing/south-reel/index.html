@@ -1,0 +1,285 @@
+<title>South Reel Preview</title>
+<meta name="claude:search" content="A vertical video preview player for a short property reel about Dubai's growth moving south. Press play to watch an animated 9:16 mock-up with word-by-word captions, chapter titles, big stat call-outs and a branded end card, while the shooting script follows along beside it. Load a recorded take to see the captions and graphics play over real footage. Also called a storyboard animatic, reel planner or teleprompter script.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a production tool for a marketing team, calm and exact
+   IDEA an editing suite monitor: the phone-shaped reel on the left, the shooting script running beside it like a cue sheet
+   PICTURE the 9:16 player itself, playing the animatic or the person's own footage under live captions and graphics
+   COLOUR studio near-black ground, Botany green #283718 for the end card and active cue, warm gold #E2B865 for caption emphasis, hologram blue on the table
+   TYPE Cormorant Garamond for chapter titles (echoes the Botany wordmark) + Poppins for captions, stats and UI
+   LAYOUT laptop: player column left (sticky), cue sheet right; phone: title, player, controls, then cue sheet */
+:root{color-scheme:dark;--bg:#0c0d0a;--panel:#15171263;--panel2:#171a14;--line:#2b3025;--ink:#eef0ea;--mut:#9da592;--green:#283718;--sage:#7d9068;--gold:#E2B865;--holo:#9fd8ff}
+*{box-sizing:border-box;min-width:0}
+html,body{background:var(--bg);color:var(--ink)}
+body{font:15px/1.5 Poppins,system-ui,sans-serif;overflow-x:clip;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding-block:clamp(18px,3vw,36px) 48px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+header{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px;margin-bottom:22px}
+h1{font:600 clamp(30px,4vw,44px)/1.05 'Cormorant Garamond',serif;letter-spacing:-.01em;margin:0}
+header p{margin:6px 0 0;color:var(--mut);max-width:60ch}
+.load{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn{font:500 14px Poppins,sans-serif;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;gap:8px}
+.btn:hover{border-color:var(--sage)}
+.btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.btn.primary{background:var(--green);border-color:#3c5126}
+input[type=file]{display:none}
+.grid{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:28px;align-items:start}
+.left{position:sticky;top:calc(12px + env(safe-area-inset-top,0px))}
+.phone{position:relative;aspect-ratio:9/16;width:100%;max-height:78svh;margin:0 auto;border-radius:22px;overflow:hidden;background:#070605;box-shadow:0 0 0 1px #2a2b26,0 0 0 7px #141511,0 0 0 8px #2a2b26}
+.phone>svg,.phone>video{position:absolute;inset:0;width:100%;height:100%}
+.phone>video{object-fit:cover;background:#000}
+.ov{position:absolute;inset:0;pointer-events:none;container-type:inline-size}
+.chap{position:absolute;top:7%;left:0;right:0;text-align:center;font:500 7.2cqw/1 'Cormorant Garamond',serif;letter-spacing:.32em;text-transform:uppercase;color:#f5efe2;transition:opacity .35s}
+.chap small{display:block;font:300 3cqw Poppins,sans-serif;letter-spacing:.2em;color:var(--gold);margin-bottom:1.8cqw}
+.chap i{display:block;width:30%;height:1px;margin:3cqw auto 0;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.lab{position:absolute;left:5%;top:44%;font:400 3.4cqw/1.3 Poppins,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#f1f4f6;transition:opacity .3s;max-width:70%}
+.lab::before{content:"";display:block;width:9cqw;height:1px;background:var(--gold);margin-bottom:2cqw}
+.lab small{display:block;letter-spacing:.04em;text-transform:none;color:#c7ccc2;font-size:2.8cqw}
+.stat{position:absolute;left:4%;top:14%;font:200 13cqw/1 Poppins,sans-serif;letter-spacing:-.02em;color:#fff;transition:opacity .25s,transform .25s}
+.stat small{display:block;font:300 3cqw/1.3 Poppins,sans-serif;letter-spacing:.02em;color:#d9dccf;margin-top:1.5cqw;max-width:60cqw}
+.list{position:absolute;left:5%;top:30%;font:400 3.6cqw/1.7 Poppins,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#f1f4f6;transition:opacity .3s}
+.list b{font-weight:300;color:var(--gold);margin-right:2.5cqw;letter-spacing:.05em}
+.list small{display:block;font-size:2.8cqw;letter-spacing:.06em;text-transform:none;color:#c7ccc2;margin-bottom:1cqw}
+.cap{position:absolute;left:6%;right:6%;bottom:22%;text-align:center;font:500 4.9cqw/1.35 Poppins,sans-serif;color:#fff;text-shadow:0 1px 3px #000,0 0 14px #000a}
+.cap em{font-style:normal;color:var(--gold)}
+.shot{position:absolute;right:3%;bottom:3%;font:500 2.7cqw Poppins,sans-serif;letter-spacing:.06em;background:#000a;border:1px solid #ffffff2e;color:#e6e9df;border-radius:99px;padding:1.3cqw 2.6cqw;transition:opacity .3s}
+.end{position:absolute;inset:0;background:var(--green);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5cqw;transition:opacity .5s;pointer-events:none}
+.end img{width:80%}
+.end p{margin:0;font:300 4.2cqw/1.4 Poppins,sans-serif;color:#dfe6d6;text-align:center;letter-spacing:.04em}
+.end p b{display:block;font:500 9cqw/1.1 'Cormorant Garamond',serif;letter-spacing:.3em;color:#fff;margin-top:1cqw}
+.hide{opacity:0!important}
+.ctl{display:flex;align-items:center;gap:10px;margin-top:16px}
+.ctl .btn{padding:10px 12px;min-width:44px;justify-content:center}
+#time{font:500 13px Poppins,sans-serif;color:var(--mut);white-space:nowrap;font-variant-numeric:tabular-nums}
+.bar{position:relative;flex:1;height:44px;display:flex;align-items:center;cursor:pointer;touch-action:none}
+.segs{position:absolute;left:0;right:0;height:8px;display:flex;gap:2px;border-radius:4px;overflow:hidden}
+.segs span{height:100%;background:#2f3529}
+.segs span.ch{background:#46523a}
+.segs span.on{background:var(--sage)}
+.head{position:absolute;top:8px;bottom:8px;width:3px;margin-left:-1px;background:var(--gold);border-radius:2px}
+.opts{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:10px;color:var(--mut);font-size:13px}
+.opts label{display:flex;align-items:center;gap:6px;cursor:pointer;min-height:32px}
+.opts input[type=number]{width:70px;font:14px Poppins,sans-serif;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+.note{font-size:13px;color:var(--mut);margin-top:10px}
+.cues{display:flex;flex-direction:column;gap:10px}
+.cue{display:grid;grid-template-columns:64px minmax(0,1fr);gap:4px 16px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--panel2);cursor:pointer;transition:border-color .2s,background .2s}
+.cue:hover{border-color:#3d4535}
+.cue.on{border-color:var(--sage);background:#1c2316}
+.cue .t{font:500 13px Poppins,sans-serif;color:var(--mut);font-variant-numeric:tabular-nums;grid-row:span 3}
+.cue .t b{display:block;color:var(--ink);font-size:15px}
+.cue .vo{font:400 17px/1.45 Poppins,sans-serif;color:var(--ink)}
+.cue .vo em{font-style:normal;color:var(--gold)}
+.cue .meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mut)}
+.cue .meta span b{color:#cfd6c4;font-weight:500}
+.cue .film{font-size:13.5px;color:#c6cdbb}
+.chaphead{font:600 22px/1.1 'Cormorant Garamond',serif;letter-spacing:.06em;color:var(--gold);margin:14px 0 2px}
+.kit{margin-top:34px;display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:12px}
+.kit div{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--panel2)}
+.kit h3{margin:0 0 6px;font:600 18px 'Cormorant Garamond',serif;color:var(--gold);letter-spacing:.03em}
+.kit p{margin:0;font-size:14px;color:#c6cdbb}
+h2{font:600 26px 'Cormorant Garamond',serif;margin:34px 0 4px}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.left{position:static}.phone{max-width:360px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header>
+    <div>
+      <h1>South Reel Preview</h1>
+      <p>Botany Properties’ version of the “second Dubai” reel. Press play to watch the timing, captions and graphics. After filming, load your take to see them over your own footage.</p>
+    </div>
+    <div class="load">
+      <label class="btn primary" for="file">Load your footage</label>
+      <input id="file" type="file" accept="video/*">
+      <button class="btn" id="clear" hidden>Back to animatic</button>
+    </div>
+  </header>
+
+  <div class="grid">
+    <div class="left">
+      <div class="phone" id="phone">
+        <svg id="scene" viewBox="0 0 360 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+        <video id="vid" playsinline hidden></video>
+        <div class="ov">
+          <div class="chap hide" id="chap"></div>
+          <div class="stat hide" id="stat"></div>
+          <div class="lab hide" id="lab"></div>
+          <div class="list hide" id="list"></div>
+          <div class="cap" id="cap"></div>
+          <div class="shot" id="shot"></div>
+          <div class="end hide" id="end"><img src="botany-logo.png" alt="Botany Properties"><p>Comment<b>SOUTH</b>for the Dubai South shortlist</p></div>
+        </div>
+      </div>
+      <div class="ctl">
+        <button class="btn" id="play" aria-label="Play">▶</button>
+        <div class="bar" id="bar" role="slider" aria-label="Seek" tabindex="0"><div class="segs" id="segs"></div><div class="head" id="head"></div></div>
+        <span id="time">0:00 / 1:21</span>
+      </div>
+      <div class="opts">
+        <label><input type="checkbox" id="guide" checked> Shot guide</label>
+        <label><input type="checkbox" id="caps" checked> Captions</label>
+        <label id="offwrap" hidden>Script starts at <input type="number" id="off" value="0" step="0.1"> s in your take</label>
+      </div>
+      <p class="note" id="note">Animatic: the room, table and holograms are placeholders showing framing and where graphics land.</p>
+    </div>
+
+    <div class="cues" id="cues"></div>
+  </div>
+
+  <h2>Before you film</h2>
+  <div class="kit">
+    <div><h3>Camera</h3><p>Shoot 4K vertical (9:16), 50 or 60 fps, on a tripod at chest height. Record each cue as its own take with 2 seconds of stillness at both ends.</p></div>
+    <div><h3>Sound</h3><p>Clip-on lavalier mic, room with soft furnishings, AC off while recording. Read from a phone teleprompter mounted just under the lens.</p></div>
+    <div><h3>Set and light</h3><p>Dark room, warm practical lights behind you, one soft key light at 45°. Any dark matte table works: the map and 3D holograms are added in the edit.</p></div>
+    <div><h3>Hands and marks</h3><p>Stick small pieces of tape on the table where each place sits (Palm, Downtown, DXB, Expo, Palm Jebel Ali, DWC) and point at the tape, so the graphics line up.</p></div>
+    <div><h3>Wardrobe</h3><p>Dark suit, white open-collar shirt, a watch. Nothing with fine stripes or logos.</p></div>
+    <div><h3>Facts used</h3><p>Al Maktoum: AED 128bn terminal, 260m passengers a year, DXB operations move over 10 years. Palm Jebel Ali: 2× Palm Jumeirah, about 110 km of coastline. Expo City: one of five Dubai 2040 urban centres. Housing demand for 1m people: Dubai Media Office, April 2024.</p></div>
+  </div>
+</div>
+
+<script>
+{
+const S = [
+  {t:0,   d:4.5, shot:'CLOSE · hands', pose:'hands', vo:'Dubai is building a second Dubai.', em:['second'], film:'Close on your hands resting on the table edge. One finger taps the table on “second”.'},
+  {t:4.5, d:3.5, shot:'WIDE', pose:'wide', vo:'And most investors are still staring at the first.', em:['first'], film:'Wide: standing behind the table, both hands on it, look into the lens.', glyph:'map'},
+  {t:8,   d:2.5, chap:['01','The first Dubai'], shot:'MEDIUM', pose:'medium', vo:'Up here is the Dubai everyone knows.', em:['everyone'], film:'Medium: sweep your right hand across the top of the table.', glyph:'map'},
+  {t:10.5,d:2,   shot:'CLOSE · finger', pose:'point', vo:'Palm Jumeirah.', em:['palm','jumeirah'], lab:['Palm Jumeirah',''], film:'Close: point at the Palm tape mark.', glyph:'palm'},
+  {t:12.5,d:2,   shot:'CLOSE · finger', pose:'point', vo:'Downtown and the Burj.', em:['burj'], lab:['Downtown','Burj Khalifa'], film:'Close: lift your fingers up from the Downtown mark, as if pulling the tower up.', glyph:'towers'},
+  {t:14.5,d:2,   shot:'CLOSE · hand', pose:'point', vo:'Dubai International airport.', em:['airport'], lab:['DXB','Dubai International'], film:'Close: open hand glides over the DXB mark like a plane taking off.', glyph:'plane'},
+  {t:16.5,d:4,   shot:'MEDIUM', pose:'medium', vo:'Three anchors, and everything around them is already priced.', em:['priced'], list:{h:'Three anchors',items:['Palm Jumeirah','Downtown','DXB']}, film:'Medium, to camera. Slight shrug on “already priced”.', glyph:'gold'},
+  {t:20.5,d:3.5, shot:'MEDIUM · lean in', pose:'lean', vo:'Great places. But the early money was made years ago.', em:['years','ago'], lab:['Early-entry window','closed years ago'], film:'Lean in towards the lens on “early money”.', glyph:'map'},
+  {t:24,  d:5,   chap:['02','The second Dubai'], shot:'MEDIUM · hand slides', pose:'medium', vo:'Now move south, towards Abu Dhabi. The same three anchors, being built all over again.', em:['south','again'], lab:['Abu Dhabi ››','south-west'], film:'Slide your hand down the table towards you, as if scrolling the map south.', glyph:'map'},
+  {t:29,  d:5,   shot:'WIDE · gesture', pose:'wide', vo:'Expo City. Built for Expo 2020, now one of five urban centres in Dubai’s 2040 plan.', em:['expo','city','2040'], lab:['Expo City','Dubai South'], stats:[{at:2,big:'1 of 5',small:'urban centres in the Dubai 2040 plan'}], film:'Wide, hands together in front of you, then open them over the Expo mark.', glyph:'dome'},
+  {t:34,  d:5,   shot:'CLOSE · finger', pose:'point', vo:'Palm Jebel Ali. Twice the size of Palm Jumeirah, with about 110 kilometres of new coastline.', em:['twice','110'], stats:[{at:0.8,big:'2×',small:'the size of Palm Jumeirah'},{at:3,big:'110 km',small:'of new coastline'}], film:'Close: trace the Palm Jebel Ali mark with one finger.', glyph:'palm'},
+  {t:39,  d:7,   shot:'CLOSE → MEDIUM', pose:'point', vo:'And Al Maktoum International. A 128 billion dirham terminal, built for up to 260 million passengers a year.', em:['128','billion','260','million'], lab:['Al Maktoum International','DWC'], stats:[{at:2.2,big:'AED 128B',small:'new passenger terminal'},{at:4.6,big:'260M',small:'passengers a year at full build'}], film:'Point at the DWC mark, then flat palm over it on “biggest”. Cut to medium for “260 million”.', glyph:'dome'},
+  {t:46,  d:4,   shot:'WIDE · lean', pose:'lean', vo:'Over the next ten years, Dubai’s airport operations move here.', em:['move','here'], stats:[{at:0.6,big:'DXB → DWC',small:'operations move south over 10 years'}], film:'Wide: lean over the table and draw a line from DXB down to DWC.', glyph:'plane'},
+  {t:50,  d:6,   shot:'CLOSE · to camera', pose:'close', vo:'Think about what that means. An airport that size needs staff, hotels, offices. And all those people need homes.', em:['homes'], list:{h:'Demand',items:['Staff','Hotels','Offices','Homes']}, film:'Close, straight to the lens. Slow down for “need homes”.', glyph:'lights'},
+  {t:56,  d:5,   shot:'MEDIUM', pose:'medium', vo:'In Dubai’s own words, housing demand for a million people will follow.', em:['million'], stats:[{at:1.6,big:'1,000,000',small:'people: housing demand Dubai expects'}], film:'Medium, hands on the table edge. Small nod on “will follow”.', glyph:'lights'},
+  {t:61,  d:5,   chap:['03','The triangle'], shot:'CLOSE · both hands', pose:'point', vo:'Palm Jebel Ali, Expo City, Al Maktoum. That triangle is where the next growth lands.', em:['triangle'], film:'Close: three fingers touch the three marks, then a flat hand inside them.', glyph:'triangle'},
+  {t:66,  d:5,   shot:'MEDIUM · to camera', pose:'medium', vo:'At Botany Properties, we already manage homes for investors across new Dubai, from Arjan and JVC to Dubai South.', em:['botany','properties'], lab:['Botany Properties','Arjan · JVC · DAMAC Hills · Dubai South'], film:'Medium, warm and direct. This is the one line about you: say it slower.', glyph:'map'},
+  {t:71,  d:6,   shot:'WIDE', pose:'wide', vo:'Want to see what’s available down here today? Comment SOUTH, and we’ll send you our shortlist.', em:['south'], chap:['','South'], lab:['Available now','Dubai South shortlist'], film:'Wide: step back, hold up a Botany card on “comment SOUTH”.', glyph:'gold'},
+  {t:77,  d:4,   shot:'TABLE TOP', pose:'none', vo:'', end:true, film:'Place the Botany business card on the table and slide it to the lens. No dialogue.'}
+];
+const TOTAL = S[S.length-1].t + S[S.length-1].d;
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm = (w) => w.toLowerCase().replace(/[^a-z0-9]/g, '');
+const fmt = (t) => `${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')}`;
+const emph = (s, em) => s.split(' ').map((w) => em.includes(norm(w)) ? `<em>${esc(w)}</em>` : esc(w)).join(' ');
+
+// ---------- cue sheet ----------
+$('cues').innerHTML = S.map((c, i) => `${c.chap && c.chap[0] ? `<div class="chaphead">${esc(c.chap[0])} · ${esc(c.chap[1])}</div>` : ''}
+  <div class="cue" data-i="${i}"><div class="t"><b>${i + 1}</b>${fmt(c.t)}–${fmt(c.t + c.d)}</div>
+  <div class="vo">${c.vo ? emph(c.vo, c.em) : '<span style="color:var(--mut)">End card, no dialogue</span>'}</div>
+  <div class="meta"><span><b>Shot</b> ${esc(c.shot)}</span>${c.lab ? `<span><b>Label</b> ${esc(c.lab[0])}</span>` : ''}${(c.stats || []).map((s) => `<span><b>Stat</b> ${esc(s.big)}</span>`).join('')}${c.list ? `<span><b>List</b> ${esc(c.list.items.join(', '))}</span>` : ''}</div>
+  <div class="film">${esc(c.film)}</div></div>`).join('');
+$('segs').innerHTML = S.map((c) => `<span class="${c.chap ? 'ch' : ''}" style="flex:${c.d}"></span>`).join('');
+const cueEls = [...document.querySelectorAll('.cue')], segEls = [...$('segs').children];
+cueEls.forEach((el) => el.addEventListener('click', () => seek(S[+el.dataset.i].t + 0.01)));
+
+// ---------- animatic scene (placeholder room, presenter, map table, holograms) ----------
+let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+const panels = Array.from({length: 9}, (_, i) => `<rect x="${i * 42 - 6}" y="0" width="38" height="430" fill="url(#wood)"/><rect x="${i * 42 + 33}" y="0" width="3" height="430" fill="#ffb15a" opacity="${i % 2 ? .55 : .25}"/>`).join('');
+const roads = Array.from({length: 26}, () => { const x1 = rnd() * 360, y1 = 440 + rnd() * 200, x2 = x1 + (rnd() - .5) * 220, y2 = 440 + rnd() * 200; return `<path d="M${x1} ${y1} Q${(x1 + x2) / 2 + (rnd() - .5) * 80} ${(y1 + y2) / 2} ${x2} ${y2}" stroke="#6fc3ff" stroke-width="${rnd() < .2 ? 1.6 : .7}" opacity="${.25 + rnd() * .45}" fill="none"/>`; }).join('');
+const dots = Array.from({length: 70}, () => `<circle cx="${rnd() * 360}" cy="${450 + rnd() * 190}" r="${.6 + rnd() * 1.2}" fill="#ffd58a" opacity="${.3 + rnd() * .6}"/>`).join('');
+const G = {
+  map: '',
+  palm: `<g stroke="var(--holo)" fill="none" stroke-width="2"><path d="M180 520 V470"/>${[-60,-40,-20,0,20,40,60].map((a) => `<path d="M180 470 q${a * .6} -30 ${a * 1.1} -26"/>`).join('')}<path d="M110 470 a70 34 0 0 1 140 0" stroke-dasharray="3 4"/></g>`,
+  towers: `<g fill="#bfe6ff22" stroke="var(--holo)" stroke-width="1.5"><path d="M180 520 L176 400 L180 360 L184 400 Z"/><rect x="140" y="470" width="16" height="50"/><rect x="158" y="455" width="14" height="65"/><rect x="190" y="460" width="15" height="60"/><rect x="207" y="480" width="18" height="40"/></g>`,
+  plane: `<g fill="#bfe6ff33" stroke="var(--holo)" stroke-width="1.6"><path d="M150 470 L215 470 L228 476 L215 482 L150 482 Z"/><path d="M180 470 L168 448 L178 448 L196 470 M180 482 L168 504 L178 504 L196 482"/><path d="M120 520 H250" stroke-dasharray="6 5"/></g>`,
+  dome: `<g fill="#bfe6ff1f" stroke="var(--holo)" stroke-width="1.5"><path d="M130 512 a50 44 0 0 1 100 0 Z"/><path d="M180 468 V512 M150 478 q30 18 60 0 M138 496 q42 12 84 0"/><rect x="100" y="512" width="160" height="10"/></g>`,
+  gold: `<g fill="#e2b86533" stroke="#e2b865" stroke-width="1.5"><path d="M180 512 L176 410 L180 380 L184 410 Z"/><rect x="150" y="470" width="14" height="42"/><rect x="195" y="476" width="14" height="36"/></g>`,
+  lights: Array.from({length: 40}, () => `<circle cx="${110 + rnd() * 140}" cy="${470 + rnd() * 60}" r="${1 + rnd() * 1.8}" fill="#ffd58a"/>`).join(''),
+  triangle: `<g stroke="#e2b865" stroke-width="2" fill="#e2b8651a"><path d="M120 470 L250 490 L170 540 Z"/></g><g fill="#e2b865"><circle cx="120" cy="470" r="5"/><circle cx="250" cy="490" r="5"/><circle cx="170" cy="540" r="5"/></g>`
+};
+const POSE = { wide: 'translate(180 300) scale(.55)', medium: 'translate(180 300) scale(.9)', lean: 'translate(180 330) scale(1.05) rotate(-4)', close: 'translate(180 380) scale(1.55)', point: 'translate(180 250) scale(1.25)', hands: 'translate(180 150) scale(1.9)', none: 'translate(180 900) scale(.5)' };
+$('scene').innerHTML = `<defs><linearGradient id="wood" x1="0" x2="1"><stop offset="0" stop-color="#2a170b"/><stop offset=".5" stop-color="#3b2212"/><stop offset="1" stop-color="#1c0f07"/></linearGradient>
+  <linearGradient id="tbl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d2a44"/><stop offset="1" stop-color="#061423"/></linearGradient></defs>
+  <rect width="360" height="640" fill="#0b0705"/>${panels}<rect y="400" width="360" height="40" fill="#0b0705" opacity=".8"/>
+  <g id="who" style="transition:transform .35s"><g transform="translate(-180 -300)">
+    <path d="M110 640 V430 q0 -60 70 -70 q70 10 70 70 V640 Z" fill="#14161a"/><path d="M168 362 L180 420 L192 362 Z" fill="#e9e6df"/>
+    <rect x="171" y="330" width="18" height="24" fill="#a77b5c"/><ellipse cx="180" cy="300" rx="27" ry="34" fill="#b0835f"/><path d="M153 292 q27 -46 54 0 q-4 -24 -27 -26 q-23 2 -27 26" fill="#1b130d"/>
+    <path d="M156 318 q24 28 48 0 q-6 24 -24 26 q-18 -2 -24 -26" fill="#2a1d14"/>
+    <path d="M110 470 l-26 70 l20 10 l26 -60 Z M250 470 l26 70 l-20 10 l-26 -60 Z" fill="#14161a"/><ellipse cx="94" cy="552" rx="13" ry="9" fill="#b0835f"/><ellipse cx="266" cy="552" rx="13" ry="9" fill="#b0835f"/>
+  </g></g>
+  <path d="M-20 440 L380 440 L420 640 L-60 640 Z" fill="url(#tbl)"/><g clip-path="inset(0)">${roads}${dots}</g>
+  <path d="M-20 440 L380 440" stroke="#9fd8ff" stroke-width="1.2" opacity=".6"/>
+  <g id="glyph" style="filter:drop-shadow(0 0 6px #6fc3ff)"></g>`;
+
+// ---------- playback ----------
+const vid = $('vid');
+let t = 0, playing = false, last = 0, footage = false, lastScene = -1, lastGlyph = null;
+const off = () => footage ? (+$('off').value || 0) : 0;
+function sceneAt(x) { let i = 0; for (let k = 0; k < S.length; k++) if (x >= S[k].t) i = k; return i; }
+function render() {
+  const x = Math.max(0, Math.min(TOTAL, t - off()));
+  const i = sceneAt(x), c = S[i], local = x - c.t;
+  if (i !== lastScene) {
+    lastScene = i;
+    cueEls.forEach((el, k) => el.classList.toggle('on', k === i)); segEls.forEach((el, k) => el.classList.toggle('on', k === i));
+    const el = cueEls[i], box = $('cues');
+    if (playing && box.getBoundingClientRect().top < innerHeight && window.innerWidth > 860) el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    $('who').setAttribute('transform', POSE[c.pose] || POSE.medium);
+    const g = c.glyph || ''; if (g !== lastGlyph) { $('glyph').innerHTML = G[g] || ''; lastGlyph = g; }
+    $('shot').textContent = c.shot;
+    const chapSrc = c.chap || null;
+    $('chap').innerHTML = chapSrc ? `${chapSrc[0] ? `<small>${esc(chapSrc[0])}</small>` : ''}${esc(chapSrc[1])}<i></i>` : '';
+    $('lab').innerHTML = c.lab ? `${esc(c.lab[0])}${c.lab[1] ? `<small>${esc(c.lab[1])}</small>` : ''}` : '';
+    $('list').innerHTML = c.list ? `<small>${esc(c.list.h)}</small>${c.list.items.map((it, k) => `<div><b>0${k + 1}</b>${esc(it)}</div>`).join('')}` : '';
+    $('end').classList.toggle('hide', !c.end);
+  }
+  $('chap').classList.toggle('hide', !c.chap || local > 2.6);
+  $('lab').classList.toggle('hide', !c.lab || local < 0.4);
+  $('list').classList.toggle('hide', !c.list || local < 0.8);
+  const st = (c.stats || []).filter((s) => local >= s.at).pop();
+  if (st) { $('stat').innerHTML = `${esc(st.big)}<small>${esc(st.small)}</small>`; }
+  $('stat').classList.toggle('hide', !st);
+  // captions: reveal word by word inside chunks of six words
+  if (c.vo && $('caps').checked) {
+    const words = c.vo.split(' '), span = c.d * 0.86, n = Math.min(words.length, Math.floor(local / span * words.length) + 1);
+    const start = Math.floor((n - 1) / 6) * 6;
+    $('cap').innerHTML = words.slice(start, n).map((w) => c.em.includes(norm(w)) ? `<em>${esc(w)}</em>` : esc(w)).join(' ');
+  } else $('cap').innerHTML = '';
+  $('shot').classList.toggle('hide', !$('guide').checked);
+  $('head').style.left = (x / TOTAL * 100) + '%';
+  $('time').textContent = `${fmt(x)} / ${fmt(TOTAL)}`;
+}
+function tick(now) {
+  if (footage) { t = vid.currentTime; playing = !vid.paused; }
+  else if (playing) { t += (now - last) / 1000; if (t >= TOTAL) { t = TOTAL; playing = false; } }
+  last = now;
+  $('play').textContent = playing ? '❚❚' : '▶'; $('play').setAttribute('aria-label', playing ? 'Pause' : 'Play');
+  render(); requestAnimationFrame(tick);
+}
+function seek(x) { x = Math.max(0, Math.min(TOTAL, x)); if (footage) vid.currentTime = Math.min(x + off(), vid.duration || x); else t = x; lastScene = -1; }
+$('play').addEventListener('click', () => {
+  if (footage) { vid.paused ? vid.play().catch(() => {}) : vid.pause(); return; }
+  if (t >= TOTAL) t = 0; playing = !playing; last = performance.now();
+});
+const bar = $('bar');
+const seekFromEvent = (e) => { const r = bar.getBoundingClientRect(); seek((e.clientX - r.left) / r.width * TOTAL); };
+bar.addEventListener('pointerdown', (e) => { bar.setPointerCapture(e.pointerId); seekFromEvent(e); });
+bar.addEventListener('pointermove', (e) => { if (e.buttons) seekFromEvent(e); });
+bar.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') seek((footage ? vid.currentTime - off() : t) + 2); if (e.key === 'ArrowLeft') seek((footage ? vid.currentTime - off() : t) - 2); });
+document.addEventListener('keydown', (e) => { if (e.key === ' ' && e.target === document.body) { e.preventDefault(); $('play').click(); } });
+['guide', 'caps'].forEach((id) => $(id).addEventListener('change', () => { lastScene = -1; }));
+
+// ---------- load a recorded take ----------
+let url = null;
+$('file').addEventListener('change', (e) => {
+  const f = e.target.files && e.target.files[0]; if (!f) return;
+  if (url) URL.revokeObjectURL(url);
+  url = URL.createObjectURL(f); vid.src = url; vid.hidden = false; $('scene').style.visibility = 'hidden';
+  footage = true; $('clear').hidden = false; $('offwrap').hidden = false; $('guide').checked = false;
+  $('note').textContent = `Playing your take “${f.name}”. It stays on this device and is not uploaded. Set where the script starts if your take has a lead-in.`;
+  lastScene = -1;
+});
+$('clear').addEventListener('click', () => {
+  vid.pause(); vid.removeAttribute('src'); vid.load(); vid.hidden = true; $('scene').style.visibility = '';
+  footage = false; playing = false; t = 0; $('clear').hidden = true; $('offwrap').hidden = true; $('guide').checked = true;
+  $('note').textContent = 'Animatic: the room, table and holograms are placeholders showing framing and where graphics land.'; lastScene = -1;
+});
+requestAnimationFrame((n) => { last = n; tick(n); });
+}
+</script>
