@@ -775,6 +775,8 @@ main{padding:9mm 22mm 0}
 main p{margin:0 0 3.4mm;text-align:justify}main ul,main ol{margin:0 0 3.4mm;padding-left:6mm}main h1,main h2,main h3{font-size:10.5pt;margin:4mm 0 2mm;color:#283718}
 main table{border-collapse:collapse;margin:0 0 4mm}main th,main td{border:.25mm solid #cfd6c4;padding:1.4mm 2.4mm;text-align:left}main th{background:#283718;color:#fff;font-weight:500}
 .sign{margin-top:7mm;position:relative;min-height:44mm;page-break-inside:avoid}
+.ack{margin-top:5mm;page-break-inside:avoid;font-size:9pt}.ack .lbl{font-weight:600;color:#283718;letter-spacing:.14em;text-transform:uppercase;font-size:7.8pt;margin-bottom:2.4mm}.ack .row{display:flex;gap:9mm;flex-wrap:wrap}.ack .row span{white-space:nowrap}
+mark{background:#fff2b3;color:inherit;padding:0 .4mm;border-radius:.6mm}
 .sigs{font-family:'Mrs Saint Delafield',cursive;font-size:24pt;white-space:nowrap;line-height:1;height:14mm;display:block;padding-top:2mm}
 .stamp{position:absolute;left:112mm;top:-4mm;width:38mm;transform:rotate(-8deg);opacity:.92;mix-blend-mode:multiply}
 .line{width:80mm;border-top:.3mm solid #1a1a1a;margin-top:1mm;padding-top:1.6mm;font-size:9pt;line-height:1.5}
@@ -787,11 +789,11 @@ footer i{display:block;height:1.6mm;background:#283718}
 @media screen{body{background:#e9ebe3;padding:6mm 0}.page{margin:0 auto;box-shadow:0 4px 18px rgba(0,0,0,.15)}}@media print{body{background:#fff}}
 </style></head><body><section class=page>${seal?"":`<div class=wm>DRAFT · NOT VALID UNTIL SIGNED AND STAMPED BY BOTANY PROPERTIES</div>`}
 <img class=band src="${LETTER_BAND}" alt="Botany Properties">
-<main><div class=meta><span>Ref: <b>${esc(l.ref||"")}</b></span><span>Date: <b>${esc(fmtShort(seal?.date||l.date||dxb()))}</b></span></div>
+<main><div class=meta><span>Ref: <b>${esc(l.ref||"")}</b></span><span>Date: <b>${esc(fmtShort(l.dateSet&&l.date?l.date:(seal?.date||l.date||dxb())))}</b></span></div>
 <div class=adr>${esc(l.to||"")}${l.toAddr?`<br><span>${esc(l.toAddr)}</span>`:""}</div>
 ${l.subject?`<div class=subj>Subject: ${esc(l.subject)}</div>`:""}
-${md(l.body||"")}
-<div class=sign><div>Yours sincerely,</div>${seal?`<span class=sigs style="color:${ink}">${esc(seal.name)}</span><img class=stamp src="${seal.color==="black"?STAMP_BLACK:STAMP_BLUE}" alt="Company stamp">`:`<span class=sigs></span>`}<div class=line><b>${esc(seal?.name||signing.name||BOTANY.signatory)}</b><br>${esc(seal?.title||signing.title||"Owner")}<br>For and on behalf of Botany Properties L.L.C</div></div></main>
+${seal?md(l.body||""):md(l.body||"").replace(/\[[^\]<>\n]{1,90}\]/g,m=>`<mark>${m}</mark>`)}
+<div class=sign><div>${esc(l.closing||"Yours sincerely,")}</div>${seal?`<span class=sigs style="color:${ink}">${esc(seal.name)}</span><img class=stamp src="${seal.color==="black"?STAMP_BLACK:STAMP_BLUE}" alt="Company stamp">`:`<span class=sigs></span>`}<div class=line><b>${esc(seal?.name||signing.name||BOTANY.signatory)}</b><br>${esc(seal?.title||signing.title||"Owner")}<br>For and on behalf of Botany Properties L.L.C</div></div>${l.ackName?`<div class=ack><div class=lbl>${esc(l.ackLabel||"Acknowledged by")}</div><div class=row><span>Name: <b>${esc(l.ackName)}</b></span><span>Signature: ______________________</span><span>Date: ______________</span></div></div>`:""}</main>
 <footer><div class=rule><b>${BOTANY.legal}</b><span>${BOTANY.city}</span></div><i></i></footer></section></body></html>`; }
 
 let signing={name:BOTANY.signatory,title:"Owner",stamp:"blue",bypassLetters:false,log:[]}, signingLoaded=false;
@@ -824,11 +826,11 @@ function paperRow(uid,it,showRep){ const st=paperStatus(uid,it); const mk=isMake
   return `<button type="button" class="item" style="text-align:left;width:100%;cursor:pointer" ${mk?`data-mkopen="${esc(it.id)}"`:`data-openpaper="${esc(it.id)}"`} data-puid="${esc(uid)}"><span class="ic">${mk?ICON[it.kind]:ICON.letter}</span><div style="min-width:0"><div class="t">${esc(mk?(it.client||"Client"):it.title)}</div><div class="s">${showRep?esc(names[uid]||"Unnamed")+" · ":""}${esc(no||"")} · ${esc(new Date(it.updatedAt||it.createdAt||Date.now()).toLocaleDateString("en-GB",{day:"numeric",month:"short"}))}</div></div><span class="stage ${st.cls}">${esc(st.label)}</span></button>`; }
 function renderPapers(){
   const uid=viewRep; if(!uid) return;
-  $("#paperQuick").innerHTML=`<button type="button" data-newletter>${ICON.letter}Ask Layla for a letter</button>`;
-  $("#paperQuick").style.gridTemplateColumns="minmax(0,1fr)";
+  $("#paperQuick").innerHTML=`<button type="button" data-writeletter>${ICON.letter}Write a letter</button><button type="button" data-newletter>${ICON.letter}Ask Layla to draft one</button>`;
+  $("#paperQuick").style.gridTemplateColumns="repeat(2,minmax(0,1fr))";
   $("#paperNote").textContent=`Letters become official only once Sahill signs and stamps them${signing.bypassLetters?". Right now Layla can sign letters on his behalf":""}. Sales contracts and listing forms are done on the official DLD / RERA forms, not here.`;
   const items=apItems(uid).slice().sort((a,b)=>(b.updatedAt||b.createdAt||0)-(a.updatedAt||a.createdAt||0));
-  $("#paperList").innerHTML=items.filter(it=>!isMaker(it)).map(it=>paperRow(uid,it)).join("")||`<div class="empty">No letters yet. Ask Layla when you need one.</div>`;
+  $("#paperList").innerHTML=items.filter(it=>!isMaker(it)).map(it=>paperRow(uid,it)).join("")||`<div class="empty">No letters yet. Tap Write a letter, or ask Layla to draft one.</div>`;
   $("#mkQuick").innerHTML=`<button type="button" data-mknew="brochure">${ICON.brochure}Property brochure</button><button type="button" data-mknew="invite">${ICON.invite}Invitation card</button>`;
   $("#mkList").innerHTML=items.filter(isMaker).map(it=>paperRow(uid,it)).join("")||`<div class="empty">Make a brochure or an invitation for a client. Save it, then duplicate it for the next client with one change.</div>`;
   const op=$("#ownerPend"); op.hidden=!isOwner;
@@ -852,6 +854,7 @@ function paperSheet(uid,it){
   const no=it.letter?.ref; const P=`data-puid="${esc(uid)}" data-pid="${esc(it.id)}"`;
   let btns=[];
   if(editable&&mineP){ btns.push(`<button class="btn or" type="button" data-psubmit ${P}>Send to Sahill to sign and stamp</button>`);
+    if(it.kind==="letter") btns.push(`<button class="btn dark" type="button" data-editletter ${P}>Edit letter</button>`);
     if(bypassOn(it.kind)) btns.push(`<button class="btn dark" type="button" data-hsign ${P}>Layla signs for Sahill</button>`); }
   if(it.status==="pending"&&mineP&&!isOwner) btns.push(`<button class="btn" type="button" data-pwithdraw ${P}>Withdraw</button>`);
   btns.push(`<button class="btn ${seal?"or":""}" type="button" data-pdl ${P}>${seal?"Download signed copy":"Download draft"}</button>`,`<button class="btn" type="button" data-pprint>Print / Save as PDF</button>`);
@@ -865,7 +868,7 @@ function paperSheet(uid,it){
   ${it.status==="pending"&&!isOwner?`<div class="notice" style="font-weight:500">Waiting for Sahill to sign and stamp it. You'll see it here as soon as he approves.</div>`:""}
   <iframe class="docframe" id="docFrame" title="Document preview"></iframe>
   <div class="btnrow">${btns.join("")}</div>
-  ${editable&&mineP&&it.kind==="letter"?`<form id="ltRevise" ${P} style="display:grid;gap:8px"><label class="f" for="ltAsk">Ask Layla to change it<textarea id="ltAsk" required placeholder="e.g. Add my passport number, address it to the embassy"></textarea></label><button class="btn dark" type="submit">Revise</button></form>`:""}
+  ${editable&&mineP&&it.kind==="letter"&&sample?`<form id="ltRevise" ${P} style="display:grid;gap:8px"><label class="f" for="ltAsk">Ask Layla to change it<textarea id="ltAsk" required placeholder="e.g. Add my passport number, address it to the embassy"></textarea></label><button class="btn dark" type="submit">Revise</button></form>`:""}
   ${review?`<div class="card" style="background:var(--soft)"><h3>${it.status==="pending"?"Your approval":seal?"Signed. Send it back if something is wrong":"Layla signed this for you. Confirm it or send it back"}</h3>
     ${it.kind==="letter"&&!seal?`<label class="f" for="rvTo">Addressed to<input id="rvTo" value="${esc(L.to||"")}"></label><label class="f" for="rvAddr">Second line<input id="rvAddr" value="${esc(L.toAddr||"")}"></label><label class="f" for="rvSubj">Subject<input id="rvSubj" value="${esc(L.subject||"")}"></label><label class="f" for="rvBody">Letter text (you can edit it)<textarea id="rvBody" style="min-height:200px">${esc(L.body||"")}</textarea></label>`:""}
     ${!seal?`<label class="f">Stamp<div class="seg" id="rvColor">${["blue","black"].map(c=>`<button type="button" data-v="${c}" aria-pressed="${(signing.stamp||"blue")===c}">${c==="blue"?"Blue":"Black"}</button>`).join("")}</div></label>`:""}
@@ -884,6 +887,94 @@ function letterSheet(){ const uid=viewRep;
   <button class="btn or" type="submit">Layla, draft it</button></form>`;
   $("#sheetBg").hidden=false; setTimeout(()=>$("#ltDetails")?.focus(),50);
 }
+/* ---------- letter editor: templates, direct editing, live preview ----------
+   {client}, {agent} and {today} fill in automatically; anything in [square brackets] is a blank to fill and shows highlighted on drafts. */
+const CLOSINGS=["Yours sincerely,","Yours faithfully,","Kind regards,","Best regards,"];
+const LTEMPLATES=[
+ {name:"Blank letter",type:"Letter",to:"{client}",toAddr:"",subject:"",body:"Dear {client},\n\n",closing:"Yours sincerely,"},
+ {name:"Key handover acknowledgement",type:"Key handover",to:"{client}",toAddr:"Owner, [unit, building, community]",subject:"Key handover acknowledgement: [unit, building]",
+  body:"Dear {client},\n\nThis letter confirms that Botany Properties L.L.C has today received the following keys and access items for [unit, building, community, Dubai] from you, for the purpose of [marketing the property for lease / conducting viewings / handing over to the incoming tenant].\n\n| Item received | Quantity |\n|---|---|\n| Main door key | [2] |\n| Bedroom door keys | [2] |\n| Building access cards | [2] |\n| Parking remote / tag | [1] |\n| Mailbox key | [1] |\n\nCondition on receipt: [keys and cards in working order; apartment vacant].\n\nWhile the keys are in our care, Botany Properties undertakes to:\n\n1. Keep the keys and access items secure at our office and record every time they are taken out and returned.\n2. Use them only for the purpose stated above, and arrange viewings with your prior approval.\n3. Not make copies or hand the keys to any third party without your written consent.\n4. Return all items to you, or to a person you nominate in writing, within two working days of your written request.\n\nPlease sign below to confirm the handover.",
+  closing:"Yours sincerely,",ackLabel:"Handed over by",ackName:"{client}"},
+ {name:"Key return confirmation",type:"Key return",to:"{client}",toAddr:"Owner, [unit, building, community]",subject:"Return of keys: [unit, building]",
+  body:"Dear {client},\n\nThis letter confirms that Botany Properties L.L.C has today returned to you all keys and access items for [unit, building, community, Dubai] that we received on [date of handover]:\n\n| Item returned | Quantity |\n|---|---|\n| Main door key | [2] |\n| Building access cards | [2] |\n| Parking remote / tag | [1] |\n\nThank you for trusting Botany Properties with your property. Please sign below to confirm you have received them.",
+  closing:"Yours sincerely,",ackLabel:"Received by",ackName:"{client}"},
+ {name:"Viewing confirmation",type:"Viewing confirmation",to:"{client}",toAddr:"",subject:"Your viewing at [project / building]",
+  body:"Dear {client},\n\nThank you for your interest. We are pleased to confirm your viewing:\n\n- Property: [unit type, project / building]\n- Location: [community, Dubai]\n- Date and time: [day, date, time]\n- Meeting point: [lobby / sales gallery address]\n- Your Botany contact: {agent}, [phone]\n\nPlease bring your Emirates ID or passport for building access. If you need to change the time, simply reply or call us.\n\nWe look forward to meeting you.",closing:"Kind regards,"},
+ {name:"Thank you and next steps",type:"Letter to a client",to:"{client}",toAddr:"",subject:"Thank you for meeting Botany Properties",
+  body:"Dear {client},\n\nThank you for taking the time to meet us on [date] to view [property / project].\n\nAs discussed, the next steps are:\n\n1. [first step, e.g. share the payment plan and floor plan]\n2. [second step]\n3. [third step]\n\nPlease let us know if you have any questions. We would be happy to help.",closing:"Kind regards,"},
+ {name:"Congratulations on your new home",type:"Letter to a client",to:"{client}",toAddr:"",subject:"Congratulations on your new property",
+  body:"Dear {client},\n\nCongratulations on your purchase of [unit, project / building, community]. It has been a pleasure to work with you.\n\nShould you wish to lease the property, manage it, or explore further investments in Dubai, Botany Properties will be glad to assist. Your contact remains {agent}, [phone].\n\nThank you for choosing Botany Properties.",closing:"Warm regards,"},
+ {name:"Rent payment reminder",type:"Letter to a client",to:"{client}",toAddr:"Tenant, [unit, building, community]",subject:"Rent payment reminder: [unit, building]",
+  body:"Dear {client},\n\nThis is a friendly reminder that the rent payment of AED [amount] for [unit, building] (cheque no. [number]) is due on [date].\n\nPlease ensure sufficient funds are available, or contact us before the due date if you need to discuss the payment.\n\nThank you for your cooperation.",closing:"Yours sincerely,"},
+ {name:"To whom it may concern",type:"Letter",to:"To whom it may concern",toAddr:"",subject:"[subject]",body:"This is to certify that [statement].\n\nThis letter is issued at the request of [name] for [purpose], without any liability on the part of Botany Properties L.L.C.",closing:"Yours faithfully,"},
+ {name:"Salary certificate (staff)",type:"Salary certificate",to:"To whom it may concern",toAddr:"",subject:"Salary certificate: [employee name]",
+  body:"This is to certify that [employee name], holder of passport no. [number], is employed with Botany Properties L.L.C as [job title] since [joining date].\n\n[His / her] monthly salary is AED [amount], made up as follows:\n\n| Component | AED |\n|---|---|\n| Basic salary | [amount] |\n| Allowances | [amount] |\n| Total | [amount] |\n\nThis certificate is issued at the employee's request for [purpose], without any liability on the part of the company.",closing:"Yours faithfully,"},
+ {name:"Leave confirmation (staff)",type:"Annual leave",to:"[employee name]",toAddr:"[job title], Botany Properties",subject:"Leave approval",
+  body:"Dear [employee name],\n\nWe confirm that your [annual / sick] leave from [start date] to [end date] has been approved. You are expected to return to work on [return date].\n\nWe wish you a restful break.",closing:"Kind regards,"},
+ {name:"No objection certificate (staff)",type:"No objection certificate (NOC)",to:"To whom it may concern",toAddr:"",subject:"No objection certificate: [employee name]",
+  body:"This is to certify that [employee name], holder of passport no. [number], is employed with Botany Properties L.L.C as [job title] since [joining date].\n\nThe company has no objection to [him / her] [purpose, e.g. travelling to ..., applying for ...].\n\nThis certificate is issued at the employee's request, without any liability on the part of the company.",closing:"Yours faithfully,"},
+];
+let LE=null;
+const leFill=(t,client)=>String(t||"").replace(/\{client\}/g,client||"[client name]").replace(/\{agent\}/g,names[LE?.uid]||"[agent name]").replace(/\{today\}/g,fmtShort(dxb()));
+const leBlanks=l=>((l.to||"")+(l.toAddr||"")+(l.subject||"")+(l.body||"")+(l.ackName||"")).match(/\[[^\]\n]{1,90}\]/g)||[];
+function letterEditor(uid,it){
+  const L=it?.letter||{}; LE={uid,id:it?.id||null,ref:L.ref||newNo("BPL"),type:L.type||"Letter",client:it?.client||"",dateSet:!!L.dateSet};
+  const v=(k,d="")=>esc(L[k]??d);
+  $("#sheet").classList.add("wide");
+  $("#sheet").innerHTML=`<div class="head"><h2 id="sheetTitle">${it?"Edit letter":"Write a letter"}</h2><button class="btn ghost sm" type="button" data-close>Close</button></div>
+  <div class="tag">Type or change anything. It goes on Botany's letterhead, and Sahill signs and stamps it once you send it. Contracts and DLD / RERA forms are not made here.</div>
+  <div class="maker"><form id="leForm" class="mkform" autocomplete="off">
+    ${it?"":`<label class="f" for="le_tpl">Start from<select id="le_tpl">${LTEMPLATES.map((t,i)=>`<option value="${i}">${esc(t.name)}</option>`).join("")}</select></label>`}
+    <label class="f" for="le_client">Client<input id="le_client" list="leLeads" value="${esc(LE.client)}" placeholder="Type a name or pick a lead" maxlength="80"><datalist id="leLeads">${leads.filter(l=>l.repId===uid).map(l=>`<option value="${esc(l.business)}"></option>`).join("")}</datalist></label>
+    <label class="f" for="le_to">Addressed to<input id="le_to" value="${v("to")}" maxlength="120"></label>
+    <label class="f" for="le_toAddr">Second line (optional)<input id="le_toAddr" value="${v("toAddr")}" maxlength="160"></label>
+    <label class="f" for="le_subject">Subject<input id="le_subject" value="${v("subject")}" maxlength="160"></label>
+    <label class="f" for="le_date">Letter date<input id="le_date" type="date" value="${esc(L.date||dxb())}"></label>
+    <label class="f" for="le_body">Letter text<textarea id="le_body" rows="16" style="min-height:300px">${v("body")}</textarea></label>
+    <div class="tag">Blank line = new paragraph · start a line with "- " for bullets or "1. " for numbers · tables: | Item | Qty | · <b>[square brackets]</b> are blanks to fill.</div>
+    <label class="f" for="le_closing">Closing<select id="le_closing">${CLOSINGS.concat(L.closing&&!CLOSINGS.includes(L.closing)?[L.closing]:[]).map(c=>`<option ${c===(L.closing||"Yours sincerely,")?"selected":""}>${esc(c)}</option>`).join("")}</select></label>
+    <label class="chk"><input type="checkbox" id="le_ack" ${L.ackName?"checked":""}> Add a signature line for the other person</label>
+    <div class="grid2" id="le_ackBox" ${L.ackName?"":"hidden"}><label class="f" for="le_ackLabel">Label<input id="le_ackLabel" value="${v("ackLabel","Acknowledged by")}" maxlength="40"></label><label class="f" for="le_ackName">Their name<input id="le_ackName" value="${v("ackName")}" maxlength="80"></label></div>
+    <div class="notice" id="le_blanks" hidden></div>
+    <div class="btnrow"><button class="btn or" type="button" data-lesave="send">Save and send to Sahill</button><button class="btn" type="button" data-lesave="draft">Save draft</button></div>
+  </form><div class="mkprev"><iframe class="docframe" id="docFrame" title="Letter preview"></iframe><div class="tag" style="margin-top:6px">Live preview. Highlighted text is still to fill. Signature and stamp appear once Sahill approves.</div></div></div>`;
+  $("#sheetBg").hidden=false;
+  if(!it) leApply(1); else lePreview();
+}
+function leCollect(){ const g=id=>String($("#"+id)?.value||""); const ack=$("#le_ack")?.checked;
+  return {type:LE.type,to:g("le_to").trim(),toAddr:g("le_toAddr").trim(),subject:g("le_subject").trim(),body:g("le_body"),date:g("le_date")||dxb(),dateSet:LE.dateSet||g("le_date")!==dxb(),
+    closing:g("le_closing")||"Yours sincerely,",ackLabel:ack?g("le_ackLabel").trim()||"Acknowledged by":"",ackName:ack?g("le_ackName").trim():"",ref:LE.ref}; }
+let leT=0;
+function lePreview(){ clearTimeout(leT); if(!$("#leForm")) return; const l=leCollect(); const n=leBlanks(l).length; const b=$("#le_blanks"); if(b){ b.hidden=!n; b.textContent=n?`${n} blank${n>1?"s":""} still to fill (highlighted in the preview).`:""; } fillFrame(letterHTML(l,null),830,true); }
+function leApply(i){ const t=LTEMPLATES[i]; if(!t) return; const c=$("#le_client").value.trim(); LE.type=t.type; LE.client=c;
+  const set=(id,val)=>{ const el=$("#"+id); if(el) el.value=leFill(val,c); };
+  set("le_to",t.to); set("le_toAddr",t.toAddr); set("le_subject",t.subject); set("le_body",t.body);
+  $("#le_closing").value=t.closing||"Yours sincerely,"; $("#le_ack").checked=!!t.ackName; $("#le_ackBox").hidden=!t.ackName;
+  $("#le_ackLabel").value=t.ackLabel||"Acknowledged by"; $("#le_ackName").value=t.ackName?leFill(t.ackName,c):"";
+  lePreview(); }
+function leClientChanged(){ const c=$("#le_client").value.trim(); const old=LE.client||"[client name]"; if(!c||c===old) return;
+  ["le_to","le_toAddr","le_subject","le_body","le_ackName"].forEach(id=>{ const el=$("#"+id); if(el&&el.value.includes(old)) el.value=el.value.split(old).join(c); });
+  LE.client=c; lePreview(); }
+async function leSave(mode,btn){ const l=leCollect(); const uid=LE.uid, client=$("#le_client").value.trim();
+  if(!l.body.trim()){ $("#le_body").focus(); return toast("The letter is empty."); }
+  if(!l.to){ $("#le_to").focus(); return toast("Add who it is addressed to."); }
+  if(mode==="send"&&leBlanks(l).length) return toast("Fill the highlighted blanks first, or save it as a draft.");
+  btn.disabled=true; const now=Date.now(); const status=mode==="send"?"pending":"draft";
+  const title=`${l.subject||l.type||"Letter"}${client?" · "+client:""}`.slice(0,120);
+  try{
+    let id=LE.id;
+    if(id){ const it=apItems(uid).find(x=>x.id===id); await db.doc(`approvals/${uid}/items/${id}`).update({title,client,letter:{...(it?.letter||{}),...l},status,note:mode==="send"?"":(it?.note||""),...(mode==="send"?{submittedAt:now}:{}),updatedAt:now}); }
+    else { const ref=await db.collection(`approvals/${uid}/items`).add({repId:uid,kind:"letter",title,client,letter:{details:"",...l},status,createdAt:now,updatedAt:now,...(mode==="send"?{submittedAt:now}:{})}); id=ref.id; }
+    if(mode==="send"){ await queueSet(uid,{id,kind:"letter"},"pending"); toast("Sent to Sahill to sign and stamp."); closeSheet(); }
+    else { toast("Draft saved."); LE.id=id; btn.disabled=false; }
+  }catch(err){ btn.disabled=false; toast("Couldn't save: "+(err?.message||err?.code||"error")); } }
+document.addEventListener("input",e=>{ if(!e.target.closest?.("#leForm")) return; if(e.target.id==="le_client") return; if(e.target.id==="le_date") LE.dateSet=true; clearTimeout(leT); leT=setTimeout(lePreview,250); });
+document.addEventListener("change",e=>{ const id=e.target.id; if(!id||!id.startsWith("le_")) return;
+  if(id==="le_tpl") leApply(+e.target.value); else if(id==="le_client") leClientChanged(); else if(id==="le_ack"){ $("#le_ackBox").hidden=!e.target.checked; if(e.target.checked&&!$("#le_ackName").value) $("#le_ackName").value=$("#le_client").value.trim(); lePreview(); } else lePreview(); });
+document.addEventListener("click",e=>{ const b=e.target.closest("[data-writeletter],[data-editletter],[data-lesave]"); if(!b) return; const d=b.dataset;
+  if(d.writeletter!==undefined){ if(!viewRep) return toast("Sign in first."); letterEditor(viewRep,null); return; }
+  if(d.editletter!==undefined){ const it=apItems(d.puid).find(x=>x.id===d.pid); if(it) letterEditor(d.puid,it); return; }
+  if(d.lesave){ leSave(d.lesave,b); } });
 async function draftLetter(uid,type,details,client,prev,changes){
   if(!sample) throw new Error("Layla needs Claude access");
   const p=`You are Layla Haddad, Head of Sales and line manager at Botany Properties L.L.C (real estate brokerage, Dubai, United Arab Emirates; TRN ${BOTANY.trn}). You prepare official letters on Botany's letterhead; ${BOTANY.signatory} (Sahill, the owner) signs and stamps them.
@@ -1269,7 +1360,7 @@ const TOUR=[
  {tab:"cal",sel:"#week",title:"9. Your week",text:"Dots show what's planned each day. Tap a day to see its viewings, follow-ups and reminders, and use + Add to book something."},
  {tab:"cal",sel:"#dayTitle",title:"10. At a viewing",text:"When you arrive, tap Check in (type where you are and paste a Google Maps pin). Take notes during the viewing, then Check out. Layla can summarise your notes and suggest the next step."},
  {tab:"papers",sel:"#mkQuick",card:true,title:"11. Brochures and invitations",text:"Make a property brochure or an invitation card personalised with the client's name, photos and details. Save it, download it, then duplicate it for the next client with one change."},
- {tab:"papers",sel:"#paperQuick",card:true,title:"12. Letters",text:"Need an official letter, like sick leave, annual leave, a salary certificate, an NOC or a letter to a client? Tap Ask Layla for a letter. She types it on Botany's letterhead, Sahill approves and stamps it, and it comes back here. Sales contracts use the official DLD / RERA forms, not this app."},
+ {tab:"papers",sel:"#paperQuick",card:true,title:"12. Letters",text:"Need an official letter, like sick leave, annual leave, a salary certificate, an NOC or a letter to a client? Tap Write a letter to pick a template (key handover, viewing confirmation, salary certificate and more) and type it yourself, or ask Layla to draft it. It goes on Botany's letterhead, Sahill approves and stamps it, and it comes back here. Sales contracts use the official DLD / RERA forms, not this app."},
  {tab:"papers",sel:"#docsPanel",card:true,title:"13. Make a document",text:"Commission invoices (VAT worked out for you), investment proposals, presentations and market updates. Layla writes them from your lead's notes. Revise and download."},
  {sel:"#hzBtn",title:"14. Layla is always here",text:"Tap L any time. Ask: questions and letters. Check-in: your daily numbers. Train me: off-plan, golden visa and objections. Roleplay: practise with a Dubai buyer, with live coaching. How I'm doing: a private chat about how you feel."},
  {title:"Your daily rhythm",text:"Calls and WhatsApps (log every one) → viewings (check in, take notes) → check-in with Layla → Finish my day. Tap ? at the top any time to see this tour again.",last:true}
