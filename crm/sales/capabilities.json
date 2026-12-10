@@ -1,0 +1,23 @@
+{
+  "db": {
+    "rules": [
+      { "path": "", "read": "interact", "write": "interact" },
+      { "path": "reports", "read": "owner", "write": "owner" },
+      { "path": "meta", "read": "view", "write": "owner" },
+      { "path": "approvals", "read": "owner", "write": "owner" },
+      { "path": "approvals/{self}", "read": "interact", "write": "interact" },
+      { "path": "official", "read": "owner", "write": "owner" },
+      { "path": "official/{self}", "read": "interact", "write": "owner" },
+      { "path": "dayreports", "read": "owner", "write": "owner" },
+      { "path": "dayreports/{self}", "read": "interact", "write": "interact" },
+      { "path": "periodreports", "read": "owner", "write": "owner" },
+      { "path": "periodreports/{self}", "read": "interact", "write": "interact" },
+      { "path": "staff", "read": "view", "write": "owner" },
+      { "path": "staff/{self}", "read": "view", "write": "interact" },
+      { "path": "data/users/{self}", "read": "interact", "write": "interact" }
+    ]
+  },
+  "downloads": {},
+  "sample": {},
+  "user": { "scopes": ["profile"] }
+}
