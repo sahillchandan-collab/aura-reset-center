@@ -351,7 +351,7 @@ const num=s=>+String(s??"").replace(/[^\d.]/g,"")||0;
 function toast(m){document.querySelectorAll(".toast").forEach(t=>t.remove());const t=document.createElement("div");t.className="toast";t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2800);}
 
 let db=null,user=null,sample=null,me=null,isOwner=false,viewRep=null,names={};
-let leads=[],acts=[],kpis=[],chats=[],playbook="",reports=[];
+let leads=[],acts=[],kpis=[],chats=[],playbook="",reports=[],notices=[];
 let coachLive=true;
 let tab="today",stageF="All",calDay=dxb(),calWeek=weekStart(dxb()),mode="ask",session="",busy=false,ctl=null;
 
@@ -982,8 +982,18 @@ document.addEventListener("click",e=>{ const b=e.target.closest("[data-writelett
    Built from the data the page already reads (leads, activities, papers, documents, day reports), so nothing extra is written per action.
    Sahill sees everyone's actions; an agent sees their own and anything done to their papers. The badge counts actions by other people since you last opened the bell. */
 let NF={seen:0,loaded:false,toastFrom:0,list:[],filter:"all"}, nfT=0;
+/* Sound: a short two-note chime made in the browser (no audio file). Browsers only allow sound after the viewer has tapped the page once, so the first tap unlocks it. */
+let nfAC=null;
+function nfUnlock(){ try{ nfAC=nfAC||new (window.AudioContext||window.webkitAudioContext)(); if(nfAC.state==="suspended") nfAC.resume().catch(()=>{}); }catch(_){} }
+document.addEventListener("pointerdown",nfUnlock,{capture:true}); document.addEventListener("keydown",nfUnlock,{capture:true});
+const nfMuted=()=>lsGet("nfMute_"+me,"")==="1";
+function nfChime(force){ if(!force&&nfMuted()) return; try{ navigator.vibrate?.([90,60,90]); }catch(_){}
+  try{ if(!nfAC) nfUnlock(); const c=nfAC; if(!c||c.state!=="running") return; const t=c.currentTime+.01;
+    [[880,0],[1318.5,.15]].forEach(([f,d])=>{ const o=c.createOscillator(), g=c.createGain(); o.type="sine"; o.frequency.value=f;
+      g.gain.setValueAtTime(.0001,t+d); g.gain.exponentialRampToValueAtTime(.28,t+d+.02); g.gain.exponentialRampToValueAtTime(.0001,t+d+.7);
+      o.connect(g); g.connect(c.destination); o.start(t+d); o.stop(t+d+.75); }); }catch(_){} }
 const nfName=uid=>uid===me?"You":((names[uid]||"Someone").split(" ")[0]);
-const nfAgo=at=>{ const m=Math.round((Date.now()-at)/60000); if(m<1) return "just now"; if(m<60) return m+" min ago"; const h=Math.round(m/60); if(h<24&&new Date(at).toDateString()===new Date().toDateString()) return h+" h ago";
+const nfAgo=at=>{ const m=Math.round((Date.now()-at)/60000); if(m<1) return "just now"; /* other devices' clocks can run ahead */ if(m<60) return m+" min ago"; const h=Math.round(m/60); if(h<24&&new Date(at).toDateString()===new Date().toDateString()) return h+" h ago";
   return new Date(at).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",timeZone:"Asia/Dubai"}); };
 function nfEvents(){ const ev=[], add=(at,actor,icon,text,go,kind)=>{ if(at&&Number.isFinite(+at)) ev.push({at:+at,actor,icon,text,go,kind}); };
   const vis=uid=>isOwner||uid===me;
@@ -1015,28 +1025,35 @@ function nfEvents(){ const ev=[], add=(at,actor,icon,text,go,kind)=>{ if(at&&Num
     if(it.decidedAt&&it.status==="changes") add(it.decidedAt,"owner","letter",`Sahill sent back "${ti}"${it.note?": "+it.note:""}`,go,"papers"); } }
   for(const d of docsList||[]){ if(!vis(d.repId)) continue; add(d.createdAt,d.repId,"contract",`${nfName(d.repId)} made ${d.type==="Invoice"?"a commission invoice":"a "+String(d.type||"document").toLowerCase()}${d.client?" for "+d.client:""}`,null,"papers"); }
   if(typeof DR!=="undefined") for(const uid in DR){ if(!vis(uid)) continue; for(const r of DR[uid]||[]) add(r.createdAt,uid,"todo",`${nfName(uid)}'s day report for ${fmtShort(r.date||r.id)}: ${r.stats?`${r.stats.contacts||0} contacts, ${r.stats.booked||0} booked, ${r.stats.held||0} held`:"filed"}`,{tab:"today"},"reports"); }
-  return ev.filter(e=>e.at<=Date.now()+60000).sort((a,b)=>b.at-a.at).slice(0,300); }
+  for(const n of notices){ if(!(isOwner||n.to==="all"||n.to===me)) continue; add(n.createdAt,"owner","reminder",`Message from Sahill${isOwner&&n.to!=="all"?" to "+nfName(n.to):""}: ${n.text||""}`,null,"msgs"); }
+  return ev.sort((a,b)=>b.at-a.at).slice(0,300); }
+const nfKey=e=>e.kind+"|"+e.at+"|"+e.text;
 const nfMine=e=>e.actor===me||(isOwner&&e.actor==="owner");
 const nfUnread=()=>NF.list.filter(e=>!nfMine(e)&&e.at>NF.seen).length;
 async function nfLoadSeen(){ let v=+(lsGet?.("nfSeen_"+me)||0)||0; try{ const x=await db.doc(`data/users/${me}/notif`).get(); if(x?.exists) v=Math.max(v,+x.data().seen||0); }catch(_){}
-  if(!v) v=Date.now()-24*3600e3; NF.seen=v; NF.loaded=true; NF.toastFrom=Date.now(); bellRefresh(); }
+  if(!v) v=Date.now()-24*3600e3; NF.seen=v; NF.loaded=true; bellRefresh(); setTimeout(()=>{ NF.primed=true; },4000); }
 function bellRefresh(){ clearTimeout(nfT); nfT=setTimeout(()=>{ if(!me) return; const prev=NF.list; NF.list=nfEvents();
     const n=NF.loaded?nfUnread():0, b=$("#bellN"); if(b){ b.hidden=!n; b.textContent=n>99?"99+":String(n); }
     const btn=$("#bellBtn"); if(btn) btn.setAttribute("aria-label",n?`Notifications, ${n} new`:"Notifications");
-    if(NF.loaded&&prev.length){ const fresh=NF.list.filter(e=>!nfMine(e)&&e.at>NF.toastFrom&&!prev.some(p=>p.at===e.at&&p.text===e.text)); if(fresh.length){ toast("🔔 "+fresh[0].text+(fresh.length>1?` (+${fresh.length-1} more)`:"")); NF.toastFrom=Math.max(...fresh.map(e=>e.at)); } }
+    /* New = not in the previous list (works even when another device's clock is wrong). The first list after loading only primes it. */
+    if(NF.loaded&&NF.primed){ const pk=new Set(prev.map(nfKey)); const fresh=NF.list.filter(e=>!nfMine(e)&&!pk.has(nfKey(e))); if(fresh.length){ nfChime(); toast("🔔 "+fresh[0].text+(fresh.length>1?` (+${fresh.length-1} more)`:"")); } }
     if($("#nfList")) nfRender(); },250); }
 function nfRender(){ const F=NF.filter, L=NF.list.filter(e=>F==="all"||e.kind===F).slice(0,120);
   $("#nfList").innerHTML=L.length?L.map((e,i)=>`<button type="button" class="nf ${!nfMine(e)&&e.at>NF.seenShown?"new":""}" data-nfi="${NF.list.indexOf(e)}"><span class="ic">${ICON[e.icon]||ICON.lead||""}</span><span style="min-width:0"><span class="t" style="display:block">${esc(e.text)}</span><span class="s" style="display:block">${esc(nfAgo(e.at))}</span></span></button>`).join(""):`<div class="empty">Nothing here yet. Every lead, call, viewing, deal, letter and report will show up here.</div>`; }
 async function nfOpen(){ NF.seenShown=NF.seen; NF.filter="all";
   $("#sheet").classList.remove("wide");
   $("#sheet").innerHTML=`<div class="head"><h2 id="sheetTitle">Notifications</h2><button class="btn ghost sm" type="button" data-close>Close</button></div>
-  <div class="tag">${isOwner?"Everything your team does in the CRM, newest first.":"Your actions, and anything Sahill or Layla does on your papers."}</div>
-  <div class="nfbar"><div class="seg" id="nfFilter">${[["all","All"],["leads","Leads"],["acts","Calls & viewings"],["papers","Papers"],["reports","Reports"]].map(([k,t])=>`<button type="button" data-v="${k}" aria-pressed="${k==="all"}">${t}</button>`).join("")}</div></div>
+  <div class="tag">${isOwner?"Everything your team does in the CRM, newest first.":"Your actions, and anything Sahill or Layla does on your papers."} A chime plays when something new happens while the CRM is open.</div>
+  <div class="nfbar"><div class="seg" id="nfFilter">${[["all","All"],["msgs","Messages"],["leads","Leads"],["acts","Calls & viewings"],["papers","Papers"],["reports","Reports"]].map(([k,t])=>`<button type="button" data-v="${k}" aria-pressed="${k==="all"}">${t}</button>`).join("")}</div><button class="btn ghost sm" type="button" id="nfSound" aria-pressed="${!nfMuted()}">${nfMuted()?"🔕 Sound off":"🔔 Sound on"}</button></div>
+  ${isOwner?`<form id="nfSend" style="display:grid;gap:8px;margin:6px 0 8px"><label class="f" for="nfMsg">Send a notification to your team<input id="nfMsg" maxlength="200" placeholder="e.g. Team meeting at 9:30 tomorrow" required></label><div class="btnrow"><select id="nfTo" aria-label="Send to"><option value="all">Everyone</option>${Object.keys(staffNames).filter(id=>id!==me).map(id=>`<option value="${esc(id)}">${esc(staffNames[id])}</option>`).join("")}</select><button class="btn or sm" type="submit">Send</button></div></form>`:""}
   <div id="nfList"></div>`;
   $("#sheetBg").hidden=false; nfRender();
-  const now=Date.now(); NF.seen=now; lsSet?.("nfSeen_"+me,String(now)); bellRefresh();
+  const now=Math.max(Date.now(),...NF.list.map(e=>e.at)); NF.seen=now; lsSet?.("nfSeen_"+me,String(now)); bellRefresh();
   try{ await db.doc(`data/users/${me}/notif`).set({seen:now}); }catch(_){} }
+document.addEventListener("submit",async e=>{ if(e.target.id!=="nfSend") return; e.preventDefault(); if(!isOwner) return; const text=$("#nfMsg").value.trim(); if(!text) return;
+  try{ await db.collection("notices").add({to:$("#nfTo").value||"all",text,by:me,createdAt:Date.now()}); $("#nfMsg").value=""; toast("Sent."); }catch(err){ toast("Couldn't send: "+(err?.code||"error")); } });
 document.addEventListener("click",e=>{ if(e.target.closest("#bellBtn")){ if(!me) return toast("Sign in first."); nfOpen(); return; }
+  const sb=e.target.closest("#nfSound"); if(sb){ const off=!nfMuted(); lsSet("nfMute_"+me,off?"1":""); sb.textContent=off?"🔕 Sound off":"🔔 Sound on"; sb.setAttribute("aria-pressed",String(!off)); if(!off) nfChime(true); return; }
   const f=e.target.closest("#nfFilter [data-v]"); if(f){ $("#nfFilter").querySelectorAll("[data-v]").forEach(b=>b.setAttribute("aria-pressed",String(b===f))); NF.filter=f.dataset.v; nfRender(); return; }
   const r=e.target.closest("[data-nfi]"); if(r){ const ev=NF.list[+r.dataset.nfi]; if(!ev?.go) return; const g=ev.go;
     if(g.paper){ closeSheet(); openPaper(g.uid,g.paper); return; }
@@ -1760,6 +1777,7 @@ renderTabs(); renderToday();
   db.collection("leads").onSnapshot(q=>{leads=docs(q);renderAll();},onErr);
   db.collection("activities").onSnapshot(q=>{acts=docs(q);renderAll();},onErr);
   db.collection("kpi").onSnapshot(q=>{kpis=docs(q);refreshNames();},onErr);
+  db.collection("notices").onSnapshot(q=>{notices=docs(q);bellRefresh();},()=>{});
   db.collection("docs").onSnapshot(q=>{docsList=docs(q);bellRefresh();if(tab==="papers"&&!docBusy&&!document.activeElement?.closest?.("#docForm"))renderDocsPanel();},onErr);
   db.collection("reports").onSnapshot(q=>{reports=docs(q);if(tab==="team")renderTeam();},()=>{});
   db.collection("chats").onSnapshot(q=>{chats=docs(q);if(hzOpen)renderChat();hzDot();},onErr);
