@@ -1,0 +1,285 @@
+<title>Botany Lead CRM</title>
+<meta name="claude:search" content="A property sales CRM for a real estate agent: a today list of follow-ups, a pipeline board from new lead to deal won, and a searchable list of all leads. Add a lead, log calls, WhatsApps and viewings, set the next step and date, and import leads from a CSV file. Also called a lead tracker, sales pipeline or contact manager.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Cormorant+Garamond:wght@600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: an agent's daily sales desk, quick and calm
+   IDEA a broker's lead board: index cards moving across a green baize from first call to keys handed over
+   PICTURE the pipeline board itself, columns of lead cards with the next step and date on each
+   COLOUR white ground, Botany green #283718 bands and active states, sage #8AAE5F support, gold #C9962E for due today, red for overdue
+   TYPE Cormorant Garamond for the page name (echoes the Botany wordmark) + Poppins for everything else
+   LAYOUT laptop: green header with figures, tabs, then the working view full width; phone: stacked header, tabs, one-column list, board scrolls sideways */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f130e);--soft:light-dark(#f3f6ef,#171d15);--card:light-dark(#ffffff,#1a2118);--ink:light-dark(#152012,#eef2ea);--mut:light-dark(#5f6d55,#9eab93);--line:light-dark(#dfe6d6,#2b3527);--green:#283718;--sage:#8AAE5F;--gold:light-dark(#b8841c,#e2b865);--red:light-dark(#c2372f,#ff7a70);--ok:light-dark(#2f7a3e,#6fd08a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Poppins,system-ui,sans-serif;overflow-x:clip}
+.pad{padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+header{background:var(--green);color:#eef2e8;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 22px);padding-bottom:20px}
+.hrow{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 24px;max-width:1400px;margin:0 auto}
+h1{font:600 clamp(32px,4vw,44px)/1 'Cormorant Garamond',serif;margin:0;letter-spacing:-.01em}
+h1 small{display:block;font:500 14px Poppins,sans-serif;color:#c3d0b6;margin-top:6px;letter-spacing:0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:10px;max-width:1400px;margin:16px auto 0}
+.stat{background:#ffffff12;border:1px solid #ffffff1f;border-radius:12px;padding:10px 14px}
+.stat b{display:block;font:700 24px Poppins,sans-serif;white-space:nowrap}
+.stat span{font-size:13px;color:#c3d0b6}
+.stat.due b{color:#f1c66a}.stat.late b{color:#ff9d94}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.btn{font:600 14px Poppins,sans-serif;border-radius:10px;min-height:44px;padding:0 16px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.btn:hover{border-color:var(--sage)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--sage);outline-offset:2px}
+.btn.pri{background:#f1c66a;border-color:#f1c66a;color:#1d2a13}
+.btn.ghost{background:transparent;color:#eef2e8;border-color:#ffffff40}
+.btn.wa{background:#1f8f4e;border-color:#1f8f4e;color:#fff}
+.btn.del{color:var(--red)}
+.bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;max-width:1400px;margin:0 auto;padding-block:16px}
+.tabs{display:flex;gap:4px;background:var(--soft);border-radius:12px;padding:4px}
+.tabs button{font:600 14px Poppins,sans-serif;border:0;background:transparent;color:var(--mut);border-radius:9px;min-height:40px;padding:0 16px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px #0002}
+.tabs i{font-style:normal;font-size:12px;background:var(--red);color:#fff;border-radius:99px;padding:1px 7px;margin-left:6px}
+input,select,textarea{font:16px Poppins,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 12px;width:100%}
+#q{max-width:280px}
+main{max-width:1400px;margin:0 auto;padding-bottom:48px}
+.board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(250px,1fr);gap:12px;overflow-x:auto;padding-bottom:12px;scroll-snap-type:x proximity}
+.col{background:var(--soft);border-radius:14px;padding:10px;min-height:300px;scroll-snap-align:start}
+.col h3{display:flex;justify-content:space-between;align-items:baseline;margin:2px 4px 10px;font:600 14px Poppins,sans-serif}
+.col h3 span{color:var(--mut);font-weight:500;font-size:13px;white-space:nowrap}
+.lc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin-bottom:8px;cursor:pointer;display:block;width:100%;text-align:left;font:inherit;color:inherit}
+.lc:hover{border-color:var(--sage)}
+.lc b{display:block;font-weight:600}
+.lc .m{font-size:13px;color:var(--mut)}
+.lc .n{font-size:13px;margin-top:6px;display:flex;justify-content:space-between;gap:8px}
+.tag{display:inline-block;max-width:100%;overflow:hidden;text-overflow:ellipsis;vertical-align:top;margin-top:8px;font-size:12px;font-weight:600;border-radius:99px;padding:2px 9px;background:var(--soft);color:var(--mut);white-space:nowrap}
+.late{color:var(--red);font-weight:600}.due{color:var(--gold);font-weight:600}
+.list{display:flex;flex-direction:column;gap:8px}
+.row{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto;gap:6px 16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;text-align:left;font:inherit;color:inherit;width:100%}
+.row:hover{border-color:var(--sage)}
+.row .r{text-align:right;white-space:nowrap}
+h2{font:600 18px Poppins,sans-serif;margin:18px 0 10px}
+h2 span{color:var(--mut);font-weight:500;font-size:14px}
+.empty{border:1.5px dashed var(--line);border-radius:16px;padding:28px;text-align:center;color:var(--mut)}
+.empty b{display:block;color:var(--ink);font-size:17px;margin-bottom:4px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:12px;color:var(--mut);font-weight:600;padding:8px;border-bottom:1.5px solid var(--line);white-space:nowrap}
+td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr{cursor:pointer}tbody tr:hover td{background:var(--soft)}
+.sheet{position:fixed;inset:0;background:#0007;display:flex;justify-content:flex-end;z-index:9}
+.panel{background:var(--bg);width:min(560px,100%);height:100%;overflow-y:auto;padding:20px max(20px,env(safe-area-inset-right,0px)) 40px 22px;padding-top:calc(20px + env(safe-area-inset-top,0px))}
+.panel h2{font-size:22px;margin:0 0 4px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
+label{display:block;font-size:13px;font-weight:600;color:var(--mut)}
+label input,label select,label textarea{margin-top:4px}
+.full{grid-column:1/-1}
+.stages{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.stages button{font:600 13px Poppins,sans-serif;border:1px solid var(--line);background:var(--card);color:var(--mut);border-radius:99px;min-height:36px;padding:0 12px;cursor:pointer}
+.stages button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+.log{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+.logadd{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:start}
+.logadd select{width:auto}
+.ev{border-left:3px solid var(--sage);padding:4px 0 4px 12px;margin:10px 0}
+.ev small{color:var(--mut);display:block;font-size:12.5px}
+.foot{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;margin-top:20px}
+.msg{font-size:13px;color:var(--mut);margin:8px 0 0}
+.err{color:var(--red)}
+@media(max-width:640px){.grid2{grid-template-columns:minmax(0,1fr)}#q{max-width:none}.bar{flex-direction:column;align-items:stretch}.row{grid-template-columns:minmax(0,1fr) auto}.row .src{display:none}}
+</style>
+
+<header class="pad">
+  <div class="hrow">
+    <h1>Lead desk<small>Botany Properties · Yasir Saleh</small></h1>
+    <div class="acts">
+      <label class="btn ghost" for="csv">Import CSV</label><input id="csv" type="file" accept=".csv,text/csv" hidden>
+      <button class="btn pri" id="add">+ New lead</button>
+    </div>
+  </div>
+  <div class="stats" id="stats"></div>
+</header>
+<div class="pad">
+  <div class="bar">
+    <div class="tabs" role="tablist">
+      <button role="tab" data-v="today" aria-selected="true">Today<i id="dueN" hidden></i></button>
+      <button role="tab" data-v="board" aria-selected="false">Pipeline</button>
+      <button role="tab" data-v="all" aria-selected="false">All leads</button>
+    </div>
+    <input id="q" type="search" placeholder="Search name, phone, area…" aria-label="Search leads">
+  </div>
+  <p class="msg" id="status">Connecting to the lead database…</p>
+</div>
+<main class="pad" id="view"></main>
+<div class="sheet" id="sheet" hidden><div class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="ptitle"></div></div>
+
+<script>
+{
+const STAGES = ['New', 'Contacted', 'Qualified', 'Viewing', 'Offer', 'Won', 'Lost'];
+const OPEN = STAGES.slice(0, 5);
+const SOURCES = ['Instagram comment', 'Instagram DM', 'Property Finder', 'Bayut', 'Dubizzle', 'Referral', 'Website', 'Walk-in', 'Existing client', 'Other'];
+const INTENTS = ['Buy', 'Rent', 'Sell', 'Let out', 'Management'];
+const TYPES = ['Studio', '1 bedroom', '2 bedroom', '3+ bedroom', 'Townhouse', 'Villa', 'Plot', 'Commercial'];
+const KINDS = ['Call', 'WhatsApp', 'Email', 'Viewing', 'Note'];
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const pad = (n) => String(n).padStart(2, '0');
+const todayStr = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
+const fmtDate = (s) => { if (!s) return ''; const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }); };
+const fmtWhen = (ms) => new Date(ms).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+const aed = (n) => n ? 'AED ' + (n >= 1e6 ? (n / 1e6).toFixed(n % 1e6 ? 2 : 0) + 'M' : n >= 1e3 ? Math.round(n / 1e3) + 'k' : n) : '';
+const digits = (p) => String(p || '').replace(/[^0-9]/g, '');
+const waLink = (p) => { let d = digits(p); if (d.startsWith('00')) d = d.slice(2); else if (d.startsWith('0')) d = '971' + d.slice(1); return d.length >= 9 ? 'https://wa.me/' + d : ''; };
+const dueState = (l) => !l.nextDate || !OPEN.includes(l.stage) ? '' : l.nextDate < todayStr() ? 'late' : l.nextDate === todayStr() ? 'due' : '';
+const opts = (list, v) => list.map((x) => `<option${x === v ? ' selected' : ''}>${esc(x)}</option>`).join('');
+
+let db = null, coll = null, leads = [], view = 'today', loaded = false, editing = null;
+try { const v = localStorage.getItem('crm-view'); if (v) view = v; } catch (e) {}
+
+// ---------- rendering ----------
+function stats() {
+  const open = leads.filter((l) => OPEN.includes(l.stage));
+  const t = todayStr(), m = t.slice(0, 7);
+  const late = open.filter((l) => l.nextDate && l.nextDate < t).length, due = open.filter((l) => l.nextDate === t).length;
+  const won = leads.filter((l) => l.stage === 'Won' && (l.wonAt || '').slice(0, 7) === m).length;
+  const pipe = open.reduce((s, l) => s + (+l.budget || 0), 0);
+  $('stats').innerHTML = [['Open leads', open.length, ''], ['Due today', due, 'due'], ['Overdue', late, 'late'], ['Viewings stage', open.filter((l) => l.stage === 'Viewing').length, ''], ['Won this month', won, ''], ['Open budgets', aed(pipe) || 'AED 0', '']]
+    .map(([k, v, c]) => `<div class="stat ${c}"><b>${esc(v)}</b><span>${k}</span></div>`).join('');
+  const n = late + due; $('dueN').hidden = !n; $('dueN').textContent = n;
+}
+function match(l) {
+  const q = $('q').value.trim().toLowerCase(); if (!q) return true;
+  return [l.name, l.phone, l.email, l.areas, l.source, l.type, l.intent, l.stage].some((x) => String(x || '').toLowerCase().includes(q));
+}
+const card = (l) => { const d = dueState(l);
+  return `<button class="lc" data-id="${esc(l.id)}"><b>${esc(l.name || 'Unnamed lead')}</b><span class="m">${esc([l.intent, l.type].filter(Boolean).join(' · '))}${l.budget ? ' · ' + esc(aed(+l.budget)) : ''}</span>
+  ${l.areas ? `<span class="m" style="display:block">${esc(l.areas)}</span>` : ''}
+  <span class="n"><span class="${d}">${l.nextDate ? esc((d === 'late' ? 'Overdue ' : '') + fmtDate(l.nextDate)) + (l.nextAction ? ' · ' + esc(l.nextAction) : '') : '<span class="m">No next step</span>'}</span></span>${l.source ? `<span class="tag">${esc(l.source)}</span>` : ''}</button>`; };
+const row = (l) => { const d = dueState(l);
+  return `<button class="row" data-id="${esc(l.id)}"><span><b>${esc(l.name || 'Unnamed lead')}</b><span class="m" style="display:block;color:var(--mut);font-size:13px">${esc(l.stage)} · ${esc([l.intent, l.type, l.areas].filter(Boolean).join(' · '))}</span></span>
+  <span class="src m" style="color:var(--mut);font-size:13px">${l.nextAction ? esc(l.nextAction) : ''}</span><span class="r ${d}">${l.nextDate ? esc((d === 'late' ? 'Overdue · ' : d === 'due' ? 'Today · ' : '') + fmtDate(l.nextDate)) : '<span style="color:var(--mut)">No date</span>'}</span></button>`; };
+function render() {
+  document.querySelectorAll('.tabs button').forEach((b) => b.setAttribute('aria-selected', b.dataset.v === view));
+  stats(); const v = $('view');
+  if (!loaded) { v.innerHTML = ''; return; }
+  const L = leads.filter(match);
+  if (!leads.length) { v.innerHTML = `<div class="empty"><b>No leads yet</b>Add your first lead, or import a CSV with columns such as name, phone, email, source, budget, areas, stage and notes.<div style="margin-top:14px"><button class="btn pri" data-act="add">+ New lead</button></div></div>`; return; }
+  if (view === 'board') {
+    v.innerHTML = `<div class="board">${STAGES.map((s) => { const c = L.filter((l) => l.stage === s); const sum = c.reduce((a, l) => a + (+l.budget || 0), 0);
+      return `<section class="col"><h3>${s}<span>${c.length}${sum ? ' · ' + esc(aed(sum)) : ''}</span></h3>${c.sort((a, b) => (a.nextDate || '9').localeCompare(b.nextDate || '9')).map(card).join('') || '<p class="m" style="color:var(--mut);font-size:13px;margin:6px 4px">Empty</p>'}</section>`; }).join('')}</div>`;
+  } else if (view === 'all') {
+    v.innerHTML = `<div class="scroll"><table><thead><tr><th>Name</th><th>Stage</th><th>Source</th><th>Budget</th><th>Next step</th><th>Phone</th></tr></thead><tbody>${L.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0)).map((l) => `<tr data-id="${esc(l.id)}"><td><b>${esc(l.name || 'Unnamed lead')}</b><br><span style="color:var(--mut);font-size:13px">${esc([l.intent, l.type, l.areas].filter(Boolean).join(' · '))}</span></td><td>${esc(l.stage)}</td><td>${esc(l.source || '')}</td><td style="white-space:nowrap">${esc(aed(+l.budget))}</td><td class="${dueState(l)}">${esc(l.nextDate ? fmtDate(l.nextDate) : '')}${l.nextAction ? '<br><span style="color:var(--mut);font-weight:400;font-size:13px">' + esc(l.nextAction) + '</span>' : ''}</td><td style="white-space:nowrap">${esc(l.phone || '')}</td></tr>`).join('')}</tbody></table></div>${L.length ? '' : '<p class="msg">No leads match the search.</p>'}`;
+  } else {
+    const open = L.filter((l) => OPEN.includes(l.stage)), t = todayStr();
+    const late = open.filter((l) => l.nextDate && l.nextDate < t).sort((a, b) => a.nextDate.localeCompare(b.nextDate));
+    const due = open.filter((l) => l.nextDate === t);
+    const none = open.filter((l) => !l.nextDate);
+    const soon = open.filter((l) => l.nextDate && l.nextDate > t).sort((a, b) => a.nextDate.localeCompare(b.nextDate)).slice(0, 8);
+    const sec = (title, list, hint) => `<h2>${title} <span>${list.length}</span></h2>${list.length ? `<div class="list">${list.map(row).join('')}</div>` : `<p class="msg">${hint}</p>`}`;
+    v.innerHTML = sec('Overdue', late, 'Nothing overdue.') + sec('Due today', due, 'Nothing else due today.') + sec('Open leads with no next step', none, 'Every open lead has a next step.') + sec('Coming up', soon, 'Nothing scheduled after today.');
+  }
+}
+
+// ---------- lead panel ----------
+function openLead(l) {
+  editing = l ? JSON.parse(JSON.stringify(l)) : { stage: 'New', source: 'Instagram comment', intent: 'Buy', notes: [] };
+  const e = editing, wa = waLink(e.phone);
+  $('panel').innerHTML = `<h2 id="ptitle">${l ? esc(e.name || 'Lead') : 'New lead'}</h2>
+    ${l ? `<p class="msg">Added ${esc(fmtWhen(e.createdAt))}${e.phone ? ' · ' + esc(e.phone) : ''}</p>` : ''}
+    <div class="stages" id="stg">${STAGES.map((s) => `<button type="button" data-s="${s}" aria-pressed="${s === e.stage}">${s}</button>`).join('')}</div>
+    <form id="f" class="grid2">
+      <label class="full">Name<input id="f-name" required value="${esc(e.name)}" autocomplete="off"></label>
+      <label>Phone<input id="f-phone" type="tel" value="${esc(e.phone)}" placeholder="+971 50 555 0100"></label>
+      <label>Email<input id="f-email" type="email" value="${esc(e.email)}"></label>
+      <label>Source<select id="f-source">${opts(SOURCES, e.source)}</select></label>
+      <label>Looking to<select id="f-intent">${opts(INTENTS, e.intent)}</select></label>
+      <label>Property type<select id="f-type"><option value=""></option>${opts(TYPES, e.type)}</select></label>
+      <label>Budget (AED)<input id="f-budget" type="number" min="0" step="10000" inputmode="numeric" value="${esc(e.budget)}"></label>
+      <label class="full">Areas<input id="f-areas" value="${esc(e.areas)}" placeholder="Dubai South, Arjan, JVC"></label>
+      <label>Next step<input id="f-nextAction" value="${esc(e.nextAction)}" placeholder="Send shortlist"></label>
+      <label>On<input id="f-nextDate" type="date" value="${esc(e.nextDate)}"></label>
+      <label class="full" id="lostWrap"${e.stage === 'Lost' ? '' : ' hidden'}>Why lost<input id="f-lostReason" value="${esc(e.lostReason)}"></label>
+    </form>
+    <div class="foot"><div class="acts">${wa ? `<a class="btn wa" href="${wa}" target="_blank" rel="noopener">WhatsApp</a>` : ''}</div>
+      <div class="acts"><button class="btn" id="cancel" type="button">Close</button><button class="btn pri" id="save" type="button">${l ? 'Save' : 'Add lead'}</button></div></div>
+    <p class="msg" id="pmsg"></p>
+    ${l ? `<div class="log"><h2 style="margin-top:0">Activity</h2>
+      <div class="logadd"><select id="lk" aria-label="Activity type">${opts(KINDS, 'Call')}</select><textarea id="lt" rows="2" placeholder="What happened?"></textarea><button class="btn" id="logb" type="button">Log</button></div>
+      ${(e.notes || []).slice().reverse().map((n) => `<div class="ev"><small>${esc(n.kind)} · ${esc(fmtWhen(n.at))}</small>${esc(n.text)}</div>`).join('') || '<p class="msg">No activity logged yet.</p>'}
+      <div class="foot"><span></span><button class="btn del" id="del" type="button">Delete lead</button></div></div>` : ''}`;
+  $('sheet').hidden = false; $('f-name').focus();
+  $('stg').onclick = (ev) => { const b = ev.target.closest('button'); if (!b) return; editing.stage = b.dataset.s; refreshStages(); $('lostWrap').hidden = editing.stage !== 'Lost'; };
+  $('cancel').onclick = close; $('save').onclick = save;
+  if (l) { $('logb').onclick = logIt; $('del').onclick = delIt; }
+}
+function refreshStages() { document.querySelectorAll('#stg button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.s === editing.stage)); }
+function readForm() { ['name', 'phone', 'email', 'source', 'intent', 'type', 'budget', 'areas', 'nextAction', 'nextDate', 'lostReason'].forEach((k) => { const el = $('f-' + k); if (el) editing[k] = k === 'budget' ? (el.value ? +el.value : '') : el.value.trim(); }); }
+function close() { $('sheet').hidden = true; editing = null; }
+async function write(e) {
+  if (!coll) { $('pmsg').textContent = 'Not connected to the lead database.'; return false; }
+  const now = Date.now(); e.updatedAt = now; if (!e.createdAt) e.createdAt = now;
+  if (e.stage === 'Won' && !e.wonAt) e.wonAt = todayStr();
+  const ref = e.id ? coll.doc(e.id) : coll.doc(); e.id = ref.id;
+  try { await ref.set(e); return true; } catch (err) { $('pmsg').innerHTML = `<span class="err">Could not save: ${esc(err.code === 'permission_denied' ? 'you need edit access to this CRM' : err.message || err.code)}</span>`; return false; }
+}
+async function save() { readForm(); if (!editing.name) { $('pmsg').innerHTML = '<span class="err">Add a name first.</span>'; return; } const e = editing; if (await write(e)) close(); }
+async function logIt() {
+  const text = $('lt').value.trim(); if (!text) return; readForm();
+  editing.notes = [...(editing.notes || []), { at: Date.now(), kind: $('lk').value, text }];
+  if (editing.stage === 'New' && ['Call', 'WhatsApp', 'Email'].includes($('lk').value)) editing.stage = 'Contacted';
+  if (await write(editing)) { const l = editing; openLead(l); }
+}
+async function delIt() {
+  const b = $('del');
+  if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'Tap again to delete'; return; }
+  try { await coll.doc(editing.id).delete(); close(); } catch (err) { $('pmsg').innerHTML = `<span class="err">Could not delete: ${esc(err.message || err.code)}</span>`; }
+}
+
+// ---------- CSV import ----------
+function parseCSV(text) {
+  const rows = []; let r = [], f = '', q = false;
+  for (let i = 0; i < text.length; i++) { const c = text[i];
+    if (q) { if (c === '"' && text[i + 1] === '"') { f += '"'; i++; } else if (c === '"') q = false; else f += c; }
+    else if (c === '"') q = true; else if (c === ',') { r.push(f); f = ''; } else if (c === '\n' || c === '\r') { if (c === '\r' && text[i + 1] === '\n') i++; r.push(f); rows.push(r); r = []; f = ''; } else f += c; }
+  if (f || r.length) { r.push(f); rows.push(r); }
+  return rows.filter((x) => x.some((v) => v.trim()));
+}
+$('csv').addEventListener('change', async (ev) => {
+  const file = ev.target.files[0]; ev.target.value = ''; if (!file) return;
+  if (!coll) { $('status').textContent = 'Not connected to the lead database, so nothing was imported.'; return; }
+  const rows = parseCSV(await file.text()); if (rows.length < 2) { $('status').textContent = 'That file has no lead rows.'; return; }
+  const head = rows[0].map((h) => h.trim().toLowerCase());
+  const col = (...names) => head.findIndex((h) => names.some((n) => h.includes(n)));
+  const ix = { name: col('name'), phone: col('phone', 'mobile', 'whatsapp'), email: col('email'), source: col('source'), budget: col('budget', 'price'), areas: col('area', 'location', 'community'), stage: col('stage', 'status'), notes: col('note', 'comment'), intent: col('intent', 'looking', 'purpose'), type: col('type', 'bed') };
+  if (ix.name < 0) { $('status').textContent = 'Import needs a column called name.'; return; }
+  let ok = 0; $('status').textContent = `Importing ${rows.length - 1} leads…`;
+  for (const r of rows.slice(1)) {
+    const g = (k) => ix[k] >= 0 ? (r[ix[k]] || '').trim() : '';
+    const st = STAGES.find((s) => s.toLowerCase() === g('stage').toLowerCase()) || 'New';
+    const e = { name: g('name'), phone: g('phone'), email: g('email'), source: g('source') || 'Other', intent: g('intent') || 'Buy', type: g('type'), budget: +digits(g('budget')) || '', areas: g('areas'), stage: st, notes: g('notes') ? [{ at: Date.now(), kind: 'Note', text: g('notes') }] : [] };
+    if (e.name && await write(e)) ok++;
+  }
+  $('status').textContent = `Imported ${ok} of ${rows.length - 1} leads.`;
+});
+
+// ---------- events ----------
+document.querySelector('.tabs').addEventListener('click', (ev) => { const b = ev.target.closest('button'); if (!b) return; view = b.dataset.v; try { localStorage.setItem('crm-view', view); } catch (e) {} render(); });
+$('q').addEventListener('input', render);
+$('add').addEventListener('click', () => openLead(null));
+$('view').addEventListener('click', (ev) => { if (ev.target.closest('[data-act=add]')) return openLead(null); const el = ev.target.closest('[data-id]'); if (el) openLead(leads.find((l) => l.id === el.dataset.id)); });
+$('sheet').addEventListener('click', (ev) => { if (ev.target === $('sheet')) close(); });
+document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && !$('sheet').hidden) close(); });
+render();
+
+// ---------- data ----------
+(async () => {
+  const timer = setTimeout(() => { if (!loaded) $('status').textContent = 'Still connecting… if this persists, open the CRM inside Claude while signed in.'; }, 10000);
+  db = await (window.claude?.use ? window.claude.use('db') : null);
+  if (!db) { clearTimeout(timer); $('status').textContent = 'The lead database is not available in this view. Open the CRM on claude.ai while signed in.'; return; }
+  coll = db.collection('leads');
+  coll.onSnapshot((snap) => {
+    clearTimeout(timer); loaded = true;
+    leads = snap.docs.map((d) => ({ ...d.data(), id: d.id }));
+    $('status').textContent = snap.metadata && snap.metadata.fromCache ? 'Showing saved copy, syncing…' : '';
+    render();
+  }, (err) => { clearTimeout(timer); $('status').innerHTML = `<span class="err">${err.code === 'permission_denied' ? 'You need edit access to see these leads. Ask the owner to add you as a Contributor or Editor.' : 'Could not load leads: ' + esc(err.message || err.code)}</span>`; });
+})();
+}
+</script>
