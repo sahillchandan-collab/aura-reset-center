@@ -1,0 +1,303 @@
+<title>FounderTales playbook</title>
+<meta name="claude:search" content="A sales and content playbook for a founder-story PR company: a filterable list of founders with their story beats and outreach notes, a low-cost AI reel template with credit costs, a four-week posting and outreach calendar, outreach message templates with copy buttons, and a package ladder from free preview film to PR retainer. Also called a PR pipeline, content calendar or founder outreach plan.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121110);--ink:light-dark(#171512,#f1ece3);--mut:light-dark(#625c52,#ada597);--line:light-dark(#e6e1d8,#2c2924);--soft:light-dark(#f7f4ee,#1a1816);--amber:#f0a43a;--amb2:light-dark(#9a5d08,#f0a43a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Poppins,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:#111;color:#f4efe6;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 3rem)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:end}
+h1{font:400 clamp(52px,8vw,96px)/.9 "Bebas Neue",Impact,sans-serif;margin:0;letter-spacing:.01em}
+h2{font:400 clamp(34px,4.5vw,52px)/1 "Bebas Neue",Impact,sans-serif;margin:0 0 6px}
+h3{font-size:17px;margin:0 0 4px}
+.lede{font-size:18px;max-width:46ch;opacity:.9;margin:.8em 0 0}
+.facts{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:22px;font-size:14px;opacity:.95}
+.facts b{display:block;font:400 34px/1 "Bebas Neue",sans-serif;color:var(--amber)}
+.ladder{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;align-items:end;height:clamp(240px,30vw,340px)}
+.rung{background:#1e1c19;border-top:4px solid var(--amber);border-radius:6px 6px 0 0;padding:10px 9px;display:flex;flex-direction:column;justify-content:flex-start;font-size:12.5px;line-height:1.3}
+.rung b{font:400 22px/1 "Bebas Neue",sans-serif;color:#fff;margin-bottom:4px}
+.rung span{color:var(--amber);font-weight:600;margin-top:auto}
+.rung:nth-child(1){height:30%;background:#191816}.rung:nth-child(2){height:46%}.rung:nth-child(3){height:62%}.rung:nth-child(4){height:80%}.rung:nth-child(5){height:100%;background:#2a2116}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px)}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
+.nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;padding:10px 14px;border-radius:999px;min-height:44px;display:flex;align-items:center}
+.nav a:hover,.nav a:focus-visible{background:var(--soft)}
+html{scroll-padding-top:72px}
+.sub{color:var(--mut);max-width:70ch;margin:0 0 20px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px}
+.chip{font:500 14px Poppins,sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:9px 15px;min-height:44px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+input[type=search]{font:16px Poppins,sans-serif;padding:10px 14px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);min-height:44px;flex:1 1 220px;max-width:340px}
+:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.count{color:var(--mut);font-size:14px;margin-left:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--bg);display:flex;flex-direction:column;gap:6px}
+.top{display:flex;gap:8px;align-items:flex-start;justify-content:space-between}
+.co{font:400 26px/1 "Bebas Neue",sans-serif;letter-spacing:.01em}
+.who{font-weight:500;font-size:14.5px}
+.meta{color:var(--mut);font-size:13.5px}
+.tag{flex:none;font-size:12px;font-weight:600;border-radius:999px;padding:3px 9px;background:var(--soft);color:var(--mut)}
+.tag.A{background:var(--amber);color:#111}.tag.anchor{background:#111;color:var(--amber)}
+.hook{font:400 21px/1.1 "Bebas Neue",sans-serif;color:var(--amb2);letter-spacing:.01em}
+.sig{font-size:14px}
+.why{font-size:14px;color:var(--mut)}
+.chk{font-size:13px;border-left:3px solid var(--amber);padding-left:8px;color:var(--mut)}
+details{font-size:14px;border-top:1px solid var(--line);padding-top:8px;margin-top:auto}
+summary{cursor:pointer;font-weight:500;min-height:32px;display:flex;align-items:center}
+details ol{margin:6px 0 8px;padding-left:20px}details li{margin:2px 0}
+.links{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13px}
+.links a{color:var(--amb2);overflow-wrap:anywhere}
+.alt{background:var(--soft)}
+.film{background:#000;border-radius:10px;padding:16px 10px;position:relative;margin-bottom:22px;overflow-x:auto}
+.film::before,.film::after{content:"";position:absolute;left:10px;right:10px;height:6px;background:repeating-linear-gradient(90deg,#3a3a3a 0 10px,transparent 10px 20px)}
+.film::before{top:4px}.film::after{bottom:4px}
+.frames{display:grid;grid-template-columns:repeat(8,minmax(92px,1fr));gap:6px}
+.fr{aspect-ratio:9/14;border-radius:4px;padding:8px 7px;display:flex;flex-direction:column;justify-content:space-between;font-size:12px;line-height:1.25;background:#f4e3c4;color:#1d1d1d}
+.fr.m{background:var(--amber)}
+.fr b{font:400 24px/1 "Bebas Neue",sans-serif}
+.fr i{font-style:normal;font-size:11px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:500}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.tot td{font-weight:600;border-top:2px solid var(--ink)}
+.tw{overflow-x:auto}
+.cal{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.day{border:1px solid var(--line);border-radius:10px;padding:10px;font-size:13.5px;background:var(--bg);display:flex;flex-direction:column;gap:4px}
+.day .d{font-weight:600;font-size:12.5px;color:var(--mut)}
+.day .k{font-weight:600}
+.day .c{margin-top:auto;font-size:12px;color:var(--amb2);font-weight:600}
+.day.pub{border-top:4px solid var(--amber)}.day.priv{border-top:4px solid var(--mut)}
+.wk{font:400 24px/1 "Bebas Neue",sans-serif;margin:18px 0 8px}
+.bars{display:grid;gap:8px;margin-top:10px}
+.bar{display:grid;grid-template-columns:150px minmax(0,1fr) 70px;gap:10px;align-items:center;font-size:14px}
+.bar div{height:16px;background:var(--amber);border-radius:3px}
+.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-bottom:22px}
+.st{border-top:4px solid var(--amber);background:var(--bg);border-radius:0 0 8px 8px;padding:10px;font-size:13.5px}
+.st b{display:block;font:400 22px/1 "Bebas Neue",sans-serif}
+.msg{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--bg);margin-bottom:12px}
+.mh{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:6px}
+.mh button{font:500 14px Poppins,sans-serif;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:8px;padding:8px 14px;min-height:40px;cursor:pointer}
+.msg pre{white-space:pre-wrap;font:14.5px/1.55 Poppins,sans-serif;margin:0;color:var(--ink)}
+.rules{columns:2 320px;gap:28px;padding-left:20px}.rules li{margin-bottom:8px;break-inside:avoid}
+.note{font-size:13.5px;color:var(--mut)}
+.foot{background:#111;color:#cfc8bb;font-size:13.5px}
+.foot a{color:var(--amber)}
+@media(max-width:900px){.hgrid{grid-template-columns:1fr}.steps{grid-template-columns:repeat(3,minmax(0,1fr))}.two{grid-template-columns:1fr}}
+@media(max-width:700px){.cal{grid-template-columns:1fr}.ladder{height:260px}.rung{font-size:11px;padding:8px 6px}.rung b{font-size:17px}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.bar{grid-template-columns:110px minmax(0,1fr) 60px}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}.stack td.n{text-align:start}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+
+<header class="band hero">
+ <div class="wrap hgrid">
+  <div>
+   <h1>FounderTales playbook</h1>
+   <p class="lede">Make a free 25-credit film of a founder's public story, send it privately, and turn the yes into a paid feature, then press, then a PR retainer.</p>
+   <div class="facts" id="facts"><div><b id="fN">52</b>founders researched</div><div><b>≈ 25</b>credits per spec film</div><div><b>≈ 520</b>credits a month at full pace</div><div><b>10 days</b>outreach per founder</div></div>
+  </div>
+  <div class="ladder" aria-label="Package ladder from free spec film to retainer">
+   <div class="rung"><b>Spec film</b>Private preview of their story<span>Free</span></div>
+   <div class="rung"><b>Feature</b>Own-likeness reel, article, cut-downs<span>AED 3.5–5k</span></div>
+   <div class="rung"><b>+ Press</b>Press release, wire, journalist pitching<span>AED 9–12k</span></div>
+   <div class="rung"><b>PR package</b>2–3 sponsored articles in known UAE titles<span>AED 20–35k + outlet fees</span></div>
+   <div class="rung"><b>Retainer</b>Monthly story, pitches, awards, LinkedIn<span>AED 8–15k / month</span></div>
+  </div>
+ </div>
+</header>
+
+<nav class="nav" aria-label="Sections"><a href="#founders">Founders</a><a href="#template">Reel template</a><a href="#calendar">Calendar</a><a href="#outreach">Outreach</a><a href="#packages">Packages</a></nav>
+
+<section class="band" id="founders">
+ <div class="wrap">
+  <h2>Who we film</h2>
+  <p class="sub"><b>Anchors</b> are well-known UAE founders whose dramatised stories we post publicly to build the audience. <b>Prospects</b> are recently funded or fast-growing founders who get a private spec film and the outreach sequence. Priority A means a recent milestone and a strong personal story. Facts come from public reporting; re-open the sources before anything is published.</p>
+  <div class="tools" role="group" aria-label="Filter founders">
+   <button class="chip" data-f="all" aria-pressed="true">All</button>
+   <button class="chip" data-f="A" aria-pressed="false">Priority A</button>
+   <button class="chip" data-f="tech" aria-pressed="false">Tech prospects</button>
+   <button class="chip" data-f="consumer" aria-pressed="false">Consumer prospects</button>
+   <button class="chip" data-f="anchor" aria-pressed="false">Anchors</button>
+   <input type="search" id="q" placeholder="Search name, company, sector" aria-label="Search founders">
+   <span class="count" id="count"></span>
+  </div>
+  <div class="grid" id="list"><p class="note">Loading founders…</p></div>
+ </div>
+</section>
+
+<section class="band alt" id="template">
+ <div class="wrap">
+  <h2>The 25-credit reel</h2>
+  <p class="sub">Seven acts in about 45 seconds. Amber frames move (a 5-second Grok Video Lite clip, 5 credits); cream frames are stills with a slow zoom, done free in the sandbox. Spec films use an anonymous actor seen from behind or in silhouette and a house narrator voice; the founder's own face and voice only come in the paid feature, after they sign the release.</p>
+  <div class="film"><div class="frames">
+   <div class="fr"><b>0</b><span>Hook</span><i>3 s · big type</i></div>
+   <div class="fr m"><b>1</b><span>Origin</span><i>6 s · motion</i></div>
+   <div class="fr"><b>2</b><span>Struggle</span><i>6 s · still</i></div>
+   <div class="fr m"><b>3</b><span>Turning point</span><i>6 s · motion</i></div>
+   <div class="fr"><b>4</b><span>Breakthrough</span><i>6 s · still</i></div>
+   <div class="fr m"><b>5</b><span>Today</span><i>7 s · motion</i></div>
+   <div class="fr"><b>6</b><span>Lesson</span><i>6 s · still</i></div>
+   <div class="fr"><b>7</b><span>End card</span><i>4 s · free</i></div>
+  </div></div>
+  <div class="two">
+   <div class="tw"><table class="stack">
+    <thead><tr><th>Item</th><th>Spec</th><th>Feature</th></tr></thead>
+    <tbody>
+     <tr><td>Character sheet (GPT Image)</td><td class="n">1</td><td class="n">1–2</td></tr>
+     <tr><td>6 story stills (GPT Image, 1 cr each)</td><td class="n">6</td><td class="n">6</td></tr>
+     <tr><td>Motion shots (Grok Lite 5 s, 5 cr each)</td><td class="n">15</td><td class="n">30</td></tr>
+     <tr><td>Voice-over (ElevenLabs v4 Turbo)</td><td class="n">2–3</td><td class="n">2–3</td></tr>
+     <tr><td>Retake allowance</td><td class="n">2</td><td class="n">5–10</td></tr>
+     <tr><td>Assembly, captions, titles</td><td class="n">0</td><td class="n">0</td></tr>
+     <tr class="tot"><td>Credits per reel</td><td class="n">≈ 25</td><td class="n">≈ 45–60</td></tr>
+    </tbody></table></div>
+   <div>
+    <h3>How one reel gets made</h3>
+    <ol>
+     <li>Fill the story file from public sources, with a link for every fact.</li>
+     <li>Write 6 voice lines, 105–120 words in total.</li>
+     <li>Make one character sheet, then 6 stills that reference it.</li>
+     <li>Animate acts 1, 3 and 5 (feature: all six).</li>
+     <li>Generate the narrator voice in one take.</li>
+     <li>Run <code>render.py</code> in the Higgsfield sandbox. Act changes land in the narrator's pauses, so audio is never cut.</li>
+     <li>Check the contact sheet and listen through once.</li>
+    </ol>
+    <p class="note">Template files: <code>marketing/foundertales/template/</code> (README, prompts, story format, render script). Prices are Higgsfield quotes from 15 Dec 2026.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="calendar">
+ <div class="wrap">
+  <h2>First four weeks</h2>
+  <p class="sub">Starts Monday 4 January 2027. Amber-topped days are public posts; grey-topped days are private outreach and are never posted. Client features replace Friday's roundup as soon as one is sold.</p>
+  <div id="cal"></div>
+  <h3 style="margin-top:26px">Credits per month at this pace</h3>
+  <div class="bars" id="bars"></div>
+  <p class="note">The Plus plan gives 1,200 credits a month, so about 680 stay free for Botany videos.</p>
+ </div>
+</section>
+
+<section class="band alt" id="outreach">
+ <div class="wrap">
+  <h2>Ten days per founder</h2>
+  <p class="sub">Stop the moment they reply, decline or ask not to be contacted, and log every touch. Use only contact details the company publishes itself. Replace each {placeholder} before sending.</p>
+  <div class="steps">
+   <div class="st"><b>Day 0</b>Email with the private film link</div>
+   <div class="st"><b>Day 1</b>LinkedIn connection note</div>
+   <div class="st"><b>Day 3</b>Instagram DM</div>
+   <div class="st"><b>Day 5</b>LinkedIn message with the benefit</div>
+   <div class="st"><b>Day 7</b>Email follow-up with the offer</div>
+   <div class="st"><b>Day 10</b>Email to close the loop</div>
+  </div>
+  <div id="msgs"></div>
+ </div>
+</section>
+
+<section class="band" id="packages">
+ <div class="wrap">
+  <h2>What we sell</h2>
+  <p class="sub">The film opens the door; PR is the business. Prices are suggestions to set yourself.</p>
+  <div class="tw"><table class="stack">
+   <thead><tr><th>Package</th><th>What the founder gets</th><th>Price (AED)</th></tr></thead>
+   <tbody>
+    <tr><td><b>Spec film</b></td><td>Private 45 s film of their public story, sent in outreach</td><td class="n">Free</td></tr>
+    <tr><td><b>Feature</b></td><td>Own-likeness reel from their photos, long-form FounderTales article, posts on FounderTales Instagram and LinkedIn, 3 cut-downs (15 s, 30 s, square)</td><td class="n">3,500–5,000</td></tr>
+    <tr><td><b>Feature + Press</b></td><td>Feature, plus a press release written, sent through a wire service and pitched to 20–30 relevant journalists (coverage not guaranteed)</td><td class="n">9,000–12,000</td></tr>
+    <tr><td><b>PR package</b></td><td>Feature + Press, plus 2–3 sponsored articles in known UAE titles at each outlet's rate card (labelled sponsored), interview prep, a month of founder LinkedIn posts</td><td class="n">20,000–35,000 + outlet fees</td></tr>
+    <tr><td><b>Retainer</b></td><td>Monthly story asset, 2 journalist pitches, award and speaking submissions, founder LinkedIn</td><td class="n">8,000–15,000 / month</td></tr>
+   </tbody></table></div>
+  <h3 style="margin-top:26px">Why founders buy</h3>
+  <ul class="rules">
+   <li><b>Investor-ready story.</b> A film and article they drop into decks, data rooms and investor updates, and their VCs can share in portfolio showcases.</li>
+   <li><b>Credibility at a glance.</b> "As featured on FounderTales" and press links on their site and LinkedIn.</li>
+   <li><b>Hiring.</b> Candidates watch founder stories before they apply.</li>
+   <li><b>Customers and partners.</b> A story builds trust faster than a sales deck.</li>
+   <li><b>Search.</b> An article backlink and a founder-name result they control.</li>
+   <li><b>No filming day.</b> Built from one interview call and their photos.</li>
+  </ul>
+  <h3 style="margin-top:20px">Rules that protect the brand</h3>
+  <ul class="rules">
+   <li>Spec films are never posted and never use the founder's face or voice.</li>
+   <li>Feature films need the signed release (likeness, voice, story approval) before anything is generated.</li>
+   <li>Anchor films are labelled "Dramatised. Based on public reporting." and use an anonymous actor.</li>
+   <li>Earned press is pitched, never promised; sponsored placements are sold separately and labelled.</li>
+   <li>Every cold email has an opt-out, and opt-outs go on a permanent suppression list.</li>
+   <li>No more than three channels per person.</li>
+  </ul>
+ </div>
+</section>
+
+<footer class="band foot"><div class="wrap">Files: <code>marketing/foundertales/</code> in the repository: <code>template/</code>, <code>sales-playbook.md</code>, <code>research/</code>. Founder facts are from public reporting gathered on 15 Dec 2026; entries marked with a note still need checking.</div></footer>
+
+<script>
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const url=u=>/^https:\/\//.test(u||'')?esc(u):'';
+let D=[],F='all';
+const card=f=>{
+ const pr=f.tier==='anchor'?'<span class="tag anchor">Anchor</span>':`<span class="tag ${esc(f.priority)}">${f.priority?'Priority '+esc(f.priority):'Prospect'}</span>`;
+ const beats=(f.story||[]).filter(Boolean);
+ const ch=[f.website&&`<a href="${url(f.website.startsWith('http')?f.website:'https://'+f.website)}">${esc(f.website.replace(/^https?:\/\//,''))}</a>`,f.linkedin&&url(f.linkedin)&&`<a href="${url(f.linkedin)}">LinkedIn</a>`,f.instagram&&`<span>IG ${esc(f.instagram)}</span>`].filter(Boolean).join('');
+ const src=(f.sources||[]).map((s,i)=>url(s)?`<a href="${url(s)}">Source ${i+1}</a>`:'').join('');
+ return `<article class="card"><div class="top"><div><div class="co">${esc(f.company)}</div><div class="who">${esc(f.founders)}</div></div>${pr}</div>
+ <div class="meta">${esc([f.sector,f.city,f.founded&&('since '+f.founded)].filter(Boolean).join(' · '))}</div>
+ ${f.hook?`<div class="hook">${esc(f.hook)}</div>`:''}
+ ${f.signal?`<div class="sig">${esc(f.signal)}</div>`:''}
+ ${f.why_now?`<div class="why">Why now: ${esc(f.why_now)}</div>`:''}
+ ${f.check?`<div class="chk">Check: ${esc(f.check)}</div>`:''}
+ <details><summary>Story beats and links</summary>${beats.length?`<ol>${beats.map(b=>`<li>${esc(b)}</li>`).join('')}</ol>`:''}<div class="links">${ch}${src}</div></details></article>`};
+const show=()=>{
+ const q=document.getElementById('q').value.trim().toLowerCase();
+ const L=D.filter(f=>(F==='all'||(F==='A'&&f.priority==='A')||(F==='anchor'&&f.tier==='anchor')||(F===f.track&&f.tier==='prospect'))&&(!q||[f.company,f.founders,f.sector,f.city].join(' ').toLowerCase().includes(q)));
+ document.getElementById('list').innerHTML=L.length?L.map(card).join(''):'<p class="note">No founders match.</p>';
+ document.getElementById('count').textContent=`${L.length} of ${D.length}`;
+};
+for(const b of document.querySelectorAll('.chip'))b.addEventListener('click',()=>{F=b.dataset.f;for(const x of document.querySelectorAll('.chip'))x.setAttribute('aria-pressed',x===b);show()});
+document.getElementById('q').addEventListener('input',show);
+
+const anchorsOrder=['salt','mumzworld','kitopi','souq'];
+const cal=()=>{
+ const anchors=anchorsOrder.map(id=>D.find(f=>f.tier==='anchor'&&f.id.includes(id))).filter(Boolean);
+ const pool=[...D.filter(f=>f.priority==='A')];
+ const tech=pool.filter(f=>f.track==='tech'),con=pool.filter(f=>f.track==='consumer'),mix=[];
+ while(tech.length||con.length){if(tech.length)mix.push(tech.shift());if(con.length)mix.push(con.shift())}
+ const wk=['4','11','18','25'];let html='';
+ wk.forEach((d,w)=>{
+  const a=anchors[w],o=mix.slice(w*3,w*3+3);
+  const day=(dt,cls,k,t,c)=>`<div class="day ${cls}"><span class="d">${dt}</span><span class="k">${k}</span><span>${t}</span><span class="c">${c}</span></div>`;
+  const n=+d;
+  html+=`<div class="wk">Week ${w+1} · ${d} Jan</div><div class="cal">`+
+  day(`Mon ${n} Jan`,'pub','Anchor film',a?`${esc(a.founders)} · ${esc(a.company)}`:'Next anchor story','25 cr · public')+
+  day(`Tue ${n+1} Jan`,'priv','3 spec films',o.length?o.map(f=>esc(f.company)).join(', '):'Next priority-A prospects','75 cr · private')+
+  day(`Wed ${n+2} Jan`,'pub','Lesson carousel',a?`5 slides from ${esc(a.company)}'s story`:'From Monday\'s story','≈ 5 cr · public')+
+  day(`Thu ${n+3} Jan`,'priv','Outreach day','Day-0 emails for Tuesday\'s films, follow-ups for earlier ones','0 cr')+
+  day(`Fri ${n+4} Jan`,'pub','Founder roundup or client feature','Week\'s UAE founder news; a paid feature replaces it once sold','0–50 cr · public')+'</div>';
+ });
+ document.getElementById('cal').innerHTML=html;
+ const B=[['4 anchor films',100],['12 spec films',300],['4 carousels',20],['2 client features',100]],mx=300;
+ document.getElementById('bars').innerHTML=B.map(([l,v])=>`<div class="bar"><span>${l}</span><div style="width:${v/mx*100}%"></div><span>${v} cr</span></div>`).join('')+`<div class="bar"><span><b>Total</b></span><span></span><span><b>520 cr</b></span></div>`;
+};
+
+const M=[
+ ['Day 0 · Email','Subject: We made a short film about {company}\'s story\n\nHi {first_name},\n\nI\'m {sender} from FounderTales, Dubai\'s founder-story publication. We\'ve been following {company}\'s journey, from {origin_short} to {today_short}, and turned it into a 45-second film preview using only what\'s already public:\n\n{private_link}\n\nIt\'s private and not posted anywhere. If you like it, we\'d make the full version with you: your own photos and voice, a feature article on FounderTales, and cut-downs you can use with investors, hires and customers.\n\nWorth a 15-minute call this week?\n\n{sender}\nFounderTales · {website}\n\nNot interested? Just reply "no" and we won\'t contact you again.'],
+ ['Day 1 · LinkedIn connection note','Hi {first_name}, I run FounderTales in Dubai. We made a short private film preview of {company}\'s story ({origin_short} → {today_short}). Happy to send it over if you\'d like to see it.'],
+ ['Day 3 · Instagram DM','Hi {first_name}! We\'re FounderTales, Dubai\'s founder-story publication. We made a short private film about {company}\'s journey from public info. Want the link? It\'s not posted anywhere.'],
+ ['Day 5 · LinkedIn message','Thanks for connecting, {first_name}. Here\'s the preview: {private_link}\nFounders use the full version in investor updates, hiring posts and on their site. If it\'s useful, I can walk you through it in 15 minutes.'],
+ ['Day 7 · Email follow-up','Subject: Re: We made a short film about {company}\'s story\n\nHi {first_name}, quick follow-up in case the film got buried: {private_link}\nOne thing founders tell us: their investors share it in portfolio updates. The full feature (your own likeness, article, cut-downs) starts at AED {price}. Open to a short call?'],
+ ['Day 10 · Close the loop','Hi {first_name}, I\'ll close this off so I don\'t fill your inbox. If you\'d ever like your story told properly, or press support for your next milestone, I\'m one reply away.']];
+document.getElementById('msgs').innerHTML=M.map(([h,t],i)=>`<div class="msg"><div class="mh"><h3>${h}</h3><button type="button" data-i="${i}" id="cp${i}">Copy</button></div><pre>${esc(t)}</pre></div>`).join('');
+document.getElementById('msgs').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;try{await navigator.clipboard.writeText(M[b.dataset.i][1]);b.textContent='Copied'}catch{b.textContent='Select the text to copy'}setTimeout(()=>b.textContent='Copy',1800)});
+
+fetch('founders.json').then(r=>r.json()).then(d=>{D=d;document.getElementById('fN').textContent=d.length;show();cal()}).catch(()=>{document.getElementById('list').innerHTML='<p class="note">The founder list could not load. Reload the page to try again.</p>';cal()});
+}
+</script>
