@@ -1,0 +1,36 @@
+{
+  "slug": "salt-spec",
+  "mode": "spec",
+  "founder": "Amal Al Marri and Deem Al Bassam",
+  "first_name": "SALT",
+  "company": "SALT",
+  "city": "Dubai",
+  "hook": "You had to hunt for it. Now it's in four countries.",
+  "character": "an anonymous young Gulf woman in a black abaya and shayla, thin gold bracelet, white sneakers, always seen from behind",
+  "voice": { "engine": "elevenlabs_v4_turbo", "voice_type": "preset", "voice_id": "30fc8796-ceb6-4a66-b3a7-4a145ef7f346", "name": "Arthur" },
+  "acts": [
+    { "id": 1, "title": "ORIGIN", "label": "2014 · Kite Beach, Dubai", "vo": "In twenty fourteen, Amal Al Marri and Deem Al Bassam parked a vintage silver trailer on Kite Beach and started selling burgers.", "motion": "clip" },
+    { "id": 2, "title": "THE STRUGGLE", "label": "No fixed address", "vo": "There was no fixed address. The truck kept moving, and the only way to find it was Instagram.", "motion": "zoom" },
+    { "id": 3, "title": "TURNING POINT", "label": "#findsalt", "vo": "Then the hunt became the brand. Find SALT turned every day into a chase, and Kite Beach became home.", "motion": "clip" },
+    { "id": 4, "title": "BREAKTHROUGH", "label": "UAE + Saudi Arabia", "vo": "SALT spread across the Emirates and into Saudi Arabia, and Arabian Business ranked it among the UAE's top brands.", "motion": "zoom" },
+    { "id": 5, "title": "TODAY", "label": "4 countries", "vo": "Today, SALT serves its burgers in four countries: the UAE, Saudi Arabia, Qatar and Kuwait.", "motion": "clip" },
+    { "id": 6, "title": "THE LESSON", "label": "", "vo": "The lesson: they did not hide the problem. They turned where is it today into the whole strategy.", "motion": "zoom" }
+  ],
+  "media": {
+    "stills": ["stills/a1.png", "stills/a2.png", "stills/a3.png", "stills/a4.png", "stills/a5.png", "stills/a6.png"],
+    "clips": { "1": "clips/a1.mp4", "3": "clips/a3.mp4", "5": "clips/a5.mp4" },
+    "voice": "vo.mp3"
+  },
+  "jobs": {
+    "character_sheet": "76c6f4c5-2a1c-46d1-8628-5712a813749b",
+    "stills": ["4b1c46e9-a8c1-46d0-b733-7aa048fc28a5", "a346fa39-9ee1-4a2b-992f-c044fe212d03", "7fedf2ac-b23f-449b-99c3-160cef9acb90", "78d0cf80-705f-4f25-89e5-80008b3f40d0", "6a5f42c9-398f-4b63-8b7a-2dc9d673d913", "9409d143-703c-40a8-a9ab-dd83da3c1306"],
+    "clips": { "1": "47048098-3851-47f8-bb58-9cd2e65ab823", "3": "baf19456-b642-40b2-ac7b-7d8e65213686", "5": "ead60093-430b-4920-8aac-630bb22fc865" },
+    "voice": "7c9076be-2781-42e6-8e6c-243299991a9e"
+  },
+  "sources": [
+    "https://gulfnews.com/uae/a-pop-up-restaurant-called-salt-1.1421765",
+    "https://www.arabianbusiness.com/lists/395109-uae-brands-44",
+    "https://www.qatar-tribune.com/article/55757/nation/gcc-leading-burger-joint-increased-its-footprint-to-include-qatar/amp",
+    "https://www.thenationalnews.com/lifestyle/food/2022/02/04/salt-is-bringing-a-new-fine-dining-concept-to-saudi-arabia"
+  ]
+}

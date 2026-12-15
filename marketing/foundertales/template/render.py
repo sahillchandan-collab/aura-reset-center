@@ -69,15 +69,15 @@ def build_ass(story, spans, total_len):
 ScriptType: v4.00+
 PlayResX: {W}
 PlayResY: {H}
-WrapStyle: 2
+WrapStyle: 0
 ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: Cap,Montserrat,58,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,1,0,0,0,100,100,0,0,1,4,1,2,90,90,380,1
-Style: Act,Montserrat,34,&H00{AMBER},&H00{AMBER},&H00000000,&H96000000,1,0,0,0,100,100,6,0,1,2,2,8,70,70,170,1
-Style: Label,Montserrat,40,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,1,0,1,2,2,8,70,70,225,1
-Style: Hook,Montserrat,92,&H00FFFFFF,&H00FFFFFF,&H00{INK},&H96000000,1,0,0,0,100,100,0,0,1,5,3,5,80,80,0,1
+Style: Act,Montserrat,46,&H00{AMBER},&H00{AMBER},&H00000000,&H64000000,1,0,0,0,100,100,6,0,1,4,3,8,70,70,170,1
+Style: Label,Montserrat,42,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,1,0,0,0,100,100,1,0,1,4,3,8,70,70,236,1
+Style: Hook,Montserrat,84,&H00FFFFFF,&H00FFFFFF,&H00{INK},&H96000000,1,0,0,0,100,100,0,0,1,6,3,5,110,110,0,1
 Style: End,Montserrat,110,&H00{AMBER},&H00{AMBER},&H00000000,&H00000000,1,0,0,0,100,100,10,0,1,0,0,5,60,60,0,1
 Style: EndS,Montserrat,40,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,2,0,1,0,0,5,60,60,0,1
 Style: Fine,Montserrat,24,&H00C8C8C8,&H00C8C8C8,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,2,60,60,90,1
@@ -150,7 +150,7 @@ def main(path):
 
     open(f"{work}/overlay.ass", "w").write(build_ass(story, spans, total_len))
     final = f"{out_dir}/{slug}.mp4"
-    run(f"ffmpeg -v error -y -i '{work}/video.mp4' -i '{voice}' -filter_complex \"[1:a]adelay={int(LEAD_IN*1000)}:all=1,highpass=f=60,loudnorm=I=-14:TP=-1.5:LRA=9,apad[a];[0:v]ass='{work}/overlay.ass'[v]\" -map [v] -map [a] -t {total_len:.3f} -c:v libx264 -crf 19 -preset medium -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart '{final}'")
+    run(f"ffmpeg -v error -y -i '{work}/video.mp4' -i '{voice}' -f lavfi -i \"color=black:s={W}x440:d=1,format=rgba,geq=r=0:g=0:b=0:a='150*pow(1-Y/H\\,1.6)'\" -filter_complex \"[1:a]adelay={int(LEAD_IN*1000)}:all=1,highpass=f=60,loudnorm=I=-14:TP=-1.5:LRA=9,apad[a];[0:v][2:v]overlay=0:0:eof_action=repeat[g];[g]ass='{work}/overlay.ass'[v]\" -map [v] -map [a] -t {total_len:.3f} -c:v libx264 -crf 19 -preset medium -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart '{final}'")
 
     shots = [1.2, edges[2] + 0.8, edges[4] + 0.8, total_len - 1.5]
     for k, t in enumerate(shots):
