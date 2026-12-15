@@ -4,3 +4,6 @@ client-reports/**/*.json
 client-reports/**/source/
 client-reports/**/out/
 client-reports/**/*.html
+
+# Python bytecode
+__pycache__/
