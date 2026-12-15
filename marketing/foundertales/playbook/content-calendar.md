@@ -14,27 +14,35 @@ FounderTales Instagram already has 60+ founder episodes. They're listed in `exis
 - **Before every new film,** check both lists. A founder who already has an episode gets a new film only as a clearly new angle, such as a sequel or an update. Sahill approves those.
 - **Post each film once.** Re-uploading the same reel splits its views.
 
-## Weekly rhythm (3 posts a week)
+## Weekly rhythm (3 shorts a week, 30–40 s each)
 
 | Day | Format | Length | Credits | Behind the scenes |
 |---|---|---|---|---|
-| **Mon 10:00** | **Short**: one founder, one turning point | 45–60 s | **≈15** | |
+| **Mon 10:00** | Short | 30–40 s | **≈12** | |
 | Tue | | | | Private spec films for outreach (never posted unless the founder says yes) |
-| **Wed 10:00** | **Flagship film**: the full movie, as with SALT | 90–110 s | **≈45** | |
-| **Fri 10:00** | **Short** | 45–60 s | **≈15** | Review the week's trial reels |
+| **Wed 10:00** | Short | 30–40 s | **≈12** | |
+| **Fri 10:00** | Short | 30–40 s | **≈12** | Review the week's trial reels |
 
-**Why this mix:**
-- Metricool shows 10:00 on weekdays is the account's best time, and Wednesday and Friday are the strongest days.
-- Viewers watch these reels for 5–26 s on average. Shorter films should hold them better, and the trial reels will show whether they do.
-- Three flagships a week would cost about 135 credits a week, roughly 585 a month, and leave nothing for Botany.
+Sahill's call (15 Dec): every post is a short, 30–40 s. It fits the account's 5–26 s average watch time. The 90–110 s "flagship" format (SALT) is now kept for paid features only.
 
-**What goes into a short** (same pipeline, `template/render_film.py`):
-- about 120 words of voice-over (≈2 credits);
-- 5 AI stills (5 credits);
+### The 30–40 s short (same pipeline: `template/render_film.py`)
+
+| Time | Beat | Example (SALT) |
+|---|---|---|
+| 0–3 s | **Hook:** one surprising line plus the strongest image, with no title card first | "In Dubai, the rule was simple: put your restaurant in a mall. Two friends broke it." |
+| 3–8 s | **Who:** the founder's name over their real photo | "Amal Al Marri and Deem Al Bassam." |
+| 8–28 s | **Three beats:** the struggle, the bet, the turn | Burnt burgers, then an Airstream with no address, then queues on the beach |
+| 28–36 s | **Payoff:** where it is now, with one number or landmark | "Today: Riyadh, Qatar, the Louvre Abu Dhabi." |
+| 36–40 s | **Question:** to get comments | "Whose story next?" |
+
+**What it uses:**
+- 80–100 words of voice-over (≈1.5 credits);
+- 4 AI stills (4 credits);
 - 1 motion clip (5 credits);
 - the founder's real photos where we have the rights;
-- music from the Epidemic Sound library (download allowance, no credits), not a custom score;
-- no chapter cards.
+- music from the Epidemic Sound library (download allowance, no credits);
+- no chapter cards;
+- burned-in captions on every line, because most people watch muted.
 
 ## Trial-reel rule
 
@@ -71,22 +79,22 @@ Public films may use only photos we have the rights to (`../template/README.md`)
 
 ## Calendar
 
-S = short (≈15 credits), F = flagship film (≈45 credits). Everything below has **no episode yet** in the 106 uploads. Names marked "to verify" are checked again during research.
+Every slot is a 30–40 s short (≈12 credits). Everything below has **no episode yet** in the 106 uploads. Names marked "to verify" are checked again during research.
 
 | Date | Slot | Subject | Founder(s) | Notes |
 |---|---|---|---|---|
-| Tue 15 Dec | F | **SALT** | Amal Al Marri & Deem Al Bassam | **Posted** (trial reel) |
+| Tue 15 Dec | (film) | **SALT** | Amal Al Marri & Deem Al Bassam | **Posted** (trial reel) |
 | Mon 21 Dec | S | **Talabat** | to verify | A household name across the Gulf |
-| Wed 23 Dec | F | **Tabby** | Hosam Arab, with Daniil Barkalov | Ask Tabby about photos now |
+| Wed 23 Dec | S | **Tabby** | Hosam Arab, with Daniil Barkalov | Ask Tabby about photos now |
 | Fri 25 Dec | S | **Tamara** | to verify | Saudi fintech |
 | Mon 28 Dec | S | **Sarwa** | to verify | A Dubai investing app |
-| Wed 30 Dec | F | **Bil Arabi** | Nadine Kanso | Arabic-design jewellery. A small brand, likely to say yes |
+| Wed 30 Dec | S | **Bil Arabi** | Nadine Kanso | Arabic-design jewellery. A small brand, likely to say yes |
 | Fri 1 Jan | S | **Swvl** | to verify | Cairo to Dubai to Nasdaq |
 | Mon 4 Jan | S | **Foodics** | to verify | Saudi restaurant tech |
-| Wed 6 Jan | F | **Kayali** | Mona Kattan (@monakattan) | Huda had 1.8k views, so her sister's story has an audience |
+| Wed 6 Jan | S | **Kayali** | Mona Kattan (@monakattan) | Huda had 1.8k views, so her sister's story has an audience |
 | Fri 8 Jan | S | **Namshi** | to verify | UAE fashion e-commerce |
 | Mon 11 Jan | S | **Jahez** | to verify | Saudi delivery app, listed on the Saudi exchange |
-| Wed 13 Jan | F | **A prospect who approved their private film**, or **Chalhoub Group** | | |
+| Wed 13 Jan | S | **A prospect who approved their private film**, or **Chalhoub Group** | | |
 | Fri 15 Jan | S | **Yalla Group** | to verify | A Dubai voice-chat app |
 
 **Pipeline after 15 Jan** (verify each one, then fill in the next weeks): Lean Technologies, Ziina, Baraka, Calo, Vezeeta, Brands For Less, Al Ghurair, Jumbo Electronics.
@@ -95,33 +103,21 @@ S = short (≈15 credits), F = flagship film (≈45 credits). Everything below h
 
 | Format | When | Step |
 |---|---|---|
-| Short | T-5 days | Research |
+| Short | T-14 days | Ask the company about photos and tagging |
+| Short | T-5 | Research and script |
 | Short | T-3 | Make it |
 | Short | T-2 | Sahill approves |
-| Short | T-1 | Scheduled in Metricool |
-| Flagship | T-14 days | Research and the rights ask (the rest follows the steps below) |
-
-**Weekly production for each flagship film:**
-
-| When | Step |
-|---|---|
-| T-14 days | Research and the rights ask |
-| T-7 | Script and stills |
-| T-5 | Render |
-| T-3 | Sahill approves |
-| T-1 | Article and caption written; scheduled in Metricool |
-| T0 | Posted |
-| T+3 | Review the numbers |
+| Short | T-1 | Scheduled in Metricool, with the collab invite |
 
 ## Credits
 
 | Item | Credits |
 |---|---|
-| A week: 2 shorts + 1 flagship | ≈75 |
-| A month | ≈325 |
+| A week: 3 shorts | ≈36 |
+| A month | ≈155 |
 | Balance today (after SALT) | 284.77 |
 
-The balance covers about **3½ weeks**, up to around 11 Jan. Top up before then. Botany work comes out of the same balance.
+The balance covers about **7–8 weeks**, to around mid-February. That leaves room for Botany.
 
 ## Article template (website)
 
