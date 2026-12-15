@@ -1,0 +1,28 @@
+{
+  "slug": "example-founder",
+  "mode": "spec",
+  "founder": "Founder Name",
+  "first_name": "Founder",
+  "company": "Company",
+  "city": "Dubai",
+  "hook": "One laptop. Twelve countries.",
+  "character": "a man in his late twenties, short dark hair, navy overshirt, seen from behind",
+  "voice": { "engine": "elevenlabs_v4_turbo", "voice_type": "preset", "voice_id": "SET_ONCE" },
+  "acts": [
+    { "id": 1, "title": "ORIGIN", "label": "2016 · Sharjah", "vo": "In twenty sixteen, Founder was fixing phones from a rented desk in Sharjah.", "motion": "clip" },
+    { "id": 2, "title": "THE STRUGGLE", "label": "", "vo": "Two years in, the money ran out and every bank said no.", "motion": "zoom" },
+    { "id": 3, "title": "TURNING POINT", "label": "", "vo": "Then one customer asked a question that changed everything.", "motion": "clip" },
+    { "id": 4, "title": "BREAKTHROUGH", "label": "2020", "vo": "The first version launched in a month and sold out in a week.", "motion": "zoom" },
+    { "id": 5, "title": "TODAY", "label": "120 people · 4 countries", "vo": "Today, Company serves customers across four countries with a team of one hundred and twenty.", "motion": "clip" },
+    { "id": 6, "title": "THE LESSON", "label": "", "vo": "Founder's lesson: the market tells you the truth, if you keep listening.", "motion": "zoom" }
+  ],
+  "media": {
+    "stills": ["stills/a1.png", "stills/a2.png", "stills/a3.png", "stills/a4.png", "stills/a5.png", "stills/a6.png"],
+    "clips": { "1": "clips/a1.mp4", "3": "clips/a3.mp4", "5": "clips/a5.mp4" },
+    "voice": "vo.mp3"
+  },
+  "sources": [
+    "https://example.com/source-1",
+    "https://example.com/source-2"
+  ]
+}
