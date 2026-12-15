@@ -5,26 +5,27 @@ eval(src+`
 (async () => {
   const browser = await chromium.launch();
   for (const w of [400,1280]) {
-    const { ctx, page, tag } = await newPage(browser, 'rep', w);
+    const { ctx, page, tag } = await newPage(browser, 'rep', w, { 'staff/u_yasir': { name: 'Yasir Salah', title: 'Managing Partner' } });
     await tab(page,'papers');
     // 1) Ask Layla, signed by me
     await page.click('[data-newletter]'); await page.waitForTimeout(300);
     if (!(await page.$('#lt_signAs'))) errors.push('['+tag+'] no signer choice in Ask Layla form');
     await page.click('#lt_signAs [data-v="me"]'); await page.waitForTimeout(150);
+    if ((await page.inputValue('#lt_signTitle'))!=='Managing Partner') errors.push('['+tag+'] staff designation not prefilled');
     if (await page.isHidden('#lt_titleWrap')) errors.push('['+tag+'] designation field not shown');
     await page.fill('#lt_signTitle','Senior Property Consultant');
     await page.fill('#ltDetails','Salary certificate for embassy.');
     await page.screenshot({ path: path.join(SHOTS,'sign-ask-'+w+'.png') });
     await page.click('#ltForm [type=submit]'); await page.waitForTimeout(1500);
     const html = await page.evaluate(()=>{ const it=(AP[me]||[]).find(x=>x.kind==='letter'); return it?letterHTML(it.letter,null):''; });
-    if (!/Yasir Ahmed<\\/b><br>Senior Property Consultant/.test(html)) errors.push('['+tag+'] draft footer not Yasir: '+(html.match(/class=line>.{0,160}/)||[''])[0]);
+    if (!/Yasir Salah<\\/b><br>Senior Property Consultant/.test(html)) errors.push('['+tag+'] draft footer not Yasir: '+(html.match(/class=line>.{0,160}/)||[''])[0]);
     await closeSheet(page);
     // 2) Letter editor, signed by me, then switch back
     await page.click('[data-writeletter]'); await page.waitForTimeout(400);
-    if ((await page.inputValue('#le_signTitle'))!=='Senior Property Consultant') errors.push('['+tag+'] designation not remembered');
+    
     await page.click('#le_signAs [data-v="me"]'); await page.waitForTimeout(700);
     let t = await page.frameLocator('#docFrame').locator('.line').innerText();
-    if (!/Yasir Ahmed/.test(t)||!/Senior Property Consultant/.test(t)) errors.push('['+tag+'] editor preview footer: '+t);
+    if (!/Yasir Salah/.test(t)||!/Managing Partner/.test(t)) errors.push('['+tag+'] editor preview footer: '+t);
     await overflowCheck(page, tag, 'letter editor signer');
     await page.screenshot({ path: path.join(SHOTS,'sign-editor-'+w+'.png') });
     await page.click('#le_signAs [data-v="owner"]'); await page.waitForTimeout(700);

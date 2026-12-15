@@ -881,7 +881,7 @@ function paperSheet(uid,it){
 }
 const LTYPES=["Sick leave","Annual leave","Salary certificate","Employment / experience letter","No objection certificate (NOC)","Letter to a client","Other"];
 /* Who signs in the letter's footer: Sahill (default) or the agent who wrote it, with their own designation. Sahill still approves and stamps either way. */
-const myTitle=uid=>lsGet("signTitle_"+uid,"")||"Property Consultant";
+const myTitle=uid=>(typeof staffTitles!=="undefined"&&staffTitles[uid])||lsGet("signTitle_"+uid,"")||"Property Consultant";
 function signPick(p,uid,L){ L=L||{}; if(isOwner&&uid===me) return ""; const on=L.signAs==="me"; const nm=names[uid]||"Me";
   return `<label class="f">Signed in the footer by<div class="seg" id="${p}_signAs"><button type="button" data-v="owner" aria-pressed="${!on}">${esc((signing.name||BOTANY.signatory).split(" ")[0])} (${esc(signing.title||"Owner")})</button><button type="button" data-v="me" aria-pressed="${on}">${esc(nm)}</button></div></label>
   <label class="f" for="${p}_signTitle" id="${p}_titleWrap" ${on?"":"hidden"}>Your designation<input id="${p}_signTitle" maxlength="60" value="${esc(L.signerTitle||myTitle(uid))}" placeholder="e.g. Property Consultant"></label>`; }
@@ -1703,18 +1703,18 @@ function metricsMD(m){ const pct=(a,b)=>b?Math.round(a/b*100)+"%":"–"; const k
 ${m.bestDay?`Best day: **${fmtD(m.bestDay.date)}** with ${m.bestDay.contacts} contacts and ${m.bestDay.booked} booked. Slowest: ${fmtD(m.worstDay.date)} (${m.worstDay.contacts} contacts).`:""}${Object.keys(m.dealMix).length?` Deals by type: ${Object.entries(m.dealMix).map(([k,v])=>`${k} ${v}`).join(", ")}.`:""}`; }
 
 /* ---------- staff names ---------- */
-const staffNames={}; let askedName=false;
-function subStaff(){ db.collection("staff").onSnapshot(q=>{ q.docs.forEach(d=>{ const n=(d.data().name||"").trim(); if(n){ staffNames[d.id]=n; names[d.id]=n; } }); renderAll(); ensureMyName(); },()=>{}); }
+const staffNames={}, staffTitles={}; let askedName=false;
+function subStaff(){ db.collection("staff").onSnapshot(q=>{ q.docs.forEach(d=>{ const n=(d.data().name||"").trim(); if(n){ staffNames[d.id]=n; names[d.id]=n; } staffTitles[d.id]=String(d.data().title||"").trim(); }); renderAll(); ensureMyName(); },()=>{}); }
 async function ensureMyName(){ if(!me||staffNames[me]||askedName) return; askedName=true;
   let n=""; try{ n=((await user?.me?.())?.name||"").trim(); }catch(_){} if(isOwner) n="Sahill Chandan";
-  if(n){ try{ await db.doc("staff/"+me).set({name:n,at:Date.now()}); }catch(_){} return; }
+  if(n){ try{ await db.doc("staff/"+me).set({name:n,title:staffTitles[me]||"",at:Date.now()}); }catch(_){} return; }
   setTimeout(()=>{ if(!$("#sheetBg").hidden||staffNames[me]) return; nameSheet(me,""); },1500); }
 function nameSheet(uid,cur){ $("#sheet").classList.remove("wide");
   $("#sheet").innerHTML=`<div class="head"><h2 id="sheetTitle">${uid===me?"What's your name?":"Rename"}</h2><button class="btn ghost sm" type="button" data-close>Close</button></div>
-  <form id="nameForm" data-uid="${esc(uid)}" style="display:grid;gap:10px"><label class="f" for="nmIn">${uid===me?"Shown on your reports and to your manager":"Name shown on reports"}<input id="nmIn" required value="${esc(cur||"")}" placeholder="Full name"></label><button class="btn or" type="submit">Save</button></form>`;
+  <form id="nameForm" data-uid="${esc(uid)}" style="display:grid;gap:10px"><label class="f" for="nmIn">${uid===me?"Shown on your reports and to your manager":"Name shown on reports"}<input id="nmIn" required value="${esc(cur||"")}" placeholder="Full name"></label><label class="f" for="nmTitle">Designation (used when signing letters)<input id="nmTitle" maxlength="60" value="${esc(staffTitles[uid]||"")}" placeholder="e.g. Property Consultant"></label><button class="btn or" type="submit">Save</button></form>`;
   $("#sheetBg").hidden=false; setTimeout(()=>$("#nmIn")?.focus(),50); }
-document.addEventListener("submit",async e=>{ if(e.target.id!=="nameForm") return; e.preventDefault(); const uid=e.target.dataset.uid, n=$("#nmIn").value.trim(); if(!n) return;
-  try{ await db.doc("staff/"+uid).set({name:n,at:Date.now()}); staffNames[uid]=n; names[uid]=n; toast("Saved."); closeSheet(); renderAll(); }catch(err){ toast("Couldn't save: "+(err?.code||"error")); } });
+document.addEventListener("submit",async e=>{ if(e.target.id!=="nameForm") return; e.preventDefault(); const uid=e.target.dataset.uid, n=$("#nmIn").value.trim(), ti=($("#nmTitle")?.value||"").trim(); if(!n) return;
+  try{ await db.doc("staff/"+uid).set({name:n,title:ti,at:Date.now()}); staffNames[uid]=n; names[uid]=n; staffTitles[uid]=ti; toast("Saved."); closeSheet(); renderAll(); }catch(err){ toast("Couldn't save: "+(err?.code||"error")); } });
 document.addEventListener("click",e=>{ const b=e.target.closest("[data-rename]"); if(!b) return; nameSheet(b.dataset.rename,staffNames[b.dataset.rename]||names[b.dataset.rename]||""); });
 const nameCell=r=>`<b>${esc(names[r]||"Unnamed")}</b>${r===me?" (you)":""}${isOwner?` <button type="button" class="btn ghost sm" data-rename="${esc(r)}" aria-label="Rename" style="padding:0 6px">✎</button>`:""}`;
 
