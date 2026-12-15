@@ -1,0 +1,226 @@
+{
+ "slug": "salt-v2-spec",
+ "voice": "vo_t.wav",
+ "words": "words.json",
+ "tempo": 1.05,
+ "lead": 0.3,
+ "hold": 2.6,
+ "out": "salt_v2.mp4",
+ "fontsdir": "/home/user/ft/fonts2",
+ "script": "In 2014, one of Dubai's most talked-about burgers had no address. Today it's in four countries. London even got a fake. This is how two friends broke the rule book. Deem had already opened a restaurant the way consultants said you should. Prime spot. Dubai Mall. Luxury. For the next idea, they did the opposite. No mall. No address. A vintage Airstream, in the middle of nowhere. Before opening, they handed out salt shakers. And asked people to photograph the salt of their life. The answers were simple. The beach. Books. Family. Then SALT opened. And you had to hunt for it. Follow the Instagram. Find the truck. Thousands queued on Kite Beach for sliders served in pairs, made for sharing. The pop-up became permanent. Then Abu Dhabi. Ajman. Al Ain. Ras Al Khaimah. A fine-dining SALT in Riyadh, with a red carpet and violinists. Pop-up camps by the Museum of the Future and the Louvre Abu Dhabi. Then lockdown. Every restaurant shut in the blink of an eye. They had always refused delivery. Now it was the only way through. So they found a way. In 2024, a \"SALT\" opened in London's Leicester Square. Same name. Same black-and-white look. No connection. Today SALT is in the UAE, Saudi Arabia, Qatar and Kuwait. Their advice: if you do anything with passion, people will react with passion. So, is SALT a burger brand, or Dubai's best marketing idea? Follow FounderTales for more founder stories.",
+ "shots": [
+  {
+   "t": 0.0,
+   "src": "photos/p01_gn2014_supplied.jpg",
+   "kind": "real",
+   "credit": "Supplied to Gulf News, 2014"
+  },
+  {
+   "t": 4.9,
+   "src": "photos/p05_camp_dubai.jpg",
+   "kind": "real",
+   "credit": "Pawan Singh / The National, 2022"
+  },
+  {
+   "t": 7.25,
+   "src": "photos/p15_hba_salt4.jpg",
+   "kind": "real",
+   "credit": "London copycat, via Harper's Bazaar Arabia, 2024"
+  },
+  {
+   "t": 9.0,
+   "src": "photos/p02_founders_hnm.jpg",
+   "kind": "real",
+   "credit": "Hospitality News Middle East, 2021"
+  },
+  {
+   "t": 11.65,
+   "src": "ai/a01.png",
+   "kind": "ai"
+  },
+  {
+   "t": 15.2,
+   "src": "ai/a02.png",
+   "kind": "ai"
+  },
+  {
+   "t": 18.4,
+   "src": "ai/a03.png",
+   "kind": "ai"
+  },
+  {
+   "t": 20.75,
+   "src": "clips/m1.mp4",
+   "kind": "clip"
+  },
+  {
+   "t": 25.7,
+   "src": "ai/a05.png",
+   "kind": "ai"
+  },
+  {
+   "t": 28.4,
+   "src": "ai/a06.png",
+   "kind": "ai"
+  },
+  {
+   "t": 31.6,
+   "src": "ai/a07.png",
+   "kind": "ai"
+  },
+  {
+   "t": 35.5,
+   "src": "ai/a08.png",
+   "kind": "ai"
+  },
+  {
+   "t": 38.82,
+   "src": "ai/a09.png",
+   "kind": "ai"
+  },
+  {
+   "t": 41.4,
+   "src": "clips/m2.mp4",
+   "kind": "clip"
+  },
+  {
+   "t": 44.0,
+   "src": "clips/m3.mp4",
+   "kind": "clip"
+  },
+  {
+   "t": 46.15,
+   "src": "ai/a12.png",
+   "kind": "ai"
+  },
+  {
+   "t": 48.1,
+   "src": "photos/p07_camp_entrance.jpg",
+   "kind": "real",
+   "credit": "Pawan Singh / The National, 2022"
+  },
+  {
+   "t": 52.58,
+   "src": "photos/p04_riyadh_findsalt.png",
+   "kind": "real",
+   "credit": "Instagram @findsalt, via The National, 2022"
+  },
+  {
+   "t": 56.5,
+   "src": "photos/p08_camp_difc.jpg",
+   "kind": "real",
+   "credit": "Pawan Singh / The National, 2022"
+  },
+  {
+   "t": 59.0,
+   "src": "photos/p11_louvre_camp.jpg",
+   "kind": "real",
+   "credit": "Khushnum Bhandari / The National"
+  },
+  {
+   "t": 61.3,
+   "src": "clips/m4.mp4",
+   "kind": "clip"
+  },
+  {
+   "t": 67.18,
+   "src": "ai/a14.png",
+   "kind": "ai"
+  },
+  {
+   "t": 71.35,
+   "src": "photos/p09_london_copy.jpg",
+   "kind": "real",
+   "credit": "London copycat: salt_ldn / Instagram, via The National, 2024"
+  },
+  {
+   "t": 75.6,
+   "src": "photos/p10_london_pack.jpg",
+   "kind": "real",
+   "credit": "London copycat: salt_ldn / Instagram, via The National, 2024"
+  },
+  {
+   "t": 79.25,
+   "src": "photos/p06_camp_benches.jpg",
+   "kind": "real",
+   "credit": "Pawan Singh / The National, 2022"
+  },
+  {
+   "t": 84.05,
+   "src": "photos/p02_founders_hnm.jpg",
+   "kind": "real",
+   "credit": "Hospitality News Middle East, 2021"
+  },
+  {
+   "t": 89.6,
+   "src": "clips/m5.mp4",
+   "kind": "clip"
+  },
+  {
+   "t": 94.2,
+   "src": "ai/a15.png",
+   "kind": "end"
+  }
+ ],
+ "titles": [
+  {
+   "type": "big",
+   "t": 0.0,
+   "d": 4.6,
+   "text": "SALT",
+   "sub": "Dubai, 2014"
+  },
+  {
+   "type": "names",
+   "t": 9.0,
+   "d": 2.6,
+   "text": "AMAL AL MARRI\nDEEM AL BASSAM",
+   "sub": "Co-founders"
+  },
+  {
+   "type": "year",
+   "t": 61.3,
+   "d": 2.4,
+   "text": "2020"
+  },
+  {
+   "type": "year",
+   "t": 71.35,
+   "d": 2.4,
+   "text": "2024"
+  }
+ ],
+ "end_line": "Follow for more founder stories",
+ "small_print": "Spec preview made by FounderTales from public sources. Not affiliated with or endorsed by SALT or its founders. Real photos credited on screen; AI scenes are illustrations.",
+ "jobs": {
+  "airstream_reference_upload": "927251d5-04a3-49cd-83a5-95a31c55e8b9",
+  "stills": {
+   "a01": "480fac33-fe90-4764-bc8f-a9e45597a425",
+   "a02": "bf9efc9e-0220-4e62-9f0a-d990aa42e1a1",
+   "a03": "c16b2db0-84e7-4088-963b-cfd19e8ea0ef",
+   "a04": "df1692f7-1dfd-44b2-bcec-8f777f483c69",
+   "a05": "4c2babce-a85e-4a56-9645-b28fe11d7801",
+   "a06": "efce371d-41f2-4bb7-b62d-8be0cfeb3a75",
+   "a07": "64011411-89cd-4788-ad68-c1ed2438ba69",
+   "a08": "5aa6ce79-e575-4d9d-9bce-80beb9ddbc30",
+   "a09": "b33ad88f-0cf5-4ac5-9a96-09304ef08708",
+   "a10": "ee035fa7-8802-4808-82b1-f1de5f72a102",
+   "a11": "77d59a22-7e0c-4827-b8fb-46ae09955321",
+   "a12": "cbe10a6f-be85-4a1d-a395-34279680efd0",
+   "a13": "e18ea279-2b09-4d4f-b978-5e06b8746752",
+   "a14": "5d727afd-a264-4f01-a0a3-2b0e4dc591e0",
+   "a15": "de429f45-5d0e-48ef-b128-032bb6d6841e"
+  },
+  "clips": {
+   "m1_from_a04": "4154b5cf-5c0d-4f25-bd7f-d9f5b48973e8",
+   "m2_from_a10": "8943d363-b446-426e-9d66-79a657fee5cd",
+   "m3_from_a11": "2351d0c3-5fdd-4d94-9b39-ee6cb10d6aa1",
+   "m4_from_a13": "a1c05a00-c9c8-4125-94f7-16df3a16550a",
+   "m5_from_a15": "30d4a3d5-b735-46bf-994e-f43c52eedad7"
+  },
+  "voice": "733502c8-9fc8-479e-9de7-94d9bee08a06",
+  "final_reel_media": "6a0cea59-a2e5-447f-91e5-8c7f7abb6801"
+ },
+ "final_reel_url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3NEvdEfOLIoKgY8FDswUQA0kDUN/6a0cea59-a2e5-447f-91e5-8c7f7abb6801.mp4",
+ "fontsdir_note": "Montserrat ExtraBold/Medium (JulietaUla/Montserrat) and DM Serif Display (Google Fonts), static TTFs"
+}

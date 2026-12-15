@@ -2,7 +2,12 @@
 
 Format: about 90 s, 9:16, about 35 shots of 2–3 s. Real photos for every face. AI scenes show places, objects and the founders only from behind or far away. Gold serif captions, one short line at a time.
 
-Status: **plan only. No credits spent yet.**
+Status: **made on 15 Dec 2026. 44.35 credits spent (no retakes needed). Reel: 95 s.** Final reel and job IDs are in `salt-v2.json`. Rendered with `template/render_story.py`.
+
+Changes from the plan:
+- The voice came out at 110 s. Long pauses were shortened and the voice was sped up evenly (x1.05, then x1.05). No words were cut.
+- An extra still (A15, the Airstream at dusk) was made as the start frame for M5.
+- The fans' comments screenshot (p14) was dropped because it shows people's usernames.
 
 ## Script (narrator "Arthur", 243 words, about 90 s)
 
