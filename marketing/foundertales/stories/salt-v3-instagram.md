@@ -88,6 +88,15 @@ Each tagged account gets a notification. So the first time SALT hears from us wo
 
 **What a trial reel does:** Instagram shows it to non-followers first. It doesn't appear on the profile grid or to followers. After about 72 hours, look at its views, shares and watch time. Then either share it to the profile or leave it as a trial.
 
+## Collab invite for SALT (by hand, in the Instagram app)
+
+This reel was scheduled before the collab rule existed, so add the invite once it's live:
+1. Open the reel.
+2. Tap ⋯, then **Edit**, then **Invite collaborator**.
+3. Choose **@findsalt**.
+
+If Instagram doesn't offer this on a trial reel, do it after the 72-hour review, when sharing the reel to followers.
+
 ## DM to SALT (send from @foundertales.ae once the reel is live)
 
 Send it to @findsalt and paste in the reel link. Metricool can't send Instagram DMs, so it has to go from the Instagram app.

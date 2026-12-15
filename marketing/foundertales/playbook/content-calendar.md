@@ -29,6 +29,26 @@ FounderTales Instagram already has 60+ founder episodes. They're listed in `exis
 - After 72 hours, check views, average watch time and shares in Metricool.
 - If it's at or above our median, share it to the grid. If not, leave it as a trial and note what to change in the next film.
 
+## Collab invite (automatic, on every film)
+
+Every film's Metricool post invites the founder or brand as an Instagram **collaborator**:
+
+```json
+"instagramData": {
+  "type": "TRIAL_REEL",
+  "collaborators": [{"username": "<brand or founder handle>", "deleted": false}],
+  "carouselTags": {"0": [{"username": "<same handle(s)>"}]},
+  "isAiGenerated": true
+}
+```
+
+- **What Instagram does:** it sends the account an official request: "foundertales.ae invited you to collaborate".
+- **If they accept,** the reel appears on both profiles and reaches their followers.
+- **If they ignore it,** the people tag still notifies them.
+- **Which handles:** only confirmed ones (`instagram` in `founders.json`). Use at most 3, and never a guessed handle.
+- **Trial reels:** if Instagram won't take a collaborator on a trial reel, the post fails in Metricool. Then schedule it again without `collaborators`, and add the collab from the app when sharing the reel to followers after 72 hours (Edit, then Invite collaborator).
+- **No automated DMs.** Instagram doesn't let a business send the first message through any tool, and DM bots risk a ban. The personal DM is sent by hand from the app (a template is in each film's `*-instagram.md`).
+
 ## Rights rule for public films
 
 Public films may use only photos we have the rights to (`../template/README.md`). For each anchor, try these routes in order:
