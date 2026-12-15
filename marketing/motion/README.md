@@ -1,6 +1,6 @@
 # Botany Properties motion graphics
 
-Educational reels for Yasir Saleh in an isometric data-explainer style: kinetic headline at the top, isometric scene in the middle, data card at the bottom, stamps for the punchline, Botany end card. Brand colours: deep green, pale sage, gold.
+Educational reels for Yasir Salah in an isometric data-explainer style: kinetic headline at the top, isometric scene in the middle, data card at the bottom, stamps for the punchline, Botany end card. Brand colours: deep green, pale sage, gold.
 
 ## Files
 

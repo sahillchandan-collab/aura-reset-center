@@ -1,6 +1,6 @@
-// Episode 1 · Dubai is building a second Dubai · Yasir Saleh, Botany Properties
+// Episode 1 · Dubai is building a second Dubai · Yasir Salah, Botany Properties
 (function () {
-// Episode 1 for Yasir Saleh · Botany Properties.
+// Episode 1 for Yasir Salah · Botany Properties.
 // Voice-over lines (vo) are what Yasir records, one audio file per cue. em = phrase boxed in the headline.
 // Facts: Dubai Media Office (Al Maktoum AED 128bn, 260m passengers, operations move within 10 years, Apr 2024;
 // housing demand for 1m people; Palm Jebel Ali 2x Palm Jumeirah and ~110 km coastline, May 2023;
@@ -264,7 +264,7 @@ function shotCTA(s) {
 // ---------- N: end card ----------
 function shotEnd(s) {
   const k = out(prog(s.t, at('endcard'), .5));
-  return { hideBrand: true, extra: `<div class="endc" style="opacity:${k.toFixed(2)}"><img src="${window.MG_ASSETS || '../assets/'}botany-logo.png" alt=""><p>Comment<b>SOUTH</b></p><small>Yasir Saleh · Botany Properties</small></div>` };
+  return { hideBrand: true, extra: `<div class="endc" style="opacity:${k.toFixed(2)}"><img src="${window.MG_ASSETS || '../assets/'}botany-logo.png" alt=""><p>Comment<b>SOUTH</b></p><small>Yasir Salah · Botany Properties</small></div>` };
 }
 
 MG.init({
