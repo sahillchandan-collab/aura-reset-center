@@ -1,4 +1,4 @@
-# FounderTales content calendar: Dec 2026 to Feb 2027
+# FounderTales content calendar: 3 posts a week, from 21 Dec 2026
 
 Each film is published twice, on the same day:
 - as a **reel on Instagram**, posted as a trial reel first;
@@ -14,14 +14,27 @@ FounderTales Instagram already has 60+ founder episodes. They're listed in `exis
 - **Before every new film,** check both lists. A founder who already has an episode gets a new film only as a clearly new angle, such as a sequel or an update. Sahill approves those.
 - **Post each film once.** Re-uploading the same reel splits its views.
 
-## Weekly rhythm
+## Weekly rhythm (3 posts a week)
 
-| Day | Public | Behind the scenes |
-|---|---|---|
-| Wed 10:00 | **Founder film** (anchor) as a trial reel, plus its **article** | |
-| Tue | | 2 private spec films for outreach (never posted unless the founder says yes) |
-| Fri 10:00 | **Carousel**: "5 things you didn't know about {founder}", taken from the same article (0–4 credits) | Review Wednesday's trial reel numbers |
-| Fri | **Feature** slot, used only when a spec founder has approved their film | Outreach follow-ups |
+| Day | Format | Length | Credits | Behind the scenes |
+|---|---|---|---|---|
+| **Mon 10:00** | **Short**: one founder, one turning point | 45–60 s | **≈15** | |
+| Tue | | | | Private spec films for outreach (never posted unless the founder says yes) |
+| **Wed 10:00** | **Flagship film**: the full movie, as with SALT | 90–110 s | **≈45** | |
+| **Fri 10:00** | **Short** | 45–60 s | **≈15** | Review the week's trial reels |
+
+**Why this mix:**
+- Metricool shows 10:00 on weekdays is the account's best time, and Wednesday and Friday are the strongest days.
+- Viewers watch these reels for 5–26 s on average. Shorter films should hold them better, and the trial reels will show whether they do.
+- Three flagships a week would cost about 135 credits a week, roughly 585 a month, and leave nothing for Botany.
+
+**What goes into a short** (same pipeline, `template/render_film.py`):
+- about 120 words of voice-over (≈2 credits);
+- 5 AI stills (5 credits);
+- 1 motion clip (5 credits);
+- the founder's real photos where we have the rights;
+- music from the Epidemic Sound library (download allowance, no credits), not a custom score;
+- no chapter cards.
 
 ## Trial-reel rule
 
@@ -58,21 +71,37 @@ Public films may use only photos we have the rights to (`../template/README.md`)
 
 ## Calendar
 
-| Post date | Film | Founder(s) | Why this week | Rights ask by | Credits |
-|---|---|---|---|---|---|
-| Once SALT says yes (Wed 16 Dec or Fri 18 Dec, 10:00) | **SALT** (made) | Amal Al Marri & Deem Al Bassam | Done. Not covered yet | Now | 0 (spent) |
-| Wed 6 Jan 2027 | **Kayali** | Mona Kattan | A women founder story, and her handle is known (@monakattan). Huda had 1.8k views, so her sister's story has an audience | 23 Dec | ≈45 |
-| Wed 13 Jan | **Tabby** | Hosam Arab, with Daniil Barkalov | Gulf fintech | 30 Dec | ≈45 |
-| Wed 20 Jan | **Talabat** (new, to research) | Founders to confirm | A household name in the Gulf, not covered | 6 Jan | ≈45 |
-| Wed 27 Jan | **Bil Arabi** | Nadine Kanso | An Arabic-design jewellery story (a small brand, easy to say yes) | 13 Jan | ≈45 |
-| Wed 3 Feb | **Tamara** (new, to research) | Founders to confirm | Saudi fintech, not covered | 20 Jan | ≈45 |
-| Wed 10 Feb | **Sarwa** (new, to research) | Founders to confirm | A Dubai investing app, not covered | 27 Jan | ≈45 |
-| Wed 17 Feb | **Swvl** (new, to research) | Founders to confirm | Cairo to Dubai to Nasdaq, not covered | 3 Feb | ≈45 |
-| Wed 24 Feb | **A prospect who approved their private film** | from `founders.json` (priority A) | Turns outreach into public features | 10 Feb | ≈45 |
+S = short (≈15 credits), F = flagship film (≈45 credits). Everything below has **no episode yet** in the 106 uploads. Names marked "to verify" are checked again during research.
 
-Only four anchors in `founders.json` are uncovered: SALT, Kayali, Tabby and Bil Arabi. The new names above aren't in any of the 106 uploads. Each gets a `founders.json` entry once it has been researched and its sources checked.
+| Date | Slot | Subject | Founder(s) | Notes |
+|---|---|---|---|---|
+| Tue 15 Dec | F | **SALT** | Amal Al Marri & Deem Al Bassam | **Posted** (trial reel) |
+| Mon 21 Dec | S | **Talabat** | to verify | A household name across the Gulf |
+| Wed 23 Dec | F | **Tabby** | Hosam Arab, with Daniil Barkalov | Ask Tabby about photos now |
+| Fri 25 Dec | S | **Tamara** | to verify | Saudi fintech |
+| Mon 28 Dec | S | **Sarwa** | to verify | A Dubai investing app |
+| Wed 30 Dec | F | **Bil Arabi** | Nadine Kanso | Arabic-design jewellery. A small brand, likely to say yes |
+| Fri 1 Jan | S | **Swvl** | to verify | Cairo to Dubai to Nasdaq |
+| Mon 4 Jan | S | **Foodics** | to verify | Saudi restaurant tech |
+| Wed 6 Jan | F | **Kayali** | Mona Kattan (@monakattan) | Huda had 1.8k views, so her sister's story has an audience |
+| Fri 8 Jan | S | **Namshi** | to verify | UAE fashion e-commerce |
+| Mon 11 Jan | S | **Jahez** | to verify | Saudi delivery app, listed on the Saudi exchange |
+| Wed 13 Jan | F | **A prospect who approved their private film**, or **Chalhoub Group** | | |
+| Fri 15 Jan | S | **Yalla Group** | to verify | A Dubai voice-chat app |
 
-**Weekly production for each Wednesday film:**
+**Pipeline after 15 Jan** (verify each one, then fill in the next weeks): Lean Technologies, Ziina, Baraka, Calo, Vezeeta, Brands For Less, Al Ghurair, Jumbo Electronics.
+
+**Lead times:**
+
+| Format | When | Step |
+|---|---|---|
+| Short | T-5 days | Research |
+| Short | T-3 | Make it |
+| Short | T-2 | Sahill approves |
+| Short | T-1 | Scheduled in Metricool |
+| Flagship | T-14 days | Research and the rights ask (the rest follows the steps below) |
+
+**Weekly production for each flagship film:**
 
 | When | Step |
 |---|---|
@@ -88,11 +117,11 @@ Only four anchors in `founders.json` are uncovered: SALT, Kayali, Tabby and Bil 
 
 | Item | Credits |
 |---|---|
-| 8 films from Jan to Feb, ≈45 each | ≈360 |
-| A month at this pace | ≈180 public + 360 spec (playbook plan) |
-| Balance today | 284.77 |
+| A week: 2 shorts + 1 flagship | ≈75 |
+| A month | ≈325 |
+| Balance today (after SALT) | 284.77 |
 
-The balance covers about 6 films. The January plan refills it.
+The balance covers about **3½ weeks**, up to around 11 Jan. Top up before then. Botany work comes out of the same balance.
 
 ## Article template (website)
 
