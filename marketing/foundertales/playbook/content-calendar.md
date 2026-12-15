@@ -42,14 +42,16 @@ Public films may use only photos we have the rights to (`../template/README.md`)
 |---|---|---|---|---|---|
 | As soon as SALT says yes, and if SALT isn't already an episode | **SALT** (made) | Amal Al Marri & Deem Al Bassam | Done. Waiting on Instagram connection and SALT's OK | Now | 0 (spent) |
 | Mon 4 Jan 2027 | **Kayali** | Mona Kattan | New-year start, a women founder story, and her handle is known (@monakattan) | 21 Dec | ≈45 |
-| Mon 11 Jan | **Careem** | Mudassir Sheikha, with Magnus Olsson & Abdulla Elyas | The region's best-known startup exit | 28 Dec | ≈45 |
+| Mon 11 Jan | **Property Finder** | Michael Lahyani | Dubai property, Sahill's home turf | 28 Dec | ≈45 |
 | Mon 18 Jan | **Mumzworld** | Mona Ataya, with Leena Khalil | A mother-founder story | 4 Jan | ≈45 |
 | Mon 25 Jan | **Tabby** | Hosam Arab, with Daniil Barkalov | A fintech story | 11 Jan | ≈45 |
 | Mon 1 Feb | **Huda Beauty** | Huda Kattan | The biggest audience pull in the list | 18 Jan | ≈45 |
 | Mon 8 Feb | **Kitopi** | Mohamad Ballout and co-founders | Food again, a pair with SALT | 25 Jan | ≈45 |
 | Mon 15 Feb | **Bil Arabi** | Nadine Kanso | An Arabic-design jewellery story (a small brand, easy to say yes) | 1 Feb | ≈45 |
-| Mon 22 Feb | **Anghami** | Elie Habib & Eddy Maroun | The first Arab tech company listed on Nasdaq | 8 Feb | ≈45 |
-| March | Property Finder, Aramex, Souq | | The rest of the anchors | | ≈135 |
+| Mon 22 Feb | **Aramex** | Fadi Ghandour | The first Arab company listed on Nasdaq, in 1997 | 8 Feb | ≈45 |
+| March | Careem, only if the 24 Nov reel wasn't about it | | | | ≈45 |
+
+**Already covered on @foundertales.ae, so left out:** Anghami (28 Nov), Souq/Amazon (1 Dec) and SQUATWOLF (11 Nov). See `existing-episodes.md`. 65 older posts are still to be checked.
 
 **Weekly production for each Monday film:**
 

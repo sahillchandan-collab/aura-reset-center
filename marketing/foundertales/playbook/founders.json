@@ -31,7 +31,8 @@
    "https://techcrunch.com/2023/04/10/uber-sells-400m-stake-in-careem-super-app-business",
    "https://www.thenationalnews.com/business/markets/2026/06/01/uber-acquires-controlling-stake-in-uaes-careem-for-100-million/"
   ],
-  "priority": ""
+  "priority": "",
+  "covered_check": "Possible match: 24 Nov 2026 reel \"He went to Stanford, then walked away from a job\" https://www.instagram.com/p/DgHd8k0KkjS/ . Watch it before scheduling."
  },
  {
   "id": "souq",
@@ -65,7 +66,11 @@
    "https://www.cnbc.com/2019/04/30/amazon-closes-souq-acquired-for-580m-opens-middle-east-marketplace.html",
    "https://press.aboutamazon.com/2019/5/souq-becomes-amazon-ae-in-the-uae"
   ],
-  "priority": ""
+  "priority": "",
+  "covered": {
+   "date": "2026-12-01",
+   "url": "https://www.instagram.com/p/DgZrnw0o9uD/"
+  }
  },
  {
   "id": "tabby",
@@ -405,7 +410,11 @@
    "https://www.nasdaq.com/press-release/anghami-and-osn-successfully-complete-milestone-transaction-creating-an-entertainment",
    "https://www.wamda.com/en/2026/07/osn-seeks-ownership-anghami-proposed-private-deal"
   ],
-  "priority": ""
+  "priority": "",
+  "covered": {
+   "date": "2026-11-28",
+   "url": "https://www.instagram.com/p/DgStnwMILSf/"
+  }
  },
  {
   "id": "sooner",
@@ -1518,7 +1527,11 @@
    "https://www.thenationalnews.com/lifestyle/fashion-beauty/2024/09/13/squatwolf-dubai-gymwear/",
    "https://www.setupinsaudi.com/en/news/saudi-expansion-announcements/squatwolf-fuels-saudi-fitness-culture-with-expansion-supported-by-astrolabs"
   ],
-  "priority": "A"
+  "priority": "A",
+  "covered": {
+   "date": "2026-11-11",
+   "url": "https://www.instagram.com/p/DfmksQwqFtZ/"
+  }
  },
  {
   "id": "fix-dessert-chocolatier",

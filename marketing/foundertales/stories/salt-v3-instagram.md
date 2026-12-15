@@ -33,6 +33,16 @@ Real photos are credited on screen. AI scenes are illustrations. FounderTales is
 - **Length:** 851 characters and 12 hashtags. Instagram allows 2,200 characters and 30 hashtags.
 - **Disclaimer:** we drop "Not affiliated with or endorsed by SALT" once SALT has approved the film.
 
+## Short version (matches the account's house style)
+
+```
+Every restaurant in Dubai opened in a mall. Two friends opened in a trailer with no address instead. How did @findsalt end up at the Louvre Abu Dhabi? 🎬
+
+#FounderTales #findsalt #StartupStory #WomenInBusiness
+```
+
+The recent @foundertales.ae posts use a one-line hook, a question and 3–4 hashtags (see `../playbook/existing-episodes.md`). Use this version to match them, or the long one above for more context.
+
 ## First comment
 
 ```
