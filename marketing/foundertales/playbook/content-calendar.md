@@ -8,19 +8,19 @@ Each one links to the other. The article goes in the reel's first comment and in
 
 ## No duplicates (do this first)
 
-FounderTales Instagram already has many episodes. The list below is **provisional** until it has been checked against them:
-1. Once Instagram is connected to Metricool, pull every past reel and post caption from Metricool.
-2. Match the captions against `founders.json` by company name, founder names and handles.
-3. Mark each matched founder `covered: <date, link>` in `founders.json`. Remove them from this calendar, and backfill from the 40 prospects (priority A first).
-4. Before every new film, check `covered` again. A founder who already has an episode gets a new film only as a clearly new angle, such as a sequel or an update. Sahill approves those.
+FounderTales Instagram already has 60+ founder episodes. They're listed in `existing-episodes.md`, taken from Metricool on 15 Dec 2026.
+- **Covered anchors** (Careem, Souq, Property Finder, Aramex, Huda Beauty, Mumzworld, Kitopi, Anghami) are marked `covered` in `founders.json` and are off the calendar.
+- **Covered prospects:** SQUATWOLF, Nabta Health and PRYPCO.
+- **Before every new film,** check both lists. A founder who already has an episode gets a new film only as a clearly new angle, such as a sequel or an update. Sahill approves those.
+- **Post each film once.** Re-uploading the same reel splits its views.
 
 ## Weekly rhythm
 
 | Day | Public | Behind the scenes |
 |---|---|---|
-| Mon | **Founder film** (anchor) as a trial reel, plus its **article** | |
+| Wed 10:00 | **Founder film** (anchor) as a trial reel, plus its **article** | |
 | Tue | | 2 private spec films for outreach (never posted unless the founder says yes) |
-| Thu | **Carousel**: "5 things you didn't know about {founder}", taken from the same article (0–4 credits) | Review Monday's trial reel numbers |
+| Fri 10:00 | **Carousel**: "5 things you didn't know about {founder}", taken from the same article (0–4 credits) | Review Wednesday's trial reel numbers |
 | Fri | **Feature** slot, used only when a spec founder has approved their film | Outreach follow-ups |
 
 ## Trial-reel rule
@@ -40,20 +40,19 @@ Public films may use only photos we have the rights to (`../template/README.md`)
 
 | Post date | Film | Founder(s) | Why this week | Rights ask by | Credits |
 |---|---|---|---|---|---|
-| As soon as SALT says yes, and if SALT isn't already an episode | **SALT** (made) | Amal Al Marri & Deem Al Bassam | Done. Waiting on Instagram connection and SALT's OK | Now | 0 (spent) |
-| Mon 4 Jan 2027 | **Kayali** | Mona Kattan | New-year start, a women founder story, and her handle is known (@monakattan) | 21 Dec | ≈45 |
-| Mon 11 Jan | **Property Finder** | Michael Lahyani | Dubai property, Sahill's home turf | 28 Dec | ≈45 |
-| Mon 18 Jan | **Mumzworld** | Mona Ataya, with Leena Khalil | A mother-founder story | 4 Jan | ≈45 |
-| Mon 25 Jan | **Tabby** | Hosam Arab, with Daniil Barkalov | A fintech story | 11 Jan | ≈45 |
-| Mon 1 Feb | **Huda Beauty** | Huda Kattan | The biggest audience pull in the list | 18 Jan | ≈45 |
-| Mon 8 Feb | **Kitopi** | Mohamad Ballout and co-founders | Food again, a pair with SALT | 25 Jan | ≈45 |
-| Mon 15 Feb | **Bil Arabi** | Nadine Kanso | An Arabic-design jewellery story (a small brand, easy to say yes) | 1 Feb | ≈45 |
-| Mon 22 Feb | **Aramex** | Fadi Ghandour | The first Arab company listed on Nasdaq, in 1997 | 8 Feb | ≈45 |
-| March | Careem, only if the 24 Nov reel wasn't about it | | | | ≈45 |
+| Once SALT says yes (Wed 16 Dec or Fri 18 Dec, 10:00) | **SALT** (made) | Amal Al Marri & Deem Al Bassam | Done. Not covered yet | Now | 0 (spent) |
+| Wed 6 Jan 2027 | **Kayali** | Mona Kattan | A women founder story, and her handle is known (@monakattan). Huda had 1.8k views, so her sister's story has an audience | 23 Dec | ≈45 |
+| Wed 13 Jan | **Tabby** | Hosam Arab, with Daniil Barkalov | Gulf fintech | 30 Dec | ≈45 |
+| Wed 20 Jan | **Talabat** (new, to research) | Founders to confirm | A household name in the Gulf, not covered | 6 Jan | ≈45 |
+| Wed 27 Jan | **Bil Arabi** | Nadine Kanso | An Arabic-design jewellery story (a small brand, easy to say yes) | 13 Jan | ≈45 |
+| Wed 3 Feb | **Tamara** (new, to research) | Founders to confirm | Saudi fintech, not covered | 20 Jan | ≈45 |
+| Wed 10 Feb | **Sarwa** (new, to research) | Founders to confirm | A Dubai investing app, not covered | 27 Jan | ≈45 |
+| Wed 17 Feb | **Swvl** (new, to research) | Founders to confirm | Cairo to Dubai to Nasdaq, not covered | 3 Feb | ≈45 |
+| Wed 24 Feb | **A prospect who approved their private film** | from `founders.json` (priority A) | Turns outreach into public features | 10 Feb | ≈45 |
 
-**Already covered on @foundertales.ae, so left out:** Anghami (28 Nov), Souq/Amazon (1 Dec) and SQUATWOLF (11 Nov). See `existing-episodes.md`. 65 older posts are still to be checked.
+Only four anchors in `founders.json` are uncovered: SALT, Kayali, Tabby and Bil Arabi. The new names above aren't in any of the 106 uploads. Each gets a `founders.json` entry once it has been researched and its sources checked.
 
-**Weekly production for each Monday film:**
+**Weekly production for each Wednesday film:**
 
 | When | Step |
 |---|---|

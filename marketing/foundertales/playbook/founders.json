@@ -32,7 +32,10 @@
    "https://www.thenationalnews.com/business/markets/2026/06/01/uber-acquires-controlling-stake-in-uaes-careem-for-100-million/"
   ],
   "priority": "",
-  "covered_check": "Possible match: 24 Nov 2026 reel \"He went to Stanford, then walked away from a job\" https://www.instagram.com/p/DgHd8k0KkjS/ . Watch it before scheduling."
+  "covered": {
+   "date": "2026-11-03",
+   "url": "https://www.instagram.com/reel/DfSx1aHKy3Y/"
+  }
  },
  {
   "id": "souq",
@@ -69,7 +72,7 @@
   "priority": "",
   "covered": {
    "date": "2026-12-01",
-   "url": "https://www.instagram.com/p/DgZrnw0o9uD/"
+   "url": "https://www.instagram.com/reel/DgZrnw0o9uD/"
   }
  },
  {
@@ -138,7 +141,11 @@
    "https://gulfbusiness.com/en/2023/food-industry/kitopi-acquires-fb-group-awj",
    "https://thestartupscene.me/INVESTMENTS/UAE-s-Kitopi-Raises-50M-in-Growth-Capital-Led-by-EvolutionX"
   ],
-  "priority": ""
+  "priority": "",
+  "covered": {
+   "date": "2026-11-21",
+   "url": "https://www.instagram.com/reel/DgAcn61K5nD/"
+  }
  },
  {
   "id": "property-finder",
@@ -172,7 +179,11 @@
    "https://www.bloomberg.com/news/articles/2025-09-09/permira-blackstone-invest-525-million-in-dubai-property-portal",
    "https://mena.entrepreneur.com/finance/profitability-creates-optionality-property-finders/475646"
   ],
-  "priority": ""
+  "priority": "",
+  "covered": {
+   "date": "2026-11-28",
+   "url": "https://www.instagram.com/reel/DgSuol1om7e/"
+  }
  },
  {
   "id": "aramex",
@@ -206,7 +217,11 @@
    "https://www.bloomberg.com/news/articles/2025-01-13/abu-dhabi-s-adq-offers-to-buy-aramex-at-1-2-billion-valuation",
    "https://www.aramex.com/corporate/investor-relations/offer-by-q-logistics-to-acquire-aramex"
   ],
-  "priority": ""
+  "priority": "",
+  "covered": {
+   "date": "2026-11-28",
+   "url": "https://www.instagram.com/reel/DgSvdjvIhDF/"
+  }
  },
  {
   "id": "huda-beauty",
@@ -240,7 +255,11 @@
    "https://www.prnewswire.com/ae/news-releases/huda-beauty-reclaims-full-ownership-as-an-independent-beauty-brand-302471855.html",
    "https://mena.entrepreneur.com/leadership/huda-kattan-takes-back-full-ownership-of-huda-beauty/492640"
   ],
-  "priority": ""
+  "priority": "",
+  "covered": {
+   "date": "2026-10-27",
+   "url": "https://www.instagram.com/reel/De__tu1q1rD/"
+  }
  },
  {
   "id": "kayali",
@@ -308,7 +327,11 @@
    "https://gulfbusiness.com/en/2021/uae/saudis-tamer-group-acquires-majority-stake-in-uaes-mumzworld/",
    "https://www.aljazeera.com/amp/economy/2021/6/28/saudi-group-buys-dubai-based-mumzworld-in-woman-led-deal"
   ],
-  "priority": ""
+  "priority": "",
+  "covered": {
+   "date": "2026-10-28",
+   "url": "https://www.instagram.com/reel/DfCI20nK7f6/"
+  }
  },
  {
   "id": "salt",
@@ -413,7 +436,7 @@
   "priority": "",
   "covered": {
    "date": "2026-11-28",
-   "url": "https://www.instagram.com/p/DgStnwMILSf/"
+   "url": "https://www.instagram.com/reel/DgStnwMILSf/"
   }
  },
  {
@@ -616,7 +639,11 @@
    "https://communicateonline.me/news/sophie-smith-on-nabta-health-womens-health-and-wanting-it-enough-to-succeed/",
    "https://arabnews.com/node/1695841"
   ],
-  "priority": "A"
+  "priority": "A",
+  "covered": {
+   "date": "2026-11-03",
+   "url": "https://www.instagram.com/reel/DfSyQw-KuAn/"
+  }
  },
  {
   "id": "sav",
@@ -1090,7 +1117,11 @@
    "https://gulfbusiness.com/en/2024/real-estate/proptech-firm-prypco-secures-10m-in-funding",
    "https://mena.entrepreneur.com/women-entrepreneur/born-confident-emirati-entrepreneur-amira-sajwani-goes-all/476501"
   ],
-  "priority": "C"
+  "priority": "C",
+  "covered": {
+   "date": "2026-11-03",
+   "url": "https://www.instagram.com/reel/DfRWJTOqdtj/"
+  }
  },
  {
   "id": "saddle",
@@ -1530,7 +1561,7 @@
   "priority": "A",
   "covered": {
    "date": "2026-11-11",
-   "url": "https://www.instagram.com/p/DfmksQwqFtZ/"
+   "url": "https://www.instagram.com/reel/DfmksQwqFtZ/"
   }
  },
  {

@@ -1,9 +1,11 @@
 # SALT v3: Instagram trial reel
 
-Status: ready to post. Not posted yet. Three things block it:
-- **Possible duplicate.** Check that SALT isn't already an episode on FounderTales Instagram (see `../playbook/content-calendar.md`, "No duplicates").
-- **No Instagram account in Metricool.** FounderTales Instagram isn't connected to Metricool brand 7409377. Connect it at https://app.metricool.com/brands/connections?blogId=7409377. It must be a professional (Business or Creator) account.
-- **No photo rights yet.** The film uses press photos that we may only use in a private spec (see `../template/README.md`, "Rights"). We need permission before it goes public. See "Before posting".
+Status: ready to post. Not posted yet.
+- **Instagram is connected.** Metricool brand **7944625** (foundertales.ae, a Professional account, Dubai time).
+- **SALT has no episode yet.** All 106 uploads were checked on 15 Dec 2026 (`../playbook/existing-episodes.md`).
+- **Best time to post:** a weekday at 10:00 Dubai time. Wednesday and Friday are the strongest days.
+- **Still waiting on Sahill's decision about the photo rights** (see "Before posting").
+- **Length:** the film is 1:48, while the account's reels hold viewers for 5–26 s on average. A trial reel is a cheap way to test this. A 45–60 s cut can be made from the same render without spending credits.
 
 ## Video
 
@@ -76,7 +78,7 @@ Each tagged account gets a notification. So the first time SALT hears from us wo
   },
   "isAiGenerated": true,
   "autoPublish": true,
-  "publicationDate": {"dateTime": "<best time from Metricool>", "timezone": "Asia/Dubai"}
+  "publicationDate": {"dateTime": "<weekday>T10:00:00", "timezone": "Asia/Dubai"}
 }
 ```
 
