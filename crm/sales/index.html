@@ -617,8 +617,8 @@ async function hamza(text,opts={}){
   busy=true; renderChat(); ctl=new AbortController();
   const hist=(mode==="well"?wchats:chats).filter(c=>c.repId===rep&&c.mode===mode&&(mode!=="roleplay"||c.session===session)).sort((a,b)=>(a.createdAt||0)-(b.createdAt||0)).slice(-24).map(c=>c.kind==="tip"?{role:"user",content:"[Layla's earlier coaching tip to the agent, not said by the client: "+c.text+"]"}:{role:c.role==="rep"?"user":"assistant",content:c.text});
   const msgs=[{role:"user",content:rules()},...hist]; if(text&&!opts.hidden) msgs.push({role:"user",content:text}); if(opts.system) msgs.push({role:"user",content:opts.system});
-  const letterTool=[{name:"draft_letter",description:"Draft an official letter on Botany Properties letterhead for Sahill to approve, sign and stamp: sick leave, annual leave, salary certificate, employment/experience letter, NOC, or a letter to a client. Never for DLD, RERA or developer sales forms.",inputSchema:{type:"object",properties:{type:{type:"string",description:"Kind of letter"},details:{type:"string",description:"Every fact given: dates, reason, addressee, purpose, IDs"},client:{type:"string",description:"Client name, only for letters to a client"}},required:["type","details"]},
-    execute:async i=>{ const id=await createLetter(rep,String(i.type||"Letter"),String(i.details||""),String(i.client||"")); await db.collection("chats").add({repId:rep,mode:"ask",session:"",role:"hamza",kind:"paper",paperId:id,text:`Draft ready: ${i.type} letter. Check it, then send it to Sahill to sign and stamp.`,createdAt:Date.now()}); return "Drafted. The rep sees a card to open it. Tell them in one line to check it and send it to Sahill (in Papers)."; }}];
+  const letterTool=[{name:"draft_letter",description:"Draft an official letter on Botany Properties letterhead for Sahill to approve and stamp (signed by Sahill, or by the agent with their name and designation if they ask): sick leave, annual leave, salary certificate, employment/experience letter, NOC, or a letter to a client. Never for DLD, RERA or developer sales forms.",inputSchema:{type:"object",properties:{type:{type:"string",description:"Kind of letter"},details:{type:"string",description:"Every fact given: dates, reason, addressee, purpose, IDs"},client:{type:"string",description:"Client name, only for letters to a client"},sign_as:{type:"string",enum:["owner","me"],description:"Who signs in the footer: \"me\" = the agent asking, with their own name and designation (use when they ask for their name or designation on it); default \"owner\" = Sahill"},designation:{type:"string",description:"The agent's job title for the footer when sign_as is me, e.g. Property Consultant"}},required:["type","details"]},
+    execute:async i=>{ const sg=i.sign_as==="me"?{signAs:"me",signerName:names[rep]||"",signerTitle:String(i.designation||"").trim()||myTitle(rep)}:undefined; if(sg) lsSet("signTitle_"+rep,sg.signerTitle); const id=await createLetter(rep,String(i.type||"Letter"),String(i.details||""),String(i.client||""),sg); await db.collection("chats").add({repId:rep,mode:"ask",session:"",role:"hamza",kind:"paper",paperId:id,text:`Draft ready: ${i.type} letter. Check it, then send it to Sahill to sign and stamp.`,createdAt:Date.now()}); return "Drafted. The rep sees a card to open it. Tell them in one line to check it and send it to Sahill (in Papers)."; }}];
   const tools=mode==="ask"?letterTool:mode==="checkin"?[{name:"save_checkin",description:"Save today's check-in numbers and your one-line feedback.",inputSchema:{type:"object",properties:{calls:{type:"number"},booked:{type:"number"},held:{type:"number"},followups:{type:"number"},contracts:{type:"number",description:"deals closed"},blockers:{type:"string"},feedback:{type:"string"}},required:["calls","booked","held","feedback"]},
     execute:async i=>{ const id=rep+"_"+dxb(); await db.doc("kpi/"+id).set({repId:rep,date:dxb(),calls:+i.calls||0,booked:+i.booked||0,held:+i.held||0,followups:+i.followups||0,contracts:+i.contracts||0,blockers:String(i.blockers||""),feedback:String(i.feedback||""),createdAt:Date.now()}); return "saved"; }}]:undefined;
   let reply="";
@@ -796,7 +796,7 @@ footer i{display:block;height:1.6mm;background:#283718}
 <div class=adr>${esc(l.to||"")}${l.toAddr?`<br><span>${esc(l.toAddr)}</span>`:""}</div>
 ${l.subject?`<div class=subj>Subject: ${esc(l.subject)}</div>`:""}
 ${seal?md(l.body||""):md(l.body||"").replace(/\[[^\]<>\n]{1,90}\]/g,m=>`<mark>${m}</mark>`)}
-<div class=sign><div>${esc(l.closing||"Yours sincerely,")}</div>${seal?`<span class=sigs style="color:${ink}">${esc(seal.name)}</span><img class=stamp src="${seal.color==="black"?STAMP_BLACK:STAMP_BLUE}" alt="Company stamp">`:`<span class=sigs></span>`}<div class=line><b>${esc(seal?.name||signing.name||BOTANY.signatory)}</b><br>${esc(seal?.title||signing.title||"Owner")}<br>For and on behalf of Botany Properties L.L.C</div></div>${l.ackName?`<div class=ack><div class=lbl>${esc(l.ackLabel||"Acknowledged by")}</div><div class=row><span>Name: <b>${esc(l.ackName)}</b></span><span>Signature: ______________________</span><span>Date: ______________</span></div></div>`:""}</main>
+<div class=sign><div>${esc(l.closing||"Yours sincerely,")}</div>${seal?`<span class=sigs style="color:${ink}">${esc(l.signAs==="me"&&l.signerName?l.signerName:seal.name)}</span><img class=stamp src="${seal.color==="black"?STAMP_BLACK:STAMP_BLUE}" alt="Company stamp">`:`<span class=sigs></span>`}<div class=line><b>${esc(l.signAs==="me"&&l.signerName?l.signerName:(seal?.name||signing.name||BOTANY.signatory))}</b><br>${esc(l.signAs==="me"&&l.signerName?(l.signerTitle||""):(seal?.title||signing.title||"Owner"))}<br>For and on behalf of Botany Properties L.L.C</div></div>${l.ackName?`<div class=ack><div class=lbl>${esc(l.ackLabel||"Acknowledged by")}</div><div class=row><span>Name: <b>${esc(l.ackName)}</b></span><span>Signature: ______________________</span><span>Date: ______________</span></div></div>`:""}</main>
 <footer><div class=rule><b>${BOTANY.legal}</b><span>${BOTANY.city}</span></div><i></i></footer></section></body></html>`; }
 
 let signing={name:BOTANY.signatory,title:"Owner",stamp:"blue",bypassLetters:false,log:[]}, signingLoaded=false;
@@ -880,12 +880,21 @@ function paperSheet(uid,it){
   $("#sheetBg").hidden=false; fillFrame(paperHTMLFor(uid,it));
 }
 const LTYPES=["Sick leave","Annual leave","Salary certificate","Employment / experience letter","No objection certificate (NOC)","Letter to a client","Other"];
+/* Who signs in the letter's footer: Sahill (default) or the agent who wrote it, with their own designation. Sahill still approves and stamps either way. */
+const myTitle=uid=>lsGet("signTitle_"+uid,"")||"Property Consultant";
+function signPick(p,uid,L){ L=L||{}; if(isOwner&&uid===me) return ""; const on=L.signAs==="me"; const nm=names[uid]||"Me";
+  return `<label class="f">Signed in the footer by<div class="seg" id="${p}_signAs"><button type="button" data-v="owner" aria-pressed="${!on}">${esc((signing.name||BOTANY.signatory).split(" ")[0])} (${esc(signing.title||"Owner")})</button><button type="button" data-v="me" aria-pressed="${on}">${esc(nm)}</button></div></label>
+  <label class="f" for="${p}_signTitle" id="${p}_titleWrap" ${on?"":"hidden"}>Your designation<input id="${p}_signTitle" maxlength="60" value="${esc(L.signerTitle||myTitle(uid))}" placeholder="e.g. Property Consultant"></label>`; }
+function signCollect(p,uid){ if(!$("#"+p+"_signAs")) return {signAs:"owner",signerName:"",signerTitle:""}; if(segVal("#"+p+"_signAs")!=="me") return {signAs:"owner",signerName:"",signerTitle:""};
+  const t=String($("#"+p+"_signTitle")?.value||"").trim()||"Property Consultant"; lsSet("signTitle_"+uid,t); return {signAs:"me",signerName:names[uid]||"",signerTitle:t}; }
+document.addEventListener("click",e=>{ const b=e.target.closest('[id$="_signAs"] [data-v]'); if(!b) return; const p=b.parentElement.id.replace(/_signAs$/,""); const w=$("#"+p+"_titleWrap"); if(w) w.hidden=b.dataset.v!=="me"; if(p==="le") setTimeout(lePreview,0); });
 function letterSheet(){ const uid=viewRep;
   $("#sheet").classList.remove("wide");
   $("#sheet").innerHTML=`<div class="head"><h2 id="sheetTitle">Ask Layla for a letter</h2><button class="btn ghost sm" type="button" data-close>Close</button></div>
-  <div class="tag">Layla types it on Botany Properties' letterhead. Sahill approves, signs and stamps it, and the official letter comes back to you here. Sales contracts and DLD / RERA forms are not made here.</div>
+  <div class="tag">Layla types it on Botany Properties' letterhead. Choose who signs it in the footer: Sahill, or you with your designation. Sahill approves and stamps it either way, and the official letter comes back to you here. Sales contracts and DLD / RERA forms are not made here.</div>
   <form id="ltForm" style="display:grid;gap:10px"><label class="f">What kind of letter<div class="seg" id="ltType">${LTYPES.map((t,i)=>`<button type="button" data-v="${t}" aria-pressed="${i===0}">${t}</button>`).join("")}</div></label>
   <label class="f" for="ltClient">Client (only for a letter to a client)<input id="ltClient" list="ltLeads" autocomplete="off" placeholder="Client name"><datalist id="ltLeads">${leads.filter(l=>l.repId===uid).map(l=>`<option value="${esc(l.business)}"></option>`).join("")}</datalist></label>
+  ${signPick("lt",uid)}
   <label class="f" for="ltDetails">Tell Layla the details<textarea id="ltDetails" required style="min-height:110px" placeholder="e.g. Sick leave on 9 and 10 December 2026 (fever, doctor's note). Back at work on 11 December."></textarea></label>
   <button class="btn or" type="submit">Layla, draft it</button></form>`;
   $("#sheetBg").hidden=false; setTimeout(()=>$("#ltDetails")?.focus(),50);
@@ -936,6 +945,7 @@ function letterEditor(uid,it){
     <label class="f" for="le_body">Letter text<textarea id="le_body" rows="16" style="min-height:300px">${v("body")}</textarea></label>
     <div class="tag">Blank line = new paragraph · start a line with "- " for bullets or "1. " for numbers · tables: | Item | Qty | · <b>[square brackets]</b> are blanks to fill.</div>
     <label class="f" for="le_closing">Closing<select id="le_closing">${CLOSINGS.concat(L.closing&&!CLOSINGS.includes(L.closing)?[L.closing]:[]).map(c=>`<option ${c===(L.closing||"Yours sincerely,")?"selected":""}>${esc(c)}</option>`).join("")}</select></label>
+    ${signPick("le",uid,L)}
     <label class="chk"><input type="checkbox" id="le_ack" ${L.ackName?"checked":""}> Add a signature line for the other person</label>
     <div class="grid2" id="le_ackBox" ${L.ackName?"":"hidden"}><label class="f" for="le_ackLabel">Label<input id="le_ackLabel" value="${v("ackLabel","Acknowledged by")}" maxlength="40"></label><label class="f" for="le_ackName">Their name<input id="le_ackName" value="${v("ackName")}" maxlength="80"></label></div>
     <div class="notice" id="le_blanks" hidden></div>
@@ -946,7 +956,7 @@ function letterEditor(uid,it){
 }
 function leCollect(){ const g=id=>String($("#"+id)?.value||""); const ack=$("#le_ack")?.checked;
   return {type:LE.type,to:g("le_to").trim(),toAddr:g("le_toAddr").trim(),subject:g("le_subject").trim(),body:g("le_body"),date:g("le_date")||dxb(),dateSet:LE.dateSet||g("le_date")!==dxb(),
-    closing:g("le_closing")||"Yours sincerely,",ackLabel:ack?g("le_ackLabel").trim()||"Acknowledged by":"",ackName:ack?g("le_ackName").trim():"",ref:LE.ref}; }
+    closing:g("le_closing")||"Yours sincerely,",ackLabel:ack?g("le_ackLabel").trim()||"Acknowledged by":"",ackName:ack?g("le_ackName").trim():"",ref:LE.ref,...signCollect("le",LE.uid)}; }
 let leT=0;
 function lePreview(){ clearTimeout(leT); if(!$("#leForm")) return; const l=leCollect(); const n=leBlanks(l).length; const b=$("#le_blanks"); if(b){ b.hidden=!n; b.textContent=n?`${n} blank${n>1?"s":""} still to fill (highlighted in the preview).`:""; } fillFrame(letterHTML(l,null),830,true); }
 function leApply(i){ const t=LTEMPLATES[i]; if(!t) return; const c=$("#le_client").value.trim(); LE.type=t.type; LE.client=c;
@@ -1058,26 +1068,27 @@ document.addEventListener("click",e=>{ if(e.target.closest("#bellBtn")){ if(!me)
   const r=e.target.closest("[data-nfi]"); if(r){ const ev=NF.list[+r.dataset.nfi]; if(!ev?.go) return; const g=ev.go;
     if(g.paper){ closeSheet(); openPaper(g.uid,g.paper); return; }
     if(g.lead){ const l=leads.find(x=>x.id===g.lead); if(l){ closeSheet(); openSheet("lead",l); } return; } } });
-async function draftLetter(uid,type,details,client,prev,changes){
+async function draftLetter(uid,type,details,client,prev,changes,sign){ sign=sign||(prev?.signAs?prev:null);
   if(!sample) throw new Error("Layla needs Claude access");
   const p=`You are Layla Haddad, Head of Sales and line manager at Botany Properties L.L.C (real estate brokerage, Dubai, United Arab Emirates; TRN ${BOTANY.trn}). You prepare official letters on Botany's letterhead; ${BOTANY.signatory} (Sahill, the owner) signs and stamps them.
 EMPLOYEE WHO ASKED: ${names[uid]||"a member of the sales team"} (Botany sales team). TODAY: ${fmtShort(dxb())}.
+SIGNED IN THE FOOTER BY: ${sign?.signAs==="me"&&sign.signerName?`${sign.signerName}, ${sign.signerTitle||"Property Consultant"}, for Botany Properties (the agent signs it; Sahill still approves and stamps it)`:`${BOTANY.signatory}, Owner`}.
 LETTER TYPE: ${type}
 ${client?`CLIENT: ${client}. ${leadInfo(client)}\n`:""}DETAILS GIVEN: ${details||"(none)"}
 ${prev?`CURRENT DRAFT:\nTo: ${prev.to}\n${prev.toAddr||""}\nSubject: ${prev.subject}\n${prev.body}\n\nCHANGES ASKED: ${changes}\nRewrite it with those changes.\n`:""}
 Rules: the letter is issued by the company (we / Botany Properties), formal, warm, concise UAE business English. Use only facts given. Where something needed is missing (dates, passport or Emirates ID number, salary, job title, joining date, addressee) write [add: …]. Never invent figures, ID numbers, property details or medical details. Never write or imitate a sales contract, MOU, Form A/B/F, booking form, SPA, Oqood or any DLD / RERA document, and never promise prices, rents or golden-visa approval. Leave letters confirm the approved leave with exact dates and the return-to-work date if given. Do not write the letterhead, date, reference, "Yours sincerely" or signature: only the addressee, subject and body. Body under 220 words in short paragraphs; it may open with "Dear …,".
 Return JSON only: {"to":"addressee (name and role, or To whom it may concern)","toAddr":"second addressee line or empty string","subject":"short subject","body":"paragraphs separated by blank lines"}`;
   const r=await sample.json(p,{modelTier:"default",cache:false}); if(!r||!r.body) throw new Error("no draft"); return {to:String(r.to||""),toAddr:String(r.toAddr||""),subject:String(r.subject||""),body:String(r.body||"")}; }
-async function createLetter(uid,type,details,client){
-  const l=await draftLetter(uid,type,details,client); const now=Date.now();
-  const ref=await db.collection(`approvals/${uid}/items`).add({repId:uid,kind:"letter",title:`${type}${client?" · "+client:""}`,client:client||"",letter:{type,details,...l,ref:newNo("BPL"),date:dxb()},status:"draft",createdAt:now,updatedAt:now});
+async function createLetter(uid,type,details,client,sign){ sign=sign||{signAs:"owner",signerName:"",signerTitle:""};
+  const l=await draftLetter(uid,type,details,client,null,null,sign); const now=Date.now();
+  const ref=await db.collection(`approvals/${uid}/items`).add({repId:uid,kind:"letter",title:`${type}${client?" · "+client:""}`,client:client||"",letter:{type,details,...l,...sign,ref:newNo("BPL"),date:dxb()},status:"draft",createdAt:now,updatedAt:now});
   return ref.id; }
 async function savePaperDL(uid,it){ if(isMaker(it)){ const html=await makerHTMLFor(uid,it); return saveFile(makerFileName(it.kind,it.d||{}),html); }
   const seal=sealFor(uid,it); const no=it.letter?.ref;
   return saveFile(`Botany Letter - ${it.client||it.letter?.type||""} - ${no||""}${seal?"":" (DRAFT)"}.html`,paperHTMLFor(uid,it)); }
 document.addEventListener("submit",async e=>{
   if(e.target.id==="ltForm"){ e.preventDefault(); const type=segVal("#ltType")||"Other", details=$("#ltDetails").value.trim(), client=$("#ltClient").value.trim(); if(!details) return; const btn=e.target.querySelector("[type=submit]"); btn.disabled=true; btn.textContent="Layla is writing…";
-    try{ const id=await createLetter(viewRep,type,details,client); openPaperSoon(viewRep,id); }catch(err){ btn.disabled=false; btn.textContent="Layla, draft it"; toast("Layla couldn't draft it: "+(err?.message||err?.code||"error")); } return; }
+    try{ const id=await createLetter(viewRep,type,details,client,signCollect("lt",viewRep)); openPaperSoon(viewRep,id); }catch(err){ btn.disabled=false; btn.textContent="Layla, draft it"; toast("Layla couldn't draft it: "+(err?.message||err?.code||"error")); } return; }
   if(e.target.id==="ltRevise"){ e.preventDefault(); const uid=e.target.dataset.puid, id=e.target.dataset.pid; const it=apItems(uid).find(x=>x.id===id); const ask=$("#ltAsk").value.trim(); if(!it||!ask) return; const btn=e.target.querySelector("[type=submit]"); btn.disabled=true; btn.textContent="Layla is revising…";
     try{ const l=await draftLetter(uid,it.letter?.type||"Letter",it.letter?.details||"",it.client,it.letter,ask); await db.doc(`approvals/${uid}/items/${id}`).update({letter:{...it.letter,...l},status:"draft",updatedAt:Date.now()}); openPaperSoon(uid,id); toast("Revised."); }catch(err){ btn.disabled=false; btn.textContent="Revise"; toast("Couldn't revise right now."); } return; }
 });
