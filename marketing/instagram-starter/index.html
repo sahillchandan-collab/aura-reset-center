@@ -1,0 +1,194 @@
+<title>Botany Instagram Starter</title>
+<meta name="claude:search" content="A four-week Instagram content plan for a Dubai real estate brokerage, with twelve posts laid out as a calendar. Each post has its format, ready-to-copy AI video or image prompts, on-screen text, a caption and hashtags, plus a tick box to mark it posted. Also called a social media calendar, content pillars plan or reel prompt pack.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday work: a content planner a busy owner uses from his phone
+   IDEA the Instagram grid itself: the first screen is the 12-post profile grid in brand colours, tap a tile to get its prompt and caption
+   PICTURE a 3x4 phone-style grid of the month's posts, each tile coloured by pillar with its hook line
+   COLOUR white / night #121a0c ground, ink #1c2414, Botany green #283718, gold #E2B865, sage #8AAE5F, sand #efe6d2
+   TYPE Cormorant Garamond 600 display + Poppins text
+   LAYOUT laptop: title + setup steps left, grid right; below, post cards in two columns. Phone: title, grid, steps, cards */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121a0c);--ink:light-dark(#1c2414,#eef1e6);--mut:light-dark(#5f6a52,#a9b49a);--line:light-dark(#e3e7da,#2b3820);--soft:light-dark(#f5f6f0,#1a2412);--g:#283718;--gold:#E2B865;--sage:#8AAE5F;--sand:#efe6d2;--accent:light-dark(#283718,#b9d68f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Poppins,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1200px;margin:0 auto}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:clamp(24px,4vw,56px);align-items:start}
+h1{font:600 clamp(36px,5vw,52px)/1.05 "Cormorant Garamond",Georgia,serif;margin:0;color:var(--accent);letter-spacing:-.01em}
+.lede{color:var(--mut);margin:.6em 0 1.4em;max-width:54ch}
+ol.steps{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:12px}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start}
+ol.steps li::before{content:counter(s);width:30px;height:30px;border-radius:50%;background:var(--g);color:var(--gold);display:grid;place-items:center;font-weight:600;font-size:14px}
+ol.steps b{display:block}
+ol.steps span{color:var(--mut);font-size:14.5px}
+.phone{background:#0f150a;border-radius:28px;padding:14px 10px 12px;box-shadow:0 0 0 1px #2b3820}
+.ph{display:flex;align-items:center;gap:10px;padding:2px 6px 12px;color:#eef1e6}
+.ph .av{width:44px;height:44px;border-radius:50%;background:var(--g);border:2px solid var(--gold);display:grid;place-items:center;font:600 20px "Cormorant Garamond",serif;color:var(--gold)}
+.ph b{display:block;font-size:14px}.ph small{color:#9fac8e;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
+.tile{aspect-ratio:4/5;border:0;padding:9px;text-align:left;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;font:inherit;position:relative;overflow:hidden}
+.tile .k{font-size:10.5px;font-weight:600;opacity:.85}
+.tile .h{font:600 clamp(14px,1.6vw,17px)/1.1 "Cormorant Garamond",serif}
+.tile.done::after{content:"✓ Posted";position:absolute;right:6px;top:6px;font-size:10px;font-weight:600;background:#fff;color:#283718;border-radius:10px;padding:1px 6px}
+.tile:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.P1{background:#283718;color:#f3efe2}.P2{background:#E2B865;color:#1d2a13}.P3{background:#8AAE5F;color:#14200b}.P4{background:#efe6d2;color:#2c3320}.P5{background:#d9e5c6;color:#1c2a10}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px;font-size:13px;color:var(--mut)}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+h2{font:600 30px/1.1 "Cormorant Garamond",Georgia,serif;margin:0 0 6px;color:var(--accent)}
+.sec-sub{color:var(--mut);margin:0 0 18px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.card{border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px;background:var(--bg);scroll-margin-top:16px}
+.card.hl{border-color:var(--gold);box-shadow:0 0 0 2px color-mix(in srgb,var(--gold) 45%,transparent)}
+.ch{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.ch h3{margin:0;font-size:18px;line-height:1.3}
+.meta{font-size:13px;color:var(--mut);margin:2px 0 10px}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:20px;margin-right:4px}
+.blk{margin-top:12px}
+.blk .lbl{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--accent);margin-bottom:5px}
+.blk pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.5 Poppins,sans-serif;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.copy{font:600 12px Poppins,sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:6px 10px;min-height:32px;cursor:pointer}
+.copy:hover{border-color:var(--sage)}
+.chk{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:500;white-space:nowrap;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:#283718}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:14px}
+.rule{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:14.5px}
+.rule b{display:block;margin-bottom:4px;font-size:15px}
+.src{font-size:13px;color:var(--mut);margin-top:22px}
+.src a{color:inherit}
+@media(max-width:900px){.top{grid-template-columns:minmax(0,1fr)}.phone{max-width:460px}}
+@media(max-width:720px){.cards{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<section class="band"><div class="wrap top">
+  <div>
+    <h1>Botany Instagram Starter</h1>
+    <p class="lede">Your first month on Instagram: 12 posts across five themes, three a week. Each post below has a ready-to-copy Higgsfield prompt, the words to put on screen, a caption and hashtags.</p>
+    <ol class="steps">
+      <li><div><b>Set up the profile</b><span>Name: Botany Properties | Dubai Real Estate. Bio: "Buy, invest &amp; get your Golden Visa in Dubai 🇦🇪 · Off-plan · Ready · Property management · DM 'START'". Add the WhatsApp button and your ORN/RERA licence number.</span></div></li>
+      <li><div><b>Generate in Higgsfield</b><span>Paste the prompt, choose 9:16 for Reels or 4:5 for posts, make 2–3 versions and keep the best. Ask for no text in the image: AI letters come out garbled.</span></div></li>
+      <li><div><b>Add the words afterwards</b><span>Put the on-screen text on in Instagram's editor, CapCut or Canva, in Poppins, white or gold.</span></div></li>
+      <li><div><b>Schedule</b><span>Post Tue, Thu and Sun around 7–9 pm Dubai time, or connect Instagram to Metricool and schedule the week in one go.</span></div></li>
+    </ol>
+  </div>
+  <div class="phone" aria-label="Preview of the month's posts as an Instagram grid">
+    <div class="ph"><div class="av">B</div><div><b>botanyproperties</b><small>12 planned posts · tap one</small></div></div>
+    <div class="grid" id="grid"></div>
+    <div class="legend" id="legend"></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>The 12 posts</h2>
+  <p class="sec-sub">In posting order. Tick each one once it's live; ticks are kept on this device.</p>
+  <div class="cards" id="cards"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Before you post</h2>
+  <div class="rules">
+    <div class="rule"><b>Permit for listings</b>Any post advertising a specific property for sale or rent needs a DLD Trakheesi advertising permit, with its number shown. Brand, area and education posts like these don't advertise a listing.</div>
+    <div class="rule"><b>Label AI visuals</b>Add "AI-generated visual, for illustration" to the caption (or Instagram's AI label) and never present an AI image as a real unit or building.</div>
+    <div class="rule"><b>Numbers</b>Only post figures you can source: the golden visa threshold and fees here come from DLD. Check yields and prices before quoting them.</div>
+    <div class="rule"><b>Real faces</b>Higgsfield's Soul ID can make an AI likeness of Yasir or you from your own photos. Use it only for your own faces, with consent, and keep some real phone videos so people meet the real team.</div>
+  </div>
+  <p class="src">Higgsfield features change often; current tools include image models, image-to-video with camera moves, Soul ID characters and Higgsfield Audio for voice-overs (<a href="https://higgsfield.ai/creator-hub/changelog/2026-11">Higgsfield changelog</a>). Golden visa figures: <a href="https://dubailand.gov.ae/en/eservices/request-for-golden-visa-investor/">DLD golden visa e-service</a>.</p>
+</div></section>
+
+<script>
+{
+const PIL={P1:"Dubai explained",P2:"Golden visa",P3:"Area guides",P4:"Landlords & investors",P5:"Meet Botany"};
+const POSTS=[
+ {id:"ep1",p:"P1",fmt:"Reel · 80 s",day:"Week 1 · Tue",hook:"Dubai is building a second Dubai",title:"Episode 1: Dubai is building a second Dubai",
+  tool:"Already made: upload the Episode 1 MP4 (motion graphics). No Higgsfield needed.",
+  prompt:"",
+  text:"Dubai is building a second Dubai\n(the rest is already in the video)",
+  cap:"Dubai's next chapter is being built in the south: a new airport, Expo City and whole new communities. Here's what it means if you're buying now. 👇\n\nComment SOUTH and we'll send you our Dubai South shortlist.",
+  tags:"#DubaiRealEstate #DubaiSouth #DubaiProperty #InvestInDubai #BotanyProperties"},
+ {id:"gv1",p:"P2",fmt:"Reel · 10–15 s",day:"Week 1 · Thu",hook:"A 10-year visa through property",title:"Golden visa from AED 2 million",
+  tool:"Higgsfield: image, then image-to-video. 9:16, 5–10 s, slow push-in camera move.",
+  prompt:"Cinematic vertical shot of the Dubai skyline at blue hour seen from a high balcony of a modern apartment, warm interior lights in the foreground, a passport resting on a marble table beside a set of keys, shallow depth of field, soft golden reflections, calm luxury mood, photorealistic, slow push-in camera move, no text, no logos, 9:16",
+  text:"Buy property worth AED 2M+\n→ 10-year UAE Golden Visa\nFamily included · No 6-month rule\nComment VISA for the checklist",
+  cap:"Yes, you can get a 10-year UAE Golden Visa through property. The key number: AED 2 million in property value, in one or several units, even with a mortgage. Comment VISA and we'll send you the full checklist and costs.\n\nAI-generated visual, for illustration.",
+  tags:"#GoldenVisa #UAEGoldenVisa #DubaiGoldenVisa #DubaiInvestment #BotanyProperties"},
+ {id:"intro",p:"P5",fmt:"Reel · 8 s",day:"Week 1 · Sun",hook:"Hello from Botany",title:"Meet Botany Properties",
+  tool:"Higgsfield image-to-video from your logo: upload the Botany lotus logo as the start frame, 9:16.",
+  prompt:"Elegant brand reveal: a golden lotus outline slowly blooms on a deep forest green background (#283718), fine light particles drifting, soft gold glow, then settles centred and still, premium and calm, smooth slow motion, no extra text, 9:16",
+  text:"Botany Properties\nBuy · Invest · Golden Visa · Manage\nDubai",
+  cap:"Hello Instagram 👋 We're Botany Properties, a Dubai brokerage helping investors and families buy, sell, lease and manage property, and get their Golden Visa. Follow for honest, simple Dubai property advice.\n\nAI-animated logo.",
+  tags:"#BotanyProperties #DubaiRealEstate #DubaiRealtor #DubaiHomes"},
+ {id:"damac",p:"P3",fmt:"Reel · 15 s",day:"Week 2 · Tue",hook:"Golf-course living, explained",title:"Area guide: DAMAC Hills",
+  tool:"Higgsfield: 3 clips, image-to-video, 9:16, slow drone-style moves. Stitch in CapCut.",
+  prompt:"Clip 1: aerial drone shot gliding over a lush green golf course at sunrise with low-rise modern apartment buildings around it, long shadows, Dubai desert haze in the distance, photorealistic, slow forward glide, no text, 9:16\nClip 2: a family walking a dog along a palm-lined park path beside a lake at golden hour, gentle tracking shot, photorealistic, no text, 9:16\nClip 3: bright modern studio apartment with floor-to-ceiling window overlooking a golf course, morning light, slow pan, no text, 9:16",
+  text:"DAMAC Hills in 15 seconds\nGolf course & parks\nStudios to villas\nComment HILLS for prices",
+  cap:"Thinking about DAMAC Hills? Golf-course views, big green parks and a calm family feel, with studios through to villas. Comment HILLS and we'll send you what's available now and what it rents for.\n\nAI-generated visuals, for illustration.",
+  tags:"#DAMACHills #DubaiCommunities #DubaiRealEstate #DubaiApartments #BotanyProperties"},
+ {id:"offplan",p:"P4",fmt:"Reel · talking + b-roll",day:"Week 2 · Thu",hook:"3 questions before buying off-plan",title:"3 questions to ask before buying off-plan",
+  tool:"Yasir films himself on the phone (real, 30 s). Higgsfield makes 2 b-roll clips to cut between his lines.",
+  prompt:"B-roll 1: construction site of a modern Dubai tower at sunset, cranes silhouetted, slow upward tilt, photorealistic, no text, 9:16\nB-roll 2: hands signing a document on a desk with a scale model of a residential tower, soft office light, slow dolly-in, photorealistic, no text, 9:16",
+  text:"Buying off-plan?\n1. Is it registered with DLD (Oqood)?\n2. Is the escrow account real?\n3. What does the payment plan look like after handover?",
+  cap:"Off-plan can be a great entry point, if you ask the right questions. Yasir shares the three we always check before a client signs. Save this for later. 📌\n\nB-roll is AI-generated, for illustration.",
+  tags:"#OffPlanDubai #DubaiOffPlan #PropertyInvestment #DubaiRealEstate #BotanyProperties"},
+ {id:"areas",p:"P3",fmt:"Carousel · 6 slides",day:"Week 2 · Sun",hook:"5 areas we love right now",title:"5 Dubai areas we're watching",
+  tool:"Higgsfield images, 4:5. One image per area; slide 1 is the title slide.",
+  prompt:"Slide image style for all five: photorealistic, golden-hour light, calm premium mood, no text, no logos, 4:5\n1 Arjan: tree-lined street with modern mid-rise apartment buildings and a nearby garden\n2 Al Barsha South: bright residential street with cafés and mid-rise towers\n3 Dubai Sports City: stadium lights and a cricket field beside apartment towers at dusk\n4 DAMAC Hills: golf course with apartment buildings around it\n5 Dubai South: wide new boulevard near an airport with planes in a clear sky",
+  text:"Slide 1: 5 Dubai areas we're watching\nSlides 2–6: area name + one line on why (good value, family parks, new infrastructure, golf-course living, airport growth)\nLast line: DM AREAS for prices",
+  cap:"Five Dubai communities our clients keep asking about, and why. Which one would you choose? Tell us in the comments 👇\n\nAI-generated visuals, for illustration.",
+  tags:"#DubaiAreas #Arjan #DubaiSportsCity #DubaiSouth #DAMACHills"},
+ {id:"gv2",p:"P2",fmt:"Carousel · 5 slides",day:"Week 3 · Tue",hook:"Golden visa: the checklist",title:"Golden visa checklist",
+  tool:"Higgsfield: one background image, 4:5; reuse it behind all 5 slides with text added in Canva.",
+  prompt:"Minimal flat-lay on a deep green linen surface: a passport, a house key with a gold keyring, a folded property title deed and a small potted plant, soft overhead daylight, lots of empty space at the top for text, photorealistic, no text, 4:5",
+  text:"1. Golden visa through property: the checklist\n2. Property value AED 2M+ (one or several units, mortgage allowed with a bank NOC)\n3. Bring: passport, photo, title deeds, health insurance\n4. In person in Dubai: medical + Emirates ID · about 7–10 working days\n5. Government fees ≈ AED 9,885 · DM VISA and we'll handle it",
+  cap:"Save this before you apply. 📌 Everything you need for a UAE Golden Visa through Dubai property, in five slides. Rules change: we confirm the latest with DLD for every client.\n\nAI-generated background.",
+  tags:"#GoldenVisa #UAEGoldenVisa #DubaiVisa #DubaiProperty #BotanyProperties"},
+ {id:"landlord",p:"P4",fmt:"Reel · 12 s",day:"Week 3 · Thu",hook:"Own in Dubai, live abroad?",title:"Landlords: we handle it for you",
+  tool:"Higgsfield image-to-video, 9:16, 3 short clips.",
+  prompt:"Clip 1: a person abroad on a video call on a laptop in a cosy European apartment, rainy window, warm lamp light, photorealistic, no text, 9:16\nClip 2: a property manager handing keys to a smiling tenant at the door of a bright Dubai apartment, natural light, photorealistic, no text, 9:16\nClip 3: an air-conditioning technician servicing a unit in a modern apartment, clean and professional, photorealistic, no text, 9:16",
+  text:"Own in Dubai, live abroad?\nTenants · Rent collection · Maintenance · Renewals\nOne report, every year\nDM MANAGE",
+  cap:"Owning property in Dubai while living abroad shouldn't be stressful. We find tenants, collect rent, fix what breaks and send you one clear report. DM MANAGE to hear how it works.\n\nAI-generated visuals, for illustration.",
+  tags:"#DubaiLandlord #PropertyManagement #DubaiInvestors #DubaiRealEstate #BotanyProperties"},
+ {id:"bts",p:"P5",fmt:"Reel · phone video",day:"Week 3 · Sun",hook:"A day of viewings",title:"Behind the scenes: a day of viewings",
+  tool:"Real phone clips from Yasir's viewings (no client faces without permission). Optional: Higgsfield to animate one still into an opening shot.",
+  prompt:"Opening shot from a still photo: slow cinematic push-in through a bright apartment doorway towards a window with a city view, soft morning light, 9:16",
+  text:"A day of viewings with Botany\n8 am → 7 pm\n3 apartments · 2 happy clients · 1 offer",
+  cap:"What a viewing day really looks like. ☕🔑 Want us to line up viewings for you? DM VIEW.",
+  tags:"#DayInTheLife #DubaiRealtor #DubaiRealEstate #BotanyProperties"},
+ {id:"south",p:"P1",fmt:"Reel · 15 s",day:"Week 4 · Tue",hook:"The airport effect",title:"Dubai South: the airport effect",
+  tool:"Higgsfield image-to-video, 9:16, slow aerial move; Higgsfield Audio for a voice-over if Yasir can't record.",
+  prompt:"Aerial view at sunset of a huge modern airport terminal under construction in the desert, cranes and a long runway, new residential communities in the distance, warm haze, photorealistic, slow orbit camera move, no text, no logos, 9:16",
+  text:"Dubai is building the world's biggest airport\nNew jobs → new residents → new demand\nWhere do they live?\nComment SOUTH",
+  cap:"Al Maktoum International is set to become the world's largest airport. Big infrastructure moves people, and people need homes nearby. Comment SOUTH for our Dubai South picks.\n\nAI-generated visual, for illustration.",
+  tags:"#DubaiSouth #AlMaktoumAirport #DubaiRealEstate #InvestInDubai #BotanyProperties"},
+ {id:"myth",p:"P4",fmt:"Carousel · 4 slides",day:"Week 4 · Thu",hook:"Ready vs off-plan",title:"Ready or off-plan: which suits you?",
+  tool:"Higgsfield: 2 images, 4:5 (one finished interior, one construction), used as split slides.",
+  prompt:"Image A: bright furnished modern apartment living room with a city view, ready to move in, photorealistic, no text, 4:5\nImage B: the same style of building still under construction, concrete floors, open window frames, warm dusk light, photorealistic, no text, 4:5",
+  text:"1. Ready or off-plan?\n2. Ready: rent from day one · see exactly what you buy\n3. Off-plan: lower entry · payment plan · wait for handover\n4. Not sure? DM CHOOSE and we'll run both for your budget",
+  cap:"There's no single right answer, only the right one for your budget and timeline. Swipe for the quick comparison, then DM CHOOSE.\n\nAI-generated visuals, for illustration.",
+  tags:"#OffPlan #ReadyProperty #DubaiProperty #PropertyTips #BotanyProperties"},
+ {id:"thanks",p:"P5",fmt:"Post · 4:5",day:"Week 4 · Sun",hook:"Keys handed over",title:"Client handover (real photo)",
+  tool:"Use a real handover photo with the client's written permission. Higgsfield only to relight or tidy the background, never to change the people.",
+  prompt:"Relight only: warm natural late-afternoon light, keep people and faces unchanged, clean background, 4:5",
+  text:"Welcome home 🔑",
+  cap:"Another set of keys handed over. Thank you for trusting Botany Properties with your move. Ready to find yours? DM START.",
+  tags:"#HappyClients #NewHome #DubaiRealEstate #BotanyProperties"}];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let done={}; try{ done=JSON.parse(localStorage.getItem("botanyIG")||"{}")||{}; }catch(_){ done={}; }
+const save=()=>{ try{ localStorage.setItem("botanyIG",JSON.stringify(done)); }catch(_){} };
+const blk=(lbl,txt,key)=>txt?`<div class="blk"><div class="lbl">${lbl}<button class="copy" type="button" data-copy="${key}">Copy</button></div><pre id="${key}">${esc(txt)}</pre></div>`:"";
+function render(){
+  document.getElementById("grid").innerHTML=POSTS.map(x=>`<button class="tile ${x.p} ${done[x.id]?"done":""}" type="button" data-go="${x.id}"><span class="k">${esc(x.day)}</span><span class="h">${esc(x.hook)}</span></button>`).join("");
+  document.getElementById("legend").innerHTML=Object.entries(PIL).map(([k,v])=>`<span><i class="${k}"></i>${esc(v)}</span>`).join("");
+  document.getElementById("cards").innerHTML=POSTS.map((x,i)=>`<article class="card" id="c-${x.id}"><div class="ch"><div><span class="tag ${x.p}">${esc(PIL[x.p])}</span><h3>${i+1}. ${esc(x.title)}</h3><p class="meta">${esc(x.day)} · ${esc(x.fmt)}</p></div><label class="chk"><input type="checkbox" data-done="${x.id}" ${done[x.id]?"checked":""}>Posted</label></div>
+    <div class="blk"><div class="lbl">How to make it</div><pre>${esc(x.tool)}</pre></div>
+    ${blk("Higgsfield prompt",x.prompt,"p-"+x.id)}${blk("On-screen text",x.text,"t-"+x.id)}${blk("Caption",x.cap+"\n\n"+x.tags,"c2-"+x.id)}</article>`).join("");
+}
+render();
+document.addEventListener("click",async e=>{
+  const g=e.target.closest("[data-go]"); if(g){ const c=document.getElementById("c-"+g.dataset.go); document.querySelectorAll(".card.hl").forEach(x=>x.classList.remove("hl")); c.classList.add("hl"); c.scrollIntoView({behavior:"smooth",block:"start"}); return; }
+  const b=e.target.closest("[data-copy]"); if(b){ const t=document.getElementById(b.dataset.copy)?.textContent||""; try{ await navigator.clipboard.writeText(t); b.textContent="Copied"; }catch(_){ b.textContent="Select & copy"; } setTimeout(()=>{ b.textContent="Copy"; },1600); }
+});
+document.addEventListener("change",e=>{ const id=e.target.dataset?.done; if(!id) return; if(e.target.checked) done[id]=1; else delete done[id]; save(); render(); });
+}
+</script>
