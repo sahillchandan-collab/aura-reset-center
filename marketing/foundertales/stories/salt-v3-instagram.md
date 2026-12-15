@@ -1,6 +1,8 @@
 # SALT v3: Instagram trial reel
 
-Status: **published now** as a trial reel. Sahill moved it from Wednesday to Tue 15 Dec 2026, 21:13 Dubai time.
+Status: **PUBLISHED** as a trial reel on Tue 15 Dec 2026, 21:13 Dubai time.
+- **Link:** https://www.instagram.com/reel/Dg-inPGg-7C/
+- **72-hour review:** Fri 18 Dec, about 21:15.
 - **Metricool post:** 469820482 (was 469819406). Planner: https://app.metricool.com/planner/calendar?blogId=7944625&openWithPostUuid=-158077407378126829
 - **Settings:** long caption, @findsalt people tag, cover at 6.5 s, AI-content label.
 - **Not shared to the grid automatically.** After 72 hours, decide whether to share it to followers.
@@ -107,7 +109,7 @@ Hi Amal and Deem 👋
 We're FounderTales (@foundertales.ae), a Dubai page that tells the stories behind the region's founders.
 
 Your journey, from burning burgers in the desert to an Airstream with no address to the Louvre Abu Dhabi, inspired us so much that we made a short film about it. We've posted it as a feature, completely free of charge:
-{reel_link}
+https://www.instagram.com/reel/Dg-inPGg-7C/
 
 Real photos are credited on screen. If anything should be corrected or removed, just tell us and we'll fix it straight away.
 
