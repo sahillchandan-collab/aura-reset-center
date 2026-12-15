@@ -1,7 +1,7 @@
 # SALT v3: Instagram trial reel
 
-Status: **scheduled** as a trial reel for **Wed 16 Dec 2026, 10:00 Dubai time**.
-- **Metricool post:** 469819406. Planner: https://app.metricool.com/planner/calendar?blogId=7944625&openWithPostUuid=-158077407378126829
+Status: **published now** as a trial reel. Sahill moved it from Wednesday to Tue 15 Dec 2026, 21:13 Dubai time.
+- **Metricool post:** 469820482 (was 469819406). Planner: https://app.metricool.com/planner/calendar?blogId=7944625&openWithPostUuid=-158077407378126829
 - **Settings:** long caption, @findsalt people tag, cover at 6.5 s, AI-content label.
 - **Not shared to the grid automatically.** After 72 hours, decide whether to share it to followers.
 - **Rights:** Sahill chose to post now and to tell SALT afterwards by DM (see "DM to SALT").
