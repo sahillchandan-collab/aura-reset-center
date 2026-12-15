@@ -1,0 +1,237 @@
+<title>Video Production Plan</title>
+<meta name="claude:search" content="A video production plan for two brands: a founder-story publication whose episodes are AI-dramatised films of real founders' journeys, and a Dubai real estate brokerage whose presenters appear as AI talking heads explaining market growth, laws and investing. It shows the story structure, the step-by-step AI production pipeline, episode and topic lists, consent rules and a credit budget. Also called a content production bible, video series plan or AI film workflow.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Poppins:wght@400;500;600&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a production bible for two series, read by an owner and his team
+   IDEA a film studio's production board: each brand gets its own reel, the story arc is a strip of film frames, topics are a call sheet
+   PICTURE FounderTales: the 7-act story arc as a filmstrip of numbered frames with timings; Botany: a 3-layer presenter shot (presenter, Dubai b-roll, data card)
+   COLOUR FounderTales: ink black #111 ground band with warm amber #f0a43a; Botany: green #283718 with gold #E2B865; page white / night #101410
+   TYPE Bebas Neue for FounderTales headings, Cormorant Garamond for Botany headings, Poppins for text
+   LAYOUT tabs at the top; each tab opens with its band (title left, picture right), then pipeline steps, lists, budget. Phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101410);--ink:light-dark(#18201a,#eef1ea);--mut:light-dark(#5f675c,#a7b0a2);--line:light-dark(#e3e6df,#283026);--soft:light-dark(#f5f6f2,#171d16);--amber:#f0a43a;--green:#283718;--gold:#E2B865;--sage:#8AAE5F}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Poppins,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1200px;margin:0 auto}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;padding-top:calc(env(safe-area-inset-top,0px) + 14px);padding-bottom:14px}
+.tabs button{font:600 15px Poppins,sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(22px,4vw,48px);align-items:center}
+.ft .hero-band{background:#111;color:#f4efe6}
+.bp .hero-band{background:var(--green);color:#f3efe2}
+h1.ft-h{font:400 clamp(46px,7vw,84px)/.92 "Bebas Neue",Impact,sans-serif;letter-spacing:.01em;margin:0}
+h1.bp-h{font:600 clamp(38px,5vw,56px)/1.02 "Cormorant Garamond",Georgia,serif;margin:0}
+.hero p{margin:.7em 0 0;max-width:52ch;opacity:.86}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:18px;font-size:14px}
+.facts b{display:block;font-size:22px;font-weight:600}
+.ft .facts b{color:var(--amber)}.bp .facts b{color:var(--gold)}
+.strip{background:#000;border-radius:10px;padding:14px 10px;position:relative}
+.strip::before,.strip::after{content:"";position:absolute;left:10px;right:10px;height:6px;background:repeating-linear-gradient(90deg,#3a3a3a 0 10px,transparent 10px 20px)}
+.strip::before{top:4px}.strip::after{bottom:4px}
+.frames{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.fr{aspect-ratio:9/14;border-radius:4px;padding:8px 7px;display:flex;flex-direction:column;justify-content:space-between;font-size:12px;line-height:1.25}
+.fr b{font:400 26px/1 "Bebas Neue",sans-serif;color:#111}
+.fr span{color:#1d1d1d;font-weight:600}
+.fr i{font-style:normal;font-size:11px;color:#3a3a3a}
+.stack{position:relative;width:100%;aspect-ratio:9/12;max-width:380px;margin-left:auto;border-radius:18px;overflow:hidden;background:linear-gradient(#1c2711,#2e4219)}
+.sky{position:absolute;inset:0;background:linear-gradient(#e9b96a 0%,#c98d56 38%,#3f4f2a 39%,#273616 100%)}
+.tower{position:absolute;bottom:22%;background:#1b2410;border-radius:3px 3px 0 0}
+.pres{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:44%;height:58%}
+.pres .hd{position:absolute;left:50%;top:0;transform:translateX(-50%);width:42%;aspect-ratio:1;border-radius:50%;background:#c8a07c}
+.pres .bd{position:absolute;left:0;right:0;bottom:0;height:72%;border-radius:46% 46% 0 0;background:#f3efe2}
+.pres .tie{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:12%;height:60%;background:var(--green)}
+.card3{position:absolute;left:7%;right:7%;top:6%;background:rgba(255,255,255,.94);color:#1c2414;border-radius:12px;padding:10px 12px;font-size:12.5px}
+.card3 b{display:block;font:600 22px/1.05 "Cormorant Garamond",serif;color:#283718}
+.lbl3{position:absolute;right:8px;font-size:11px;font-weight:600;background:#111;color:#fff;border-radius:6px;padding:2px 7px}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;margin:0 0 6px}
+.ft h2{font:400 clamp(30px,4vw,40px)/1 "Bebas Neue",sans-serif;letter-spacing:.02em}
+.bp h2{font-family:"Cormorant Garamond",serif;font-weight:600;color:light-dark(#283718,#b9d68f)}
+.sub{color:var(--mut);margin:0 0 18px;max-width:70ch}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:12px;counter-reset:s}
+.step{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--bg);counter-increment:s}
+.step h3{margin:0 0 4px;font-size:16px;display:flex;gap:10px;align-items:baseline}
+.step h3::before{content:counter(s,decimal-leading-zero);font-weight:600;font-size:13px;color:var(--mut)}
+.step p{margin:0;font-size:14.5px;color:var(--mut)}
+.step .tool{display:inline-block;margin-top:8px;font-size:12px;font-weight:600;padding:2px 9px;border-radius:20px;background:var(--soft);border:1px solid var(--line)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+.panel{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.panel h3{margin:0 0 8px;font-size:17px}
+.panel ul{margin:0;padding-left:20px}.panel li{margin:4px 0}
+.series{display:grid;grid-template-columns:repeat(auto-fit,minmax(17em,1fr));gap:14px}
+.ser{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--bg)}
+.ser header{padding:12px 16px;background:var(--green);color:#f3efe2}
+.ser header b{display:block;font:600 21px/1.1 "Cormorant Garamond",serif;color:var(--gold)}
+.ser header span{font-size:13px;opacity:.85}
+.ser ol{margin:0;padding:10px 16px 14px 34px}
+.ser li{margin:7px 0;font-size:14.5px}
+.ser li small{display:block;color:var(--mut);font-size:12.5px}
+.tbl{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:600}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.tot td{font-weight:600;border-top:2px solid var(--ink)}
+.note{font-size:13.5px;color:var(--mut);margin-top:10px}
+.need{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:12px}
+.need div{border-left:3px solid var(--amber);padding:6px 12px;background:var(--soft);border-radius:0 10px 10px 0;font-size:14.5px}
+.bp .need div{border-left-color:var(--gold)}
+@media(max-width:860px){.hero,.two{grid-template-columns:minmax(0,1fr)}.stack{margin:0 auto}}
+@media(max-width:600px){.frames{grid-template-columns:repeat(4,minmax(0,1fr))}.fr{aspect-ratio:auto;min-height:92px}}
+</style>
+
+<div class="band" style="padding-block:0"><div class="wrap tabs" role="tablist" aria-label="Brand">
+  <button type="button" role="tab" id="t-ft" aria-selected="true" aria-controls="ft">FounderTales</button>
+  <button type="button" role="tab" id="t-bp" aria-selected="false" aria-controls="bp">Botany Properties</button>
+</div></div>
+
+<!-- ===================== FOUNDERTALES ===================== -->
+<main id="ft" class="ft" role="tabpanel" aria-labelledby="t-ft">
+<section class="band hero-band"><div class="wrap hero">
+  <div>
+    <h1 class="ft-h">FounderTales Films</h1>
+    <p>Each episode turns a real Dubai founder's story, start to now, into a short AI film. The founder appears as their own character and lives through the events exactly as they told them, narrated in their own voice.</p>
+    <div class="facts"><div><b>60–90 s</b>9:16 film + 16:9 cut</div><div><b>10–14</b>shots per film</div><div><b>≈ 700</b>credits per film</div><div><b>1 / 2 weeks</b>suggested pace</div></div>
+  </div>
+  <div class="strip" aria-label="The seven acts of every film"><div class="frames" id="frames"></div></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>How one episode is made</h2>
+  <p class="sub">Ten steps from interview to published film. You and the founder approve three times: the script, the storyboard and the final cut. Credits are only spent from step 6.</p>
+  <div class="steps">
+    <div class="step"><h3>Interview</h3><p>45-minute recorded interview using the FounderTales question list. Founder signs the likeness and voice consent.</p><span class="tool">Phone / Zoom recording</span></div>
+    <div class="step"><h3>Facts sheet</h3><p>Timeline with real dates, places, numbers and turning points, taken only from what they said.</p><span class="tool">Claude</span></div>
+    <div class="step"><h3>Script</h3><p>90-second script in 7 acts, using the founder's own words as narration. <b>Approval 1.</b></p><span class="tool">Claude</span></div>
+    <div class="step"><h3>Shot list</h3><p>10–14 shots: what we see, where, era, camera move, length.</p><span class="tool">Claude</span></div>
+    <div class="step"><h3>Founder character</h3><p>A consistent character of the founder (and a younger self if the story needs it), built from 15–20 of their photos.</p><span class="tool">Higgsfield character sheet</span></div>
+    <div class="step"><h3>Storyboard</h3><p>One still keyframe per shot in the film's look. <b>Approval 2.</b></p><span class="tool">Higgsfield image · 1 credit each</span></div>
+    <div class="step"><h3>Animate</h3><p>Each approved keyframe becomes a 5–8 second shot with the founder character.</p><span class="tool">Cinema Studio 3.0 / Seedance 2.5</span></div>
+    <div class="step"><h3>Voice & music</h3><p>Narration from the interview audio itself (best), or their cloned voice reading the approved lines. Score and sound effects.</p><span class="tool">Higgsfield Audio</span></div>
+    <div class="step"><h3>Edit</h3><p>Assemble, captions, FounderTales titles and end card. <b>Approval 3</b> by the founder.</p><span class="tool">Higgsfield Editing Room</span></div>
+    <div class="step"><h3>Publish</h3><p>Website story page + Reels, TikTok, YouTube Shorts; 16:9 version on YouTube and the site.</p><span class="tool">Website · Metricool</span></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap two">
+  <div class="panel"><h3>Rules that keep it true</h3><ul>
+    <li>Only events, numbers and quotes the founder gave. Nothing invented to add drama.</li>
+    <li>On screen and in the caption: "Dramatised with AI from [Founder]'s own account."</li>
+    <li>Signed consent for their face and voice, and the right to approve the final film.</li>
+    <li>Other real people (co-founders, investors, family) appear only with their consent; otherwise as unnamed characters or off-screen.</li>
+    <li>Company logos and products only with the founder's permission.</li>
+  </ul></div>
+  <div class="panel"><h3>Each film also gives</h3><ul>
+    <li>A 15-second teaser (the cold open) for launch day.</li>
+    <li>3 quote cards with the founder's strongest lines.</li>
+    <li>A 16:9 cut for the website story page and YouTube.</li>
+    <li>A "behind the story" carousel with real photos from their journey.</li>
+  </ul></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>What I need for each founder</h2>
+  <div class="need">
+    <div><b>Interview recording</b><br>Or a written story with dates, if they prefer.</div>
+    <div><b>15–20 photos</b><br>Clear face, different angles; old photos for the early years.</div>
+    <div><b>Places &amp; things</b><br>Photos of their first office, shop or product, if they have them.</div>
+    <div><b>Signed consent</b><br>Face, voice and story use, plus final approval.</div>
+  </div>
+  <p class="note">Launch suggestion: have 3 films finished before the website goes live, then publish one every two weeks.</p>
+</div></section>
+</main>
+
+<!-- ===================== BOTANY ===================== -->
+<main id="bp" class="bp" role="tabpanel" aria-labelledby="t-bp" hidden>
+<section class="band hero-band"><div class="wrap hero">
+  <div>
+    <h1 class="bp-h">Botany Investor Videos</h1>
+    <p>High-value explainers for property investors: Dubai's growth, the new laws, projects worth buying, how investing works and what to avoid. Sahill, Yasir and the agents present each one as AI talking heads, with Dubai shown behind them.</p>
+    <div class="facts"><div><b>45–60 s</b>9:16 Reels</div><div><b>6 series</b>32 topics</div><div><b>≈ 250–350</b>credits per video</div><div><b>2 / week</b>suggested pace</div></div>
+  </div>
+  <div class="stack" aria-label="How a Botany video is layered: data card on top, presenter in front, Dubai behind">
+    <div class="sky"></div>
+    <div class="tower" style="left:8%;width:9%;height:34%"></div><div class="tower" style="left:20%;width:6%;height:46%"></div><div class="tower" style="left:70%;width:8%;height:40%"></div><div class="tower" style="left:81%;width:11%;height:30%"></div>
+    <div class="card3"><b>AED 2,000,000</b>Property value for a 10-year Golden Visa</div>
+    <div class="pres"><div class="bd"></div><div class="tie"></div><div class="hd"></div></div>
+    <span class="lbl3" style="top:28%">1 · Data card</span><span class="lbl3" style="top:52%">2 · Presenter (AI talking head)</span><span class="lbl3" style="top:74%">3 · Dubai b-roll</span>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>How one video is made</h2>
+  <p class="sub">Each presenter is set up once. After that a video takes a script, a 45-second voice recording and about an hour of generation and editing.</p>
+  <div class="steps">
+    <div class="step"><h3>Presenter setup (once)</h3><p>3–5 clear photos of each presenter in Botany outfits, plus a 1-minute voice sample. Signed consent.</p><span class="tool">Higgsfield character + voice</span></div>
+    <div class="step"><h3>Research &amp; facts</h3><p>Every number checked against DLD, the government or the developer before it goes in a script.</p><span class="tool">Claude</span></div>
+    <div class="step"><h3>Script</h3><p>45–60 s: hook, 3 points, call to action. You approve it.</p><span class="tool">Claude</span></div>
+    <div class="step"><h3>Voice</h3><p>The presenter records it on their phone (most natural), or their cloned voice reads it.</p><span class="tool">Phone / Higgsfield voice</span></div>
+    <div class="step"><h3>Talking head</h3><p>Their photo and voice become a lip-synced video in the chosen setting: office, rooftop, inside the project.</p><span class="tool">Higgsfield Intone</span></div>
+    <div class="step"><h3>Dubai b-roll</h3><p>3–5 cinematic shots of the area, the skyline or the project, with the presenter in some of them.</p><span class="tool">Seedance 2.5</span></div>
+    <div class="step"><h3>Data cards</h3><p>Numbers, maps and timelines in Botany colours.</p><span class="tool">Botany motion engine</span></div>
+    <div class="step"><h3>Edit &amp; post</h3><p>Cut, captions, music; schedule on Instagram (with a Trakheesi permit number on any listing video).</p><span class="tool">Editing Room · Metricool</span></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>The topics</h2>
+  <p class="sub">Six series, 32 videos. Facts marked here are starting points: each is checked again before its script is written.</p>
+  <div class="series" id="series"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap two">
+  <div class="panel"><h3>Who presents what</h3><ul>
+    <li><b>Sahill</b>: Dubai growth, future plans, new laws (the authority voice).</li>
+    <li><b>Yasir Salah, Managing Partner</b>: project spotlights, how investing works.</li>
+    <li><b>Agents</b>: mistakes to avoid, area guides, quick tips.</li>
+    <li>Mix in real phone footage now and then, so followers meet the real team.</li>
+  </ul></div>
+  <div class="panel"><h3>Rules for these videos</h3><ul>
+    <li>Caption line on every AI presenter video: "Presenter created with AI from [Name]'s likeness and voice."</li>
+    <li>A video about a specific project for sale needs its Trakheesi permit number shown.</li>
+    <li>No promised returns. Yields and prices as ranges with a source and date.</li>
+    <li>Each presenter signs consent for their face and voice, and can withdraw it.</li>
+  </ul></div>
+</div></section>
+</main>
+
+<!-- ===================== BUDGET (shared) ===================== -->
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2 style="font-family:Poppins,sans-serif;font-weight:600;font-size:26px">Credit budget</h2>
+  <p class="sub">From Higgsfield quotes taken today. Your Plus plan currently has 1,210 credits.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Item</th><th>Credits</th><th>Basis</th></tr></thead>
+    <tbody>
+      <tr><td>Keyframe image</td><td class="n">1</td><td>Default image model</td></tr>
+      <tr><td>Cinema Studio 3.0 shot, 8 s, 720p</td><td class="n">40</td><td>Quoted</td></tr>
+      <tr><td>Seedance 2.5 shot, 5 s, 720p</td><td class="n">35</td><td>Quoted</td></tr>
+      <tr><td>Seedance 2.5 shot, 10 s, 1080p</td><td class="n">160</td><td>Quoted; use 720p unless needed</td></tr>
+      <tr><td>Intone talking head</td><td class="n">—</td><td>Priced once the first voice recording exists</td></tr>
+      <tr class="tot"><td>FounderTales film (≈ 12 shots + 40 keyframes + 30% retakes)</td><td class="n">≈ 700</td><td>Estimate</td></tr>
+      <tr class="tot"><td>Botany video (talking head + 4 b-roll shots + retakes)</td><td class="n">≈ 250–350</td><td>Estimate, confirmed after the first test</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">At this pace (2 FounderTales films and 8 Botany videos a month) you'd need roughly 3,500–4,000 credits a month. Start with one test of each, then pick a plan or top-up size from the real numbers. Every generation is quoted to you before it runs.</p>
+</div></section>
+
+<script>
+{
+const ACTS=[["Cold open","The defining moment","5 s","#f0a43a"],["Origin","Where they came from","10 s","#f4c27a"],["The spark","The problem they saw","10 s","#f7d49c"],["The struggle","The lowest point","15 s","#e98f5a"],["Turning point","What changed","12 s","#f0a43a"],["Now","Where it stands today","12 s","#f4c27a"],["The lesson","In their own words","10 s","#f7d49c"]];
+document.getElementById("frames").innerHTML=ACTS.map((a,i)=>`<div class="fr" style="background:${a[3]}"><b>${i+1}</b><span>${a[0]}</span><i>${a[1]} · ${a[2]}</i></div>`).join("");
+const S=[
+ {t:"Dubai's growth",who:"Sahill",items:[["Dubai is building a second Dubai","Episode 1, already made"],["Dubai 2040 Urban Master Plan in 60 seconds","Five urban centres; where growth is planned"],["The world's biggest airport: what Al Maktoum means for Dubai South","AED 128bn expansion announced April 2024"],["Metro Blue Line: the areas it will change","Check route and opening date"],["Etihad Rail and the commuter belt","Check passenger launch date"],["Why Dubai's population keeps rising","Latest Dubai Statistics Center figure"]]},
+ {t:"New laws & rules",who:"Sahill",items:[["Golden Visa through property: the real rules","AED 2M, mortgage allowed, joint-owner rule"],["The 2-year investor visa now has no minimum","Taskeen change, April 2026"],["Golden Visa services move to GDRFA","DLD–GDRFA agreement, April 2026"],["Off-plan escrow: how your money is protected","Escrow law and Oqood registration"],["Renting out your flat: rent increases and the rent index","Check current RERA calculator rules"],["Holiday homes: the permit you need before Airbnb","DTCM holiday-home permit"]]},
+ {t:"Project spotlights",who:"Yasir",items:[["Why we like [project] right now","Location, developer record, payment plan, handover, rental demand"],["[Project] vs [project]: which suits you","Side-by-side numbers"],["Inside the show apartment at [project]","Real footage + AI b-roll"],["[Area] in 2030: what's being built around [project]","Master plan for the area"]]},
+ {t:"How investing works",who:"Yasir",items:[["Buying in Dubai, step by step","MOU, NOC, transfer at the trustee"],["The real cost of buying: every fee","DLD 4%, agency, trustee, mortgage fees"],["Can you get a mortgage as a non-resident?","Check current bank limits"],["Off-plan or ready: how to choose","Cash flow, risk, timing"],["Gross vs net yield: the honest maths","Service charges, vacancy, maintenance"],["Buying from abroad without flying in","Power of attorney and remote signing"]]},
+ {t:"Mistakes to avoid",who:"Agents",items:[["Never pay a deposit outside escrow","Off-plan"],["Service charges that kill your yield","Check before you buy"],["Overpaying: check the DLD transaction data first","Free tools"],["Buying the brochure, not the developer","Track record check"],["Short-term rental without a permit","Fines and how to do it right"]]},
+ {t:"The future",who:"Sahill",items:[["D33: doubling Dubai's economy by 2033","What it means for property"],["Where the next 'Dubai Marina' will be","Areas to watch"],["Will prices keep rising? Our honest view","Supply pipeline vs population"],["Dubai vs London vs Singapore for investors","Taxes, yields, visas"],["What 2027 looks like for Dubai property","Year-ahead outlook"]]}];
+document.getElementById("series").innerHTML=S.map(s=>`<div class="ser"><header><b>${s.t}</b><span>Presented by ${s.who} · ${s.items.length} videos</span></header><ol>${s.items.map(i=>`<li>${i[0]}<small>${i[1]}</small></li>`).join("")}</ol></div>`).join("");
+const tabs=[...document.querySelectorAll("[role=tab]")];
+function show(id){ tabs.forEach(t=>t.setAttribute("aria-selected",String(t.getAttribute("aria-controls")===id))); document.getElementById("ft").hidden=id!=="ft"; document.getElementById("bp").hidden=id!=="bp"; try{ localStorage.setItem("vpTab",id); }catch(_){} }
+tabs.forEach(t=>t.addEventListener("click",()=>show(t.getAttribute("aria-controls"))));
+let saved="ft"; try{ saved=localStorage.getItem("vpTab")||"ft"; }catch(_){}
+if(location.hash==="#botany") saved="bp"; show(saved==="bp"?"bp":"ft");
+}
+</script>
