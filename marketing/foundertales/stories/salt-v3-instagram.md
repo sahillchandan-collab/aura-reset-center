@@ -1,0 +1,86 @@
+# SALT v3: Instagram trial reel
+
+Status: ready to post. Not posted yet. Two things block it:
+- **No Instagram account in Metricool.** FounderTales Instagram isn't connected to Metricool brand 7409377. Connect it at https://app.metricool.com/brands/connections?blogId=7409377. It must be a professional (Business or Creator) account.
+- **No photo rights yet.** The film uses press photos that we may only use in a private spec (see `../template/README.md`, "Rights"). We need permission before it goes public. See "Before posting".
+
+## Video
+
+- **File:** https://d2ol7oe51mr4n9.cloudfront.net/user_3NEvdEfOLIoKgY8FDswUQA0kDUN/42297c91-83ee-41f2-8cb7-d2b2a0522a03.mp4
+- **Length and format:** 1:48, 9:16, 720p, 41.8 MB.
+- **Cover:** frame at 6.5 s (the real photo of Amal and Deem with their name title).
+
+## Caption
+
+```
+Two friends from the Gulf were tired of burning burgers in the desert. So they broke the one rule every restaurant in Dubai followed.
+
+This is the story of Amal Al Marri and Deem Al Bassam, the founders of @findsalt 🎬
+
+I. Deem: her first venture failed at 19. Then she convinced The Dubai Mall to take an Arab restaurant brand.
+II. Amal: an Emirati interior designer who built events and spaces.
+III. The Trailer: a vintage Airstream, no address, and a hashtag.
+IV. The Test: lockdown, delivery, and a copycat in London.
+
+Whose story should we tell next? Name a founder in the comments 👇
+
+Real photos are credited on screen. AI scenes are illustrations. FounderTales is an independent founder-story publication.
+
+#FounderTales #findsalt #SALT #Dubai #UAE #SaudiArabia #FounderStory #WomenInBusiness #Entrepreneur #StartupStory #DubaiFood #MadeInTheUAE
+```
+
+- **Length:** 851 characters and 12 hashtags. Instagram allows 2,200 characters and 30 hashtags.
+- **Disclaimer:** we drop "Not affiliated with or endorsed by SALT" once SALT has approved the film.
+
+## First comment
+
+```
+Full story on the FounderTales site: {article_link}
+```
+
+Use it only once the article is live. Otherwise leave the first comment empty.
+
+## Tags
+
+| Who | Handle | How | Status |
+|---|---|---|---|
+| SALT (brand) | @findsalt | People tag on the reel and a mention in the caption | Confirmed. The National credits photos to "Instagram @findsalt" |
+| Amal Al Marri | – | People tag | No public handle found. Don't guess |
+| Deem Al Bassam | – | People tag | No public handle found. Don't guess |
+| SALT as a collaborator | @findsalt | Collab invite. The reel then shows on both profiles | Optional. Only if SALT agrees first |
+
+Each tagged account gets a notification. So the first time SALT hears from us would be a public post about them. The plan is to show them the film privately first.
+
+## Metricool post (the payload we'll send once connected)
+
+```json
+{
+  "providers": [{"network": "instagram"}],
+  "text": "<caption above>",
+  "media": ["https://d2ol7oe51mr4n9.cloudfront.net/user_3NEvdEfOLIoKgY8FDswUQA0kDUN/42297c91-83ee-41f2-8cb7-d2b2a0522a03.mp4"],
+  "instagramData": {
+    "type": "TRIAL_REEL",
+    "carouselTags": {"0": [{"username": "findsalt"}]},
+    "videoCoverMilliseconds": 6500
+  },
+  "isAiGenerated": true,
+  "autoPublish": true,
+  "publicationDate": {"dateTime": "<best time from Metricool>", "timezone": "Asia/Dubai"}
+}
+```
+
+**What a trial reel does:** Instagram shows it to non-followers first. It doesn't appear on the profile grid or to followers. After about 72 hours, look at its views, shares and watch time. Then either share it to the profile or leave it as a trial.
+
+## Before posting (pick one)
+
+1. **Recommended: ask SALT first.**
+   - Send Amal and Deem the private link, using the outreach email in `../sales-playbook.md`.
+   - Ask in the same message: "may we post it on FounderTales and tag you?"
+   - If they say yes, the photos are cleared, the tags are welcome and they may repost it.
+   - That reply is also our way into the PR package.
+2. **Post now as a trial without the press photos.**
+   - Re-render with only AI scenes plus SALT's own Instagram images, which we'd still need permission for.
+   - This weakens the film. The real photos are what make it work.
+3. **Post now as it is.**
+   - Sahill accepts the takedown risk: copyright claims from Gulf News, The National, About Her and others.
+   - The founders also see it in public before they've seen it in private.
