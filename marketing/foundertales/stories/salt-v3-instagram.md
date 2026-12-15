@@ -1,6 +1,10 @@
 # SALT v3: Instagram trial reel
 
-Status: ready to post. Not posted yet.
+Status: **scheduled** as a trial reel for **Wed 16 Dec 2026, 10:00 Dubai time**.
+- **Metricool post:** 469819406. Planner: https://app.metricool.com/planner/calendar?blogId=7944625&openWithPostUuid=-158077407378126829
+- **Settings:** long caption, @findsalt people tag, cover at 6.5 s, AI-content label.
+- **Not shared to the grid automatically.** After 72 hours, decide whether to share it to followers.
+- **Rights:** Sahill chose to post now and to tell SALT afterwards by DM (see "DM to SALT").
 - **Instagram is connected.** Metricool brand **7944625** (foundertales.ae, a Professional account, Dubai time).
 - **SALT has no episode yet.** All 106 uploads were checked on 15 Dec 2026 (`../playbook/existing-episodes.md`).
 - **Best time to post:** a weekday at 10:00 Dubai time. Wednesday and Friday are the strongest days.
@@ -84,7 +88,27 @@ Each tagged account gets a notification. So the first time SALT hears from us wo
 
 **What a trial reel does:** Instagram shows it to non-followers first. It doesn't appear on the profile grid or to followers. After about 72 hours, look at its views, shares and watch time. Then either share it to the profile or leave it as a trial.
 
-## Before posting (pick one)
+## DM to SALT (send from @foundertales.ae once the reel is live)
+
+Send it to @findsalt and paste in the reel link. Metricool can't send Instagram DMs, so it has to go from the Instagram app.
+
+```
+Hi Amal and Deem 👋
+
+We're FounderTales (@foundertales.ae), a Dubai page that tells the stories behind the region's founders.
+
+Your journey, from burning burgers in the desert to an Airstream with no address to the Louvre Abu Dhabi, inspired us so much that we made a short film about it. We've posted it as a feature, completely free of charge:
+{reel_link}
+
+Real photos are credited on screen. If anything should be corrected or removed, just tell us and we'll fix it straight away.
+
+If you like it, a share to your story or a collab on the post would mean a lot and would really help our page grow. Thank you for building something so inspiring 🙏
+
+Sahill
+FounderTales
+```
+
+## Before posting (decided: option 3, with the DM above)
 
 1. **Recommended: ask SALT first.**
    - Send Amal and Deem the private link, using the outreach email in `../sales-playbook.md`.
