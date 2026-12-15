@@ -1,6 +1,25 @@
 # SALT v3: Amal & Deem (founder film)
 
-Status: plan only. Nothing generated yet. Waiting for credit approval.
+Status: made on 15 Dec 2026.
+- **Film:** 1:48, 41.8 MB.
+- **Cost:** 54.74 credits against a quote of ≈55. No retakes.
+- **Final reel:** https://d2ol7oe51mr4n9.cloudfront.net/user_3NEvdEfOLIoKgY8FDswUQA0kDUN/42297c91-83ee-41f2-8cb7-d2b2a0522a03.mp4 (Higgsfield media 42297c91-83ee-41f2-8cb7-d2b2a0522a03).
+- **Rendered with** `template/render_film.py`. The final shot list is in `salt-v3.json`.
+
+Changes from the plan while editing:
+- **Opening:** the film opens on the moving C1 shot. Then the v2 mall still on "put your restaurant in a mall", then v2 A8 (both women walking to the trailer) under the **SALT** title.
+- **Deem's introduction:** her real photo (f03) and name title come in on "Deem is Saudi". The father scene follows on "built businesses".
+- **Second angles:** crops of N4 (the atrium roof) and N5 (the sketches) cut up two long holds.
+- **Instagram beat:** v2 A6 (phone grid), then A9 (map pin) on "#findsalt".
+- **Lockdown beat:** v2 A11 (sliders) on "against delivery", then A14 (scooter) on "changed their minds".
+- **Epilogue:** the Creative Mornings talk photo, then Salt KSA (f04), then the 2021 founders photo (p02), then C5 on the dune.
+- **Mix:**
+  - music ducked under the voice;
+  - whooshes on the 4 chapter cards and the title;
+  - desert wind, burger sizzle and beach crowd;
+  - normalised to -12 LUFS, with peaks at -1.1 dBFS.
+
+Note: v2's file names don't match the A-numbers in the v2 beat table. Check `../salt2/ai/` by eye before reusing a still.
 
 ## Why there's a v3
 

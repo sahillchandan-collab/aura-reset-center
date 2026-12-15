@@ -1,0 +1,432 @@
+{
+ "_notes": "SALT v3 founder film. Render with template/render_film.py in /home/user/ft/salt3 (sandbox). Shots and titles are placed by anchor phrases in the script; breaks cut pauses (chapter cards) into the narration.",
+ "voice": "vo_t.wav",
+ "words": "words_t.json",
+ "lead": 0.3,
+ "hold": 3.6,
+ "end_after": 0.5,
+ "out": "salt_v3.mp4",
+ "fontsdir": "/home/user/ft/fonts2",
+ "max_words": 5,
+ "script": "In Dubai, the rule was simple: put your restaurant in a mall. Two friends broke it. Their names are Amal Al Marri and Deem Al Bassam. Deem is Saudi. Her father, Saleh, built businesses. She calls him her role model. At nineteen, she started her first venture. It failed. She didn't quit. Barely out of university, she pitched The Dubai Mall an Arab restaurant brand, in a mall full of foreign ones. Convincing them was difficult, she said. In 2009, Switch opened. Amal is Emirati. An interior designer from Zayed University, who created events and spaces. The two had worked together in art and design. And they shared one weekend problem. Out in the desert, they were tired of burning burgers. So they bet on the opposite of a mall. No walls. No address. A vintage Airstream. Before they even had a licence, they built a following on Instagram. Hashtag: find salt. They drove across the country to meet the people following them. In 2014, the trailer opened on the beach. The queue never ended. It grew into camps, beach houses, Riyadh, the Louvre Abu Dhabi. Then lockdown. The beaches emptied. They had always been against delivery. They changed their minds, and kept going. In London, a stranger even copied their look. Deem says every venture must start from passion. It's about much more than the financials. Two friends from the Gulf, tired of burnt burgers. They built a movement instead.",
+ "caption_replace": {
+  "Hashtag: find salt.": "#findsalt"
+ },
+ "breaks": [
+  {
+   "after": "Deem Al Bassam.",
+   "gap": 1.9,
+   "card": [
+    "CHAPTER I",
+    "Deem"
+   ]
+  },
+  {
+   "after": "Switch opened.",
+   "gap": 1.9,
+   "card": [
+    "CHAPTER II",
+    "Amal"
+   ]
+  },
+  {
+   "after": "burning burgers.",
+   "gap": 1.9,
+   "card": [
+    "CHAPTER III",
+    "The Trailer"
+   ]
+  },
+  {
+   "after": "queue never ended.",
+   "gap": 1.9,
+   "card": [
+    "CHAPTER IV",
+    "The Test"
+   ]
+  },
+  {
+   "after": "copied their look.",
+   "gap": 0.8
+  }
+ ],
+ "shots": [
+  {
+   "at": 0,
+   "kind": "clip",
+   "src": "clips/c1.mp4"
+  },
+  {
+   "at": "put your restaurant",
+   "kind": "ai",
+   "src": "../salt2/ai/a01.png"
+  },
+  {
+   "at": "Two friends broke",
+   "kind": "ai",
+   "src": "../salt2/ai/a08.png"
+  },
+  {
+   "at": "Their names are",
+   "kind": "real",
+   "src": "photos/f01.jpg",
+   "credit": "About Her"
+  },
+  {
+   "at": "Deem is Saudi",
+   "kind": "real",
+   "src": "photos/f03.jpg",
+   "credit": "The Buzz Business"
+  },
+  {
+   "at": "built businesses",
+   "kind": "ai",
+   "src": "ai/n02.png"
+  },
+  {
+   "at": "At nineteen",
+   "kind": "ai",
+   "src": "ai/n03.png"
+  },
+  {
+   "at": "She didn't quit",
+   "kind": "clip",
+   "src": "clips/c2.mp4"
+  },
+  {
+   "at": "in a mall full",
+   "kind": "ai",
+   "src": "ai/n04.png",
+   "crop": "80%x55%",
+   "gravity": "north"
+  },
+  {
+   "at": "Convincing them",
+   "kind": "real",
+   "src": "photos/t01.jpg",
+   "credit": "Switch, The Dubai Mall. Tharawat Magazine, 2010"
+  },
+  {
+   "at": "Amal is Emirati",
+   "kind": "ai",
+   "src": "ai/n05.png"
+  },
+  {
+   "at": "who created events",
+   "kind": "ai",
+   "src": "ai/n05.png",
+   "crop": "62%x50%",
+   "gravity": "east"
+  },
+  {
+   "at": "The two had worked",
+   "kind": "real",
+   "src": "photos/f02.jpg",
+   "credit": "About Her"
+  },
+  {
+   "at": "And they shared",
+   "kind": "ai",
+   "src": "ai/n07.png"
+  },
+  {
+   "at": "Out in the desert",
+   "kind": "clip",
+   "src": "clips/c3.mp4"
+  },
+  {
+   "at": "So they bet",
+   "kind": "ai",
+   "src": "ai/n08.png"
+  },
+  {
+   "at": "No walls",
+   "kind": "clip",
+   "src": "../salt2/clips/m1.mp4"
+  },
+  {
+   "at": "Before they even",
+   "kind": "ai",
+   "src": "../salt2/ai/a06.png"
+  },
+  {
+   "at": "Hashtag: find",
+   "kind": "ai",
+   "src": "../salt2/ai/a09.png"
+  },
+  {
+   "at": "They drove across",
+   "kind": "clip",
+   "src": "clips/c4.mp4"
+  },
+  {
+   "at": "In 2014",
+   "kind": "real",
+   "src": "../salt2/photos/p01_gn2014_supplied.jpg",
+   "credit": "Supplied to Gulf News, 2014"
+  },
+  {
+   "at": "The queue never",
+   "kind": "clip",
+   "src": "../salt2/clips/m2.mp4"
+  },
+  {
+   "at": "It grew into",
+   "kind": "real",
+   "src": "../salt2/photos/p05_camp_dubai.jpg",
+   "credit": "Pawan Singh / The National, 2022"
+  },
+  {
+   "at": "beach houses",
+   "kind": "real",
+   "src": "../salt2/photos/p07_camp_entrance.jpg",
+   "credit": "Pawan Singh / The National, 2022"
+  },
+  {
+   "at": "Riyadh",
+   "kind": "real",
+   "src": "../salt2/photos/p04_riyadh_findsalt.png",
+   "credit": "Instagram @findsalt, via The National, 2022"
+  },
+  {
+   "at": "the Louvre",
+   "kind": "real",
+   "src": "../salt2/photos/p11_louvre_camp.jpg",
+   "credit": "Khushnum Bhandari / The National"
+  },
+  {
+   "at": "Then lockdown",
+   "kind": "clip",
+   "src": "../salt2/clips/m4.mp4"
+  },
+  {
+   "at": "The beaches emptied",
+   "kind": "ai",
+   "src": "ai/n11.png"
+  },
+  {
+   "at": "They had always",
+   "kind": "ai",
+   "src": "../salt2/ai/a11.png"
+  },
+  {
+   "at": "They changed their",
+   "kind": "ai",
+   "src": "../salt2/ai/a14.png"
+  },
+  {
+   "at": "In London",
+   "kind": "real",
+   "src": "../salt2/photos/p09_london_copy.jpg",
+   "credit": "London copycat: salt_ldn / Instagram, via The National, 2024"
+  },
+  {
+   "at": "copied their look",
+   "kind": "real",
+   "src": "../salt2/photos/p15_hba_salt4.jpg",
+   "credit": "London copycat, via Harper's Bazaar Arabia, 2024"
+  },
+  {
+   "at": "Deem says every",
+   "kind": "real",
+   "src": "photos/c010.jpg",
+   "credit": "CreativeMornings Dubai"
+  },
+  {
+   "at": "It's about much",
+   "kind": "real",
+   "src": "photos/f04.jpg",
+   "credit": "Salt, Saudi Arabia. The Buzz Business"
+  },
+  {
+   "at": "Two friends from",
+   "kind": "real",
+   "src": "../salt2/photos/p02_founders_hnm.jpg",
+   "credit": "Hospitality News Middle East, 2021"
+  },
+  {
+   "at": "tired of burnt",
+   "kind": "clip",
+   "src": "clips/c5.mp4"
+  }
+ ],
+ "titles": [
+  {
+   "type": "big",
+   "at": "Two friends broke",
+   "off": 0.1,
+   "d": 2.3,
+   "text": "SALT",
+   "sub": "a FounderTales film"
+  },
+  {
+   "type": "names",
+   "at": "Amal Al Marri",
+   "d": 3.4,
+   "text": "AMAL AL MARRI\\N& DEEM AL BASSAM"
+  },
+  {
+   "type": "year",
+   "at": "In 2009",
+   "d": 2.2,
+   "text": "2009"
+  },
+  {
+   "type": "names",
+   "at": "The two had worked",
+   "d": 2.3,
+   "text": "AMAL & DEEM",
+   "sub": "Co-founders of SALT",
+   "sub_y": 470
+  },
+  {
+   "type": "year",
+   "at": "In 2014",
+   "d": 2.4,
+   "text": "2014"
+  },
+  {
+   "type": "year",
+   "at": "Then lockdown",
+   "d": 2.2,
+   "text": "2020"
+  },
+  {
+   "type": "names",
+   "at": "Deem is Saudi",
+   "d": 2.6,
+   "text": "DEEM AL BASSAM",
+   "sub": "Co-founder, SALT",
+   "sub_y": 470
+  }
+ ],
+ "music": {
+  "src": "music.mp3",
+  "vol": 0.32,
+  "duck_threshold": 0.03,
+  "duck_ratio": 6
+ },
+ "sfx": [
+  {
+   "src": "sfx/wind.mp3",
+   "at": 0,
+   "dur": 7.5,
+   "vol": 0.22,
+   "fade": 1.0
+  },
+  {
+   "src": "sfx/whoosh.mp3",
+   "at": "Two friends broke",
+   "off": -0.35,
+   "dur": 2.5,
+   "vol": 0.45,
+   "fade": 0.1
+  },
+  {
+   "src": "sfx/whoosh.mp3",
+   "card": 0,
+   "dur": 2.5,
+   "vol": 0.4,
+   "fade": 0.1
+  },
+  {
+   "src": "sfx/whoosh.mp3",
+   "card": 1,
+   "dur": 2.5,
+   "vol": 0.4,
+   "fade": 0.1
+  },
+  {
+   "src": "sfx/whoosh.mp3",
+   "card": 2,
+   "dur": 2.5,
+   "vol": 0.4,
+   "fade": 0.1
+  },
+  {
+   "src": "sfx/whoosh.mp3",
+   "card": 3,
+   "dur": 2.5,
+   "vol": 0.4,
+   "fade": 0.1
+  },
+  {
+   "src": "sfx/sizzle.mp3",
+   "at": "And they shared",
+   "from": 2,
+   "dur": 5.0,
+   "vol": 0.3,
+   "fade": 0.6
+  },
+  {
+   "src": "sfx/wind.mp3",
+   "at": "Out in the desert",
+   "from": 40,
+   "dur": 3.6,
+   "vol": 0.3,
+   "fade": 0.6
+  },
+  {
+   "src": "sfx/crowd.mp3",
+   "at": "In 2014",
+   "from": 10,
+   "dur": 5.2,
+   "vol": 0.3,
+   "fade": 0.8
+  },
+  {
+   "src": "sfx/wind.mp3",
+   "at": "tired of burnt",
+   "from": 80,
+   "dur": 8.0,
+   "vol": 0.18,
+   "fade": 1.5
+  }
+ ],
+ "end_bg": "ai/n12.png",
+ "end_top": "AMAL AL MARRI & DEEM AL BASSAM · SALT",
+ "end_line": "Whose story should we tell next?",
+ "small_print": "Spec preview made by FounderTales from public sources. Not affiliated with or endorsed by SALT or its founders. Real photos credited on screen; AI scenes are illustrations.",
+ "jobs": {
+  "stills": {
+   "n01": "8f586532-6497-4b34-9f73-07d2a8878198",
+   "n02": "3d4da9ea-b6b1-49fa-bc46-a1853998f5a1",
+   "n03": "e46f527e-8054-4894-91a5-fedbdd6c3aa3",
+   "n04": "6785140c-ad49-45b2-847d-ab9bf139be21",
+   "n05": "e06e4de0-ec24-4f24-9c5c-9fba04fe2250",
+   "n06": "1b23b0ca-7ea1-439b-b60a-6479db09964b",
+   "n07": "7e3fb7d4-b7f2-4a45-a732-38f5f72669b4",
+   "n08": "70034ab9-b107-447d-8532-5ee83dacc3e6",
+   "n10": "191a7620-ed51-4fe2-91a4-8db12656686a",
+   "n11": "5ebb395a-ada9-4287-8f4b-19e281f97ec9",
+   "n12": "a1f6980c-9f7b-4128-9d7e-cec6dcedbf97"
+  },
+  "clips": {
+   "c1_from_n01": "c4c92778-ef47-484f-bc95-033823ca716c",
+   "c2_from_n04": "53136568-e471-40c6-86f8-4988cad736cb",
+   "c3_from_n06": "d78cd6c0-2e4f-4df7-bfb1-6cff7d75d06f",
+   "c4_from_n10": "0a99587e-a724-45e6-a689-47ed4b325c5a",
+   "c5_from_n12": "c971e78f-bfa0-4c4d-b4fa-6f93b55949fc"
+  },
+  "voice": "edbe0447-f846-4ad7-910c-9f385460085b",
+  "music": "e1fd2dd4-5fe2-43c4-8313-9477ca7a8624",
+  "sfx_epidemic": [
+   "8d9712d2-0cbf-44bb-a3fb-0abfcd15bf9f whoosh",
+   "3d1f749d-9818-4116-98e5-f8c7cf00cded desert wind",
+   "fcf15e7a-25ac-4926-8717-d7201a1a34e9 beach crowd",
+   "2f884c62-7060-48c4-ba89-282aad17ac9c bbq sizzle"
+  ],
+  "final_reel_media": "42297c91-83ee-41f2-8cb7-d2b2a0522a03"
+ },
+ "grade": "eq=contrast=1.06:saturation=0.92,colorbalance=rs=0.03:bs=-0.03:rh=0.04:bh=-0.04,vignette=angle=PI/5,noise=alls=4:allf=t",
+ "crf": 21,
+ "maxrate": "3200k",
+ "bufsize": "6400k",
+ "final_reel_url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3NEvdEfOLIoKgY8FDswUQA0kDUN/42297c91-83ee-41f2-8cb7-d2b2a0522a03.mp4",
+ "final": {
+  "duration_s": 108.2,
+  "size_mb": 41.8,
+  "loudness": "-12.0 LUFS integrated, peak -1.1 dBFS",
+  "credits_spent": 54.74
+ }
+}
