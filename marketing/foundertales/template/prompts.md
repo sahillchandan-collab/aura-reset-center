@@ -1,74 +1,75 @@
-# FounderTales prompt formulas
+# FounderTales prompt formulas (storyline format)
 
-Fill the `{braces}` from the story file. Always append the **style bible** to every image and
-video prompt, and the **spec-mode guard** in spec mode.
+Fill the `{braces}` from the research. Append the **style bible** to every image prompt and the
+**safety guard** to every image and motion prompt. These are the prompts that worked for SALT v2
+(`stories/salt-v2.json` has the job IDs).
 
-## Style bible (append to every prompt)
+## Style bible (append to every still)
 
-> Cinematic 35mm film still, vertical 9:16. Warm amber practical light against deep ink-black
-> shadows, shallow depth of field, soft film grain, gentle halation on highlights. Grounded,
-> documentary realism, believable locations in {city}. No text, no letters, no logos, no watermarks.
+> Photorealistic cinematic documentary still, 35mm film look, natural light, subtle grain,
+> vertical 9:16 composition. No readable text, no logos, no watermarks.
 
-## Spec-mode guard (append in spec mode)
+When a shot needs one piece of text (a report headline, a door sign), say exactly what it reads
+and add "No other readable text": *"…a small hanging sign that reads exactly: CLOSED."*
 
-> The person is an anonymous actor and must not resemble any real individual. Show them from
-> behind, in silhouette against a window, as hands at work, or small in a wide shot. Face never
-> clearly visible.
+## Safety guard (append to every prompt)
 
-## Character sheet (1 image)
+> No faces visible. No close-up hands. {People are seen from behind or at a distance.}
 
-> Character reference sheet of {character_description}: front-facing three-quarter view on the
-> left, back view on the right, neutral grey studio background, even soft light, full outfit
-> visible. {spec_guard_or_nothing}
+For motion add: *"No new people appear, no one turns to camera."*
 
-- Spec: `character_description` = age range, build, clothing, hair from the behind, e.g.
-  "a woman in her early thirties, dark hair in a low bun, cream linen shirt, gold watch".
-- Feature: "the person in the reference photos", with the founder's photos as `image_references`.
+## Matching reality
 
-## Act stills (6 images, character sheet as `image_references`)
+When an object must look like the real one (the founder's first truck, shopfront or product),
+upload one real photo with `media_upload` and pass it as `image_references`, with:
 
-| Act | Prompt formula |
+> …a {object}, the same design as the {object} in the reference photo… Use the reference only
+> for the {object}'s shape and finish.
+
+## Shot library (stills)
+
+| Beat | Formula | SALT example |
+|---|---|---|
+| The rule / old way | Interior of {conventional_place}, polished, empty, no people. | Luxury mall restaurant, empty tables |
+| The advice | Top-down view of {document} on a desk; headline reads exactly: {HEADLINE}. No hands. | Consultant's report "LOCATION IS EVERYTHING" |
+| Nothing there yet | A wide, empty {place} at dawn, nothing built, quiet. | Empty sand lot, skyline in haze |
+| The first version | Wide side-on shot from a distance: {first_version} {moving or arriving}. | Airstream towed across sand |
+| The campaign | Top-down view of {campaign_object}, no hands. | Crate of salt shakers with blank tags |
+| Social proof | A smartphone lying on a table/sand, screen shows {generic content}. No app logos. | Photo grid; map with one pin |
+| Life moments | {People} seen from behind at a distance, {setting}, golden hour. | Family picnic on the beach |
+| The founders | {N} people in {clothing}, seen from behind at a distance, walking towards {place}. | Two women in abayas walking to the truck |
+| The crowd | Wide shot: queue of people seen from behind at a distance at {place}. | Sunset queue at the Airstream |
+| The product | Close-up food/product photograph of {product}, no hands, no text. | Two sliders on brown paper |
+| The fall | {Place} at night, closed: chairs on tables, sign reads exactly: CLOSED. | Closed restaurant |
+| Adapting | {Object of the workaround}, no people, night. | Plain delivery box on a scooter |
+| Closing image | Wide shot at dusk: {first_version} alone, lights glowing, no people. | Airstream at dusk |
+
+## Motion (Grok Video 1.5 Lite, `start_image` = a still, 5 s, 720p, 9:16)
+
+Only animate wide shots with nothing close to camera. Describe one simple movement.
+
+| Use | Prompt |
 |---|---|
-| 1 Origin | {character} in {origin_place}, {origin_year_era} details, {origin_action}. Early-morning light. |
-| 2 Struggle | {character} alone at {struggle_place}, late at night, {struggle_detail}. Low light, one lamp. |
-| 3 Turning point | Close on {character}'s hands {turning_action}; out-of-focus {turning_place} behind. |
-| 4 Breakthrough | {breakthrough_scene}: {character} with {who_celebrates}, warm light, real joy, candid. |
-| 5 Today | Wide shot of {today_scene} in {city}, busy and alive, {character} small in frame looking on. |
-| 6 Lesson | {character} at a window above {city} at golden hour, back to camera, calm. |
+| Arrival | Static wide shot. The {vehicle} slowly moves from left to right, wheels turning, light dust. No people appear. |
+| Crowd | Slow cinematic push-in along the queue toward {place}. People stand mostly still, facing away from camera. No new people appear, no one turns to camera. |
+| Product | Slow, smooth camera orbit around {product}, thin steam rising. The food does not change. No hands or people appear. |
+| The fall | Locked-off static shot. One by one the lights switch off until the room is dark. Nothing else moves. No people appear. |
+| Ending | Very slow cinematic push-in toward {place} at dusk. Lights twinkle softly. No people appear. |
 
-## Motion prompts (Grok Video 1.5 Lite, `start_image` = the act still, 5 s)
-
-| Act | Motion prompt |
-|---|---|
-| 1 Origin | Slow push in. {character} continues {origin_action}. Natural small movements. |
-| 3 Turning point | Hands move with purpose, {turning_action}. Gentle rack focus to the background. |
-| 5 Today | Slow lateral dolly across {today_scene}; people move naturally through frame. |
-
-Feature mode also animates acts 2, 4 and 6:
-
-| Act | Motion prompt |
-|---|---|
-| 2 | Very slow push in; lamp light flickers slightly; {character} exhales. |
-| 4 | Handheld, people embrace or shake hands, light catches faces. |
-| 6 | Slow push toward the window; city lights begin to switch on. |
+Never animate: hands writing or typing, faces, handshakes, people walking toward camera.
 
 ## Voice-over
 
-- Engine: `elevenlabs_v4_turbo`, FounderTales narrator voice (one preset chosen once and reused).
-- One take with all 6 lines, separated by full stops. Write numbers as words ("twenty nineteen").
-- Target 105–120 words in total.
+- Engine `elevenlabs_v4_turbo`, narrator preset "Arthur" (`30fc8796-ceb6-4a66-b3a7-4a145ef7f346`), one take.
+- 210–230 words. Short sentences and fragments ("Prime spot. Dubai Mall. Luxury.").
+  Numbers as digits are fine for this voice ("In 2014").
+- Pattern: cold open fact → "This is how {who} {did what}." → chronological beats → setback →
+  comeback → today → "{Their} advice: {quote from an interview}." → closing question →
+  "Follow FounderTales for more founder stories."
 
-Example line pattern:
-1. "In {year}, {first_name} was {origin_situation}."
-2. "{struggle_sentence}."
-3. "Then {turning_point_sentence}."
-4. "{breakthrough_sentence}."
-5. "Today, {company} {today_sentence}."
-6. "{first_name}'s lesson: {lesson}."
+## Captions and titles
 
-## Hook (big type over act 1, first 3 s)
-
-Formulas that work:
-- "{Number} {unit}. {Twist}." e.g. "One home kitchen. Forty branches."
-- "They said {doubt}. {Founder} {answer}."
-- "From {start} to {now}."
+- Captions are the script, not the transcript, so names are spelled right ("Ras Al Khaimah").
+- Big title: the brand name, with place and year under it ("SALT" / "Dubai, 2014").
+- Name lines over the founders' real photo, with "Co-founders" or their title.
+- Year stamps on the setback and the twist.

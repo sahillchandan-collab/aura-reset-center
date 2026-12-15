@@ -1,28 +1,34 @@
 {
-  "slug": "example-founder",
-  "mode": "spec",
-  "founder": "Founder Name",
-  "first_name": "Founder",
-  "company": "Company",
-  "city": "Dubai",
-  "hook": "One laptop. Twelve countries.",
-  "character": "a man in his late twenties, short dark hair, navy overshirt, seen from behind",
-  "voice": { "engine": "elevenlabs_v4_turbo", "voice_type": "preset", "voice_id": "SET_ONCE" },
-  "acts": [
-    { "id": 1, "title": "ORIGIN", "label": "2016 · Sharjah", "vo": "In twenty sixteen, Founder was fixing phones from a rented desk in Sharjah.", "motion": "clip" },
-    { "id": 2, "title": "THE STRUGGLE", "label": "", "vo": "Two years in, the money ran out and every bank said no.", "motion": "zoom" },
-    { "id": 3, "title": "TURNING POINT", "label": "", "vo": "Then one customer asked a question that changed everything.", "motion": "clip" },
-    { "id": 4, "title": "BREAKTHROUGH", "label": "2020", "vo": "The first version launched in a month and sold out in a week.", "motion": "zoom" },
-    { "id": 5, "title": "TODAY", "label": "120 people · 4 countries", "vo": "Today, Company serves customers across four countries with a team of one hundred and twenty.", "motion": "clip" },
-    { "id": 6, "title": "THE LESSON", "label": "", "vo": "Founder's lesson: the market tells you the truth, if you keep listening.", "motion": "zoom" }
-  ],
-  "media": {
-    "stills": ["stills/a1.png", "stills/a2.png", "stills/a3.png", "stills/a4.png", "stills/a5.png", "stills/a6.png"],
-    "clips": { "1": "clips/a1.mp4", "3": "clips/a3.mp4", "5": "clips/a5.mp4" },
-    "voice": "vo.mp3"
-  },
-  "sources": [
-    "https://example.com/source-1",
-    "https://example.com/source-2"
-  ]
+ "slug": "example-founder-spec",
+ "mode": "spec",
+ "voice": "vo_t.wav",
+ "words": "words.json",
+ "tempo": 1.05,
+ "lead": 0.3,
+ "hold": 2.6,
+ "out": "example_v2.mp4",
+ "fontsdir": "/home/user/ft/fonts2",
+ "script": "In 2016, the company everyone now uses was a single desk in Sharjah. This is how two friends built it. ... Follow FounderTales for more founder stories.",
+ "shots": [
+  { "t": 0.0, "src": "photos/p01_first_shop.jpg", "kind": "real", "credit": "Supplied to Gulf News, 2016" },
+  { "t": 4.9, "src": "photos/p02_founders.jpg", "kind": "real", "credit": "Photographer / Outlet, 2021", "focus": "1200x800+0+0" },
+  { "t": 7.4, "src": "ai/a01.png", "kind": "ai" },
+  { "t": 10.2, "src": "clips/m1.mp4", "kind": "clip", "start": 0.0 },
+  { "t": 85.0, "src": "ai/a15.png", "kind": "end" }
+ ],
+ "titles": [
+  { "type": "big", "t": 0.0, "d": 4.6, "text": "COMPANY", "sub": "Sharjah, 2016" },
+  { "type": "names", "t": 4.9, "d": 2.5, "text": "FIRST FOUNDER\nSECOND FOUNDER", "sub": "Co-founders" },
+  { "type": "year", "t": 60.0, "d": 2.4, "text": "2020" }
+ ],
+ "end_line": "Follow for more founder stories",
+ "small_print": "Spec preview made by FounderTales from public sources. Not affiliated with or endorsed by COMPANY or its founders. Real photos credited on screen; AI scenes are illustrations.",
+ "_notes": {
+  "t": "Shot start in narration seconds (from words.json). Each shot lasts until the next one starts; the last runs to the end.",
+  "kind": "real = photo on blurred backdrop with ORIGINAL PHOTO label and credit; ai = still with Ken Burns; clip = video; end = blurred end-card background.",
+  "focus": "Optional ImageMagick crop (WxH+X+Y) applied to a real photo before framing.",
+  "tempo": "Even speed-up of the whole voice. The voice is never cut.",
+  "words": "faster-whisper word timings of the voice file, used only to time captions.",
+  "sources": "Keep the research and source list in stories/<slug>.md; real photos stay in the sandbox, not in git."
+ }
 }

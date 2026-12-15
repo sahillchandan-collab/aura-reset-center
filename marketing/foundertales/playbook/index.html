@@ -56,9 +56,11 @@ details ol{margin:6px 0 8px;padding-left:20px}details li{margin:2px 0}
 .film{background:#000;border-radius:10px;padding:16px 10px;position:relative;margin-bottom:22px;overflow-x:auto}
 .film::before,.film::after{content:"";position:absolute;left:10px;right:10px;height:6px;background:repeating-linear-gradient(90deg,#3a3a3a 0 10px,transparent 10px 20px)}
 .film::before{top:4px}.film::after{bottom:4px}
-.frames{display:grid;grid-template-columns:repeat(8,minmax(92px,1fr));gap:6px}
+.frames{display:grid;grid-template-columns:repeat(12,minmax(84px,1fr));gap:6px}
 .fr{aspect-ratio:9/14;border-radius:4px;padding:8px 7px;display:flex;flex-direction:column;justify-content:space-between;font-size:12px;line-height:1.25;background:#f4e3c4;color:#1d1d1d}
 .fr.m{background:var(--amber)}
+.fr.r{background:#fff;box-shadow:inset 0 0 0 2px #f4e3c4}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;margin:-10px 0 18px}.key span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}
 .fr b{font:400 24px/1 "Bebas Neue",sans-serif}
 .fr i{font-style:normal;font-size:11px}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
@@ -101,8 +103,8 @@ tr.tot td{font-weight:600;border-top:2px solid var(--ink)}
  <div class="wrap hgrid">
   <div>
    <h1>FounderTales playbook</h1>
-   <p class="lede">Make a free 25-credit film of a founder's public story, send it privately, and turn the yes into a paid feature, then press, then a PR retainer.</p>
-   <div class="facts" id="facts"><div><b id="fN">52</b>founders researched</div><div><b>≈ 25</b>credits per spec film</div><div><b>≈ 520</b>credits a month at full pace</div><div><b>10 days</b>outreach per founder</div></div>
+   <p class="lede">Make a free 90-second storyline film of a founder's public story (about 45 credits), send it privately, and turn the yes into a paid feature, then press, then a PR retainer.</p>
+   <div class="facts" id="facts"><div><b id="fN">52</b>founders researched</div><div><b>≈ 45</b>credits per spec film</div><div><b>≈ 700</b>credits a month at full pace</div><div><b>10 days</b>outreach per founder</div></div>
   </div>
   <div class="ladder" aria-label="Package ladder from free spec film to retainer">
    <div class="rung"><b>Spec film</b>Private preview of their story<span>Free</span></div>
@@ -135,42 +137,47 @@ tr.tot td{font-weight:600;border-top:2px solid var(--ink)}
 
 <section class="band alt" id="template">
  <div class="wrap">
-  <h2>The 25-credit reel</h2>
-  <p class="sub">Seven acts in about 45 seconds. Amber frames move (a 5-second Grok Video Lite clip, 5 credits); cream frames are stills with a slow zoom, done free in the sandbox. Spec films use an anonymous actor seen from behind or in silhouette and a house narrator voice; the founder's own face and voice only come in the paid feature, after they sign the release.</p>
+  <h2>The 90-second storyline film</h2>
+  <p class="sub">About 30 shots cut every 2–3 seconds, with gold serif captions. Faces come only from the founder's real published photos and footage, each credited on screen. AI fills the moments nobody photographed: places, objects and people seen from behind or far away, never an AI face or a close-up of hands. The founder's AI likeness and voice only come in the paid feature, after they sign the release. First film made this way: SALT, 95 s, 44.35 credits.</p>
   <div class="film"><div class="frames">
-   <div class="fr"><b>0</b><span>Hook</span><i>3 s · big type</i></div>
-   <div class="fr m"><b>1</b><span>Origin</span><i>6 s · motion</i></div>
-   <div class="fr"><b>2</b><span>Struggle</span><i>6 s · still</i></div>
-   <div class="fr m"><b>3</b><span>Turning point</span><i>6 s · motion</i></div>
-   <div class="fr"><b>4</b><span>Breakthrough</span><i>6 s · still</i></div>
-   <div class="fr m"><b>5</b><span>Today</span><i>7 s · motion</i></div>
-   <div class="fr"><b>6</b><span>Lesson</span><i>6 s · still</i></div>
-   <div class="fr"><b>7</b><span>End card</span><i>4 s · free</i></div>
+   <div class="fr r"><b>0</b><span>Cold open</span><i>8–10 s · real</i></div>
+   <div class="fr r"><b>1</b><span>Founders</span><i>3 s · real</i></div>
+   <div class="fr"><b>2</b><span>The rule</span><i>8–10 s · AI stills</i></div>
+   <div class="fr m"><b>3</b><span>The idea</span><i>8–10 s · motion</i></div>
+   <div class="fr"><b>4</b><span>Launch</span><i>8–12 s · AI stills</i></div>
+   <div class="fr r"><b>5</b><span>Rise</span><i>10–15 s · real</i></div>
+   <div class="fr m"><b>6</b><span>The fall</span><i>6–10 s · motion</i></div>
+   <div class="fr r"><b>7</b><span>Twist</span><i>6–10 s · real</i></div>
+   <div class="fr r"><b>8</b><span>Today</span><i>4–6 s · real</i></div>
+   <div class="fr r"><b>9</b><span>Lesson</span><i>4–6 s · real</i></div>
+   <div class="fr m"><b>10</b><span>Question</span><i>4–5 s · motion</i></div>
+   <div class="fr"><b>11</b><span>End card</span><i>3–5 s · free</i></div>
   </div></div>
+  <div class="key"><span style="--c:#fff">Real photo or footage, credited (free)</span><span style="--c:#f4e3c4">AI still with a slow zoom (1 credit)</span><span style="--c:var(--amber)">AI motion clip, 5 s (5 credits)</span></div>
   <div class="two">
    <div class="tw"><table class="stack">
     <thead><tr><th>Item</th><th>Spec</th><th>Feature</th></tr></thead>
     <tbody>
-     <tr><td>Character sheet (GPT Image)</td><td class="n">1</td><td class="n">1–2</td></tr>
-     <tr><td>6 story stills (GPT Image, 1 cr each)</td><td class="n">6</td><td class="n">6</td></tr>
-     <tr><td>Motion shots (Grok Lite 5 s, 5 cr each)</td><td class="n">15</td><td class="n">30</td></tr>
-     <tr><td>Voice-over (ElevenLabs v4 Turbo)</td><td class="n">2–3</td><td class="n">2–3</td></tr>
-     <tr><td>Retake allowance</td><td class="n">2</td><td class="n">5–10</td></tr>
-     <tr><td>Assembly, captions, titles</td><td class="n">0</td><td class="n">0</td></tr>
-     <tr class="tot"><td>Credits per reel</td><td class="n">≈ 25</td><td class="n">≈ 45–60</td></tr>
+     <tr><td>Real photos and footage (credited)</td><td class="n">0</td><td class="n">0</td></tr>
+     <tr><td>14–16 AI stills (GPT Image, 1 cr each)</td><td class="n">15</td><td class="n">15</td></tr>
+     <tr><td>AI motion (Grok Lite 5 s, 5 cr each)</td><td class="n">25</td><td class="n">40</td></tr>
+     <tr><td>Voice-over, 210–230 words (ElevenLabs v4 Turbo)</td><td class="n">≈ 4.5</td><td class="n">≈ 4.5</td></tr>
+     <tr><td>Retakes, only if a shot fails the check</td><td class="n">0–10</td><td class="n">0–10</td></tr>
+     <tr><td>Assembly, captions, titles, credits</td><td class="n">0</td><td class="n">0</td></tr>
+     <tr class="tot"><td>Credits per film</td><td class="n">≈ 45</td><td class="n">≈ 60–75</td></tr>
     </tbody></table></div>
    <div>
-    <h3>How one reel gets made</h3>
+    <h3>How one film gets made</h3>
     <ol>
-     <li>Fill the story file from public sources, with a link for every fact.</li>
-     <li>Write 6 voice lines, 105–120 words in total.</li>
-     <li>Make one character sheet, then 6 stills that reference it.</li>
-     <li>Animate acts 1, 3 and 5 (feature: all six).</li>
-     <li>Generate the narrator voice in one take.</li>
-     <li>Run <code>render.py</code> in the Higgsfield sandbox. Act changes land in the narrator's pauses, so audio is never cut.</li>
-     <li>Check the contact sheet and listen through once.</li>
+     <li>Read every source in full and log each fact with its link. Leave out anything sources disagree on.</li>
+     <li>Collect real photos and footage with their credit lines (kept in the sandbox, not in git).</li>
+     <li>Write a 210–230 word script and a beat-by-beat shot list, then quote the credits for approval.</li>
+     <li>Make the AI stills and 5 wide motion clips. Upload a real photo as a reference when an object must match reality.</li>
+     <li>Check every AI shot frame by frame; redo any with extra hands, faces or warped text.</li>
+     <li>Generate the narrator voice in one take, tighten its pauses (no words cut) and time the captions.</li>
+     <li>Run <code>render_story.py</code> in the Higgsfield sandbox, then check a frame from every beat.</li>
     </ol>
-    <p class="note">Template files: <code>marketing/foundertales/template/</code> (README, prompts, story format, render script). Prices are Higgsfield quotes from 15 Dec 2026.</p>
+    <p class="note">Template files: <code>marketing/foundertales/template/</code> (README, prompts, story format, <code>render_story.py</code>). Prices are Higgsfield quotes from 15 Dec 2026.</p>
    </div>
   </div>
  </div>
@@ -183,7 +190,7 @@ tr.tot td{font-weight:600;border-top:2px solid var(--ink)}
   <div id="cal"></div>
   <h3 style="margin-top:26px">Credits per month at this pace</h3>
   <div class="bars" id="bars"></div>
-  <p class="note">The Plus plan gives 1,200 credits a month, so about 680 stay free for Botany videos.</p>
+  <p class="note">The Plus plan gives 1,200 credits a month, so about 500 stay free for Botany videos and retakes. Twelve spec films a month instead of eight would take the total to about 880.</p>
  </div>
 </section>
 
@@ -210,8 +217,8 @@ tr.tot td{font-weight:600;border-top:2px solid var(--ink)}
   <div class="tw"><table class="stack">
    <thead><tr><th>Package</th><th>What the founder gets</th><th>Price (AED)</th></tr></thead>
    <tbody>
-    <tr><td><b>Spec film</b></td><td>Private 45 s film of their public story, sent in outreach</td><td class="n">Free</td></tr>
-    <tr><td><b>Feature</b></td><td>Own-likeness reel from their photos, long-form FounderTales article, posts on FounderTales Instagram and LinkedIn, 3 cut-downs (15 s, 30 s, square)</td><td class="n">3,500–5,000</td></tr>
+    <tr><td><b>Spec film</b></td><td>Private 90 s storyline film of their public story (credited real photos and AI scenes), sent in outreach</td><td class="n">Free</td></tr>
+    <tr><td><b>Feature</b></td><td>Own-likeness film from their archive and photos, long-form FounderTales article, posts on FounderTales Instagram and LinkedIn, 3 cut-downs (15 s, 30 s, square)</td><td class="n">3,500–5,000</td></tr>
     <tr><td><b>Feature + Press</b></td><td>Feature, plus a press release written, sent through a wire service and pitched to 20–30 relevant journalists (coverage not guaranteed)</td><td class="n">9,000–12,000</td></tr>
     <tr><td><b>PR package</b></td><td>Feature + Press, plus 2–3 sponsored articles in known UAE titles at each outlet's rate card (labelled sponsored), interview prep, a month of founder LinkedIn posts</td><td class="n">20,000–35,000 + outlet fees</td></tr>
     <tr><td><b>Retainer</b></td><td>Monthly story asset, 2 journalist pitches, award and speaking submissions, founder LinkedIn</td><td class="n">8,000–15,000 / month</td></tr>
@@ -227,9 +234,9 @@ tr.tot td{font-weight:600;border-top:2px solid var(--ink)}
   </ul>
   <h3 style="margin-top:20px">Rules that protect the brand</h3>
   <ul class="rules">
-   <li>Spec films are never posted and never use the founder's face or voice.</li>
+   <li>Spec films are never posted and never contain an AI version of the founder's face or voice; their real photos are credited on screen.</li>
    <li>Feature films need the signed release (likeness, voice, story approval) before anything is generated.</li>
-   <li>Anchor films are labelled "Dramatised. Based on public reporting." and use an anonymous actor.</li>
+   <li>Anchor films are posted publicly, so they use only real photos we have the rights to (brand-supplied, licensed or freely licensed), credit each one, and keep AI scenes as illustrations with no AI faces.</li>
    <li>Earned press is pitched, never promised; sponsored placements are sold separately and labelled.</li>
    <li>Every cold email has an opt-out, and opt-outs go on a permanent suppression list.</li>
    <li>No more than three channels per person.</li>
@@ -273,27 +280,27 @@ const cal=()=>{
  while(tech.length||con.length){if(tech.length)mix.push(tech.shift());if(con.length)mix.push(con.shift())}
  const wk=['4','11','18','25'];let html='';
  wk.forEach((d,w)=>{
-  const a=anchors[w],o=mix.slice(w*3,w*3+3);
+  const a=anchors[w],o=mix.slice(w*2,w*2+2);
   const day=(dt,cls,k,t,c)=>`<div class="day ${cls}"><span class="d">${dt}</span><span class="k">${k}</span><span>${t}</span><span class="c">${c}</span></div>`;
   const n=+d;
   html+=`<div class="wk">Week ${w+1} · ${d} Jan</div><div class="cal">`+
-  day(`Mon ${n} Jan`,'pub','Anchor film',a?`${esc(a.founders)} · ${esc(a.company)}`:'Next anchor story','25 cr · public')+
-  day(`Tue ${n+1} Jan`,'priv','3 spec films',o.length?o.map(f=>esc(f.company)).join(', '):'Next priority-A prospects','75 cr · private')+
+  day(`Mon ${n} Jan`,'pub','Anchor film',a?`${esc(a.founders)} · ${esc(a.company)}`:'Next anchor story','45 cr · public')+
+  day(`Tue ${n+1} Jan`,'priv','2 spec films',o.length?o.map(f=>esc(f.company)).join(', '):'Next priority-A prospects','90 cr · private')+
   day(`Wed ${n+2} Jan`,'pub','Lesson carousel',a?`5 slides from ${esc(a.company)}'s story`:'From Monday\'s story','≈ 5 cr · public')+
   day(`Thu ${n+3} Jan`,'priv','Outreach day','Day-0 emails for Tuesday\'s films, follow-ups for earlier ones','0 cr')+
-  day(`Fri ${n+4} Jan`,'pub','Founder roundup or client feature','Week\'s UAE founder news; a paid feature replaces it once sold','0–50 cr · public')+'</div>';
+  day(`Fri ${n+4} Jan`,'pub','Founder roundup or client feature','Week\'s UAE founder news; a paid feature replaces it once sold','0–70 cr · public')+'</div>';
  });
  document.getElementById('cal').innerHTML=html;
- const B=[['4 anchor films',100],['12 spec films',300],['4 carousels',20],['2 client features',100]],mx=300;
- document.getElementById('bars').innerHTML=B.map(([l,v])=>`<div class="bar"><span>${l}</span><div style="width:${v/mx*100}%"></div><span>${v} cr</span></div>`).join('')+`<div class="bar"><span><b>Total</b></span><span></span><span><b>520 cr</b></span></div>`;
+ const B=[['4 anchor films',180],['8 spec films',360],['4 carousels',20],['2 client features',140]],mx=360;
+ document.getElementById('bars').innerHTML=B.map(([l,v])=>`<div class="bar"><span>${l}</span><div style="width:${v/mx*100}%"></div><span>${v} cr</span></div>`).join('')+`<div class="bar"><span><b>Total</b></span><span></span><span><b>700 cr</b></span></div>`;
 };
 
 const M=[
- ['Day 0 · Email','Subject: We made a short film about {company}\'s story\n\nHi {first_name},\n\nI\'m {sender} from FounderTales, Dubai\'s founder-story publication. We\'ve been following {company}\'s journey, from {origin_short} to {today_short}, and turned it into a 45-second film preview using only what\'s already public:\n\n{private_link}\n\nIt\'s private and not posted anywhere. If you like it, we\'d make the full version with you: your own photos and voice, a feature article on FounderTales, and cut-downs you can use with investors, hires and customers.\n\nWorth a 15-minute call this week?\n\n{sender}\nFounderTales · {website}\n\nNot interested? Just reply "no" and we won\'t contact you again.'],
+ ['Day 0 · Email','Subject: We made a short film about {company}\'s story\n\nHi {first_name},\n\nI\'m {sender} from FounderTales, Dubai\'s founder-story publication. We\'ve been following {company}\'s journey, from {origin_short} to {today_short}, and turned it into a 90-second film preview using only what\'s already public:\n\n{private_link}\n\nIt\'s private and not posted anywhere. If you like it, we\'d make the full version with you: your own photos and voice, a feature article on FounderTales, and cut-downs you can use with investors, hires and customers.\n\nWorth a 15-minute call this week?\n\n{sender}\nFounderTales · {website}\n\nNot interested? Just reply "no" and we won\'t contact you again.'],
  ['Day 1 · LinkedIn connection note','Hi {first_name}, I run FounderTales in Dubai. We made a short private film preview of {company}\'s story ({origin_short} → {today_short}). Happy to send it over if you\'d like to see it.'],
  ['Day 3 · Instagram DM','Hi {first_name}! We\'re FounderTales, Dubai\'s founder-story publication. We made a short private film about {company}\'s journey from public info. Want the link? It\'s not posted anywhere.'],
  ['Day 5 · LinkedIn message','Thanks for connecting, {first_name}. Here\'s the preview: {private_link}\nFounders use the full version in investor updates, hiring posts and on their site. If it\'s useful, I can walk you through it in 15 minutes.'],
- ['Day 7 · Email follow-up','Subject: Re: We made a short film about {company}\'s story\n\nHi {first_name}, quick follow-up in case the film got buried: {private_link}\nOne thing founders tell us: their investors share it in portfolio updates. The full feature (your own likeness, article, cut-downs) starts at AED {price}. Open to a short call?'],
+ ['Day 7 · Email follow-up','Subject: Re: We made a short film about {company}\'s story\n\nHi {first_name}, quick follow-up in case the film got buried: {private_link}\nThe full version is made to drop straight into investor updates and portfolio pages. The full feature (your own likeness, article, cut-downs) starts at AED {price}. Open to a short call?'],
  ['Day 10 · Close the loop','Hi {first_name}, I\'ll close this off so I don\'t fill your inbox. If you\'d ever like your story told properly, or press support for your next milestone, I\'m one reply away.']];
 document.getElementById('msgs').innerHTML=M.map(([h,t],i)=>`<div class="msg"><div class="mh"><h3>${h}</h3><button type="button" data-i="${i}" id="cp${i}">Copy</button></div><pre>${esc(t)}</pre></div>`).join('');
 document.getElementById('msgs').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;try{await navigator.clipboard.writeText(M[b.dataset.i][1]);b.textContent='Copied'}catch{b.textContent='Select the text to copy'}setTimeout(()=>b.textContent='Copy',1800)});
