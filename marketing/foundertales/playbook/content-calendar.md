@@ -6,6 +6,14 @@ Each film is published twice, on the same day:
 
 Each one links to the other. The article goes in the reel's first comment and in the bio link. The reel is embedded at the top of the article.
 
+## No duplicates (do this first)
+
+FounderTales Instagram already has many episodes. The list below is **provisional** until it has been checked against them:
+1. Once Instagram is connected to Metricool, pull every past reel and post caption from Metricool.
+2. Match the captions against `founders.json` by company name, founder names and handles.
+3. Mark each matched founder `covered: <date, link>` in `founders.json`. Remove them from this calendar, and backfill from the 40 prospects (priority A first).
+4. Before every new film, check `covered` again. A founder who already has an episode gets a new film only as a clearly new angle, such as a sequel or an update. Sahill approves those.
+
 ## Weekly rhythm
 
 | Day | Public | Behind the scenes |
@@ -32,7 +40,7 @@ Public films may use only photos we have the rights to (`../template/README.md`)
 
 | Post date | Film | Founder(s) | Why this week | Rights ask by | Credits |
 |---|---|---|---|---|---|
-| As soon as SALT says yes | **SALT** (made) | Amal Al Marri & Deem Al Bassam | Done. Waiting on Instagram connection and SALT's OK | Now | 0 (spent) |
+| As soon as SALT says yes, and if SALT isn't already an episode | **SALT** (made) | Amal Al Marri & Deem Al Bassam | Done. Waiting on Instagram connection and SALT's OK | Now | 0 (spent) |
 | Mon 4 Jan 2027 | **Kayali** | Mona Kattan | New-year start, a women founder story, and her handle is known (@monakattan) | 21 Dec | ≈45 |
 | Mon 11 Jan | **Careem** | Mudassir Sheikha, with Magnus Olsson & Abdulla Elyas | The region's best-known startup exit | 28 Dec | ≈45 |
 | Mon 18 Jan | **Mumzworld** | Mona Ataya, with Leena Khalil | A mother-founder story | 4 Jan | ≈45 |

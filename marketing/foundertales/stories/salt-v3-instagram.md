@@ -1,6 +1,7 @@
 # SALT v3: Instagram trial reel
 
-Status: ready to post. Not posted yet. Two things block it:
+Status: ready to post. Not posted yet. Three things block it:
+- **Possible duplicate.** Check that SALT isn't already an episode on FounderTales Instagram (see `../playbook/content-calendar.md`, "No duplicates").
 - **No Instagram account in Metricool.** FounderTales Instagram isn't connected to Metricool brand 7409377. Connect it at https://app.metricool.com/brands/connections?blogId=7409377. It must be a professional (Business or Creator) account.
 - **No photo rights yet.** The film uses press photos that we may only use in a private spec (see `../template/README.md`, "Rights"). We need permission before it goes public. See "Before posting".
 
