@@ -1,0 +1,36 @@
+{
+  "slug": "sooner-spec",
+  "mode": "spec",
+  "founder": "Mo Aziz",
+  "first_name": "Mo",
+  "company": "Sooner",
+  "city": "Dubai",
+  "hook": "Saving for a deposit while paying rent. Then he built the fix.",
+  "character": "an anonymous man in his late thirties, short dark hair, navy overshirt over a white t-shirt, steel watch, always seen from behind",
+  "voice": { "engine": "elevenlabs_v4_turbo", "voice_type": "preset", "voice_id": "30fc8796-ceb6-4a66-b3a7-4a145ef7f346", "name": "Arthur" },
+  "acts": [
+    { "id": 1, "title": "ORIGIN", "label": "Dubai", "vo": "Mo Aziz wanted to buy a family home in Dubai. So he did what so many families do: he saved for a down payment while paying rent.", "motion": "clip" },
+    { "id": 2, "title": "THE STRUGGLE", "label": "20% up front", "vo": "In the UAE, buyers usually need twenty percent of the price up front. For many renters, that is the hardest part.", "motion": "zoom" },
+    { "id": 3, "title": "TURNING POINT", "label": "Half the down payment", "vo": "So he co-founded Sooner, to cover half of that down payment, paid back over sixty monthly instalments.", "motion": "clip" },
+    { "id": 4, "title": "BREAKTHROUGH", "label": "Licensed in Dubai", "vo": "Sooner says it is the first down-payment support platform in the UAE licensed by the Dubai Land Department.", "motion": "zoom" },
+    { "id": 5, "title": "TODAY", "label": "$20M seed · 2026", "vo": "Today, Sooner has raised twenty million dollars in seed funding, led by Nuwa Capital, and is aiming for one billion dirhams of home purchases in twenty twenty-seven.", "motion": "clip" },
+    { "id": 6, "title": "THE LESSON", "label": "", "vo": "The lesson: the problem you live through yourself is often the one worth solving.", "motion": "zoom" }
+  ],
+  "media": {
+    "stills": ["stills/a1.png", "stills/a2.png", "stills/a3.png", "stills/a4.png", "stills/a5.png", "stills/a6.png"],
+    "clips": { "1": "clips/a1.mp4", "3": "clips/a3.mp4", "5": "clips/a5.mp4" },
+    "voice": "vo.mp3"
+  },
+  "jobs": {
+    "character_sheet": "b33d13fd-83fc-464c-afc9-56d9e42937c3",
+    "stills": ["07addbeb-ccaa-47d0-a353-0b7560e9c18a", "522fe521-9f97-4529-b41c-b2c0615a5156", "b461855b-08a3-4e32-8b85-c9f2c7f36a9f", "b46499c1-7bba-48b4-8fd2-0a852888c4d3", "7ae2ce02-6b1d-4fe8-b88a-c4da84ec68ec", "e9d13ec0-3c8d-44c4-b566-1cfd831169da"],
+    "clips": { "1": "b76007d7-f353-4614-88dc-892928b4cc89", "3": "f52698d3-b0d6-4f97-90a4-1892c26c920f", "5": "ec77b223-6aea-47a8-8150-631ab32c4d85" },
+    "voice": "cf48238b-2491-478e-ae16-635d9e0a826e"
+  },
+  "sources": [
+    "https://www.fintechfutures.com/venture-capital-funding/uae-proptech-sooner-lands-20m-seed-round",
+    "https://fintech.global/2026/11/26/sooner-raises-20m-to-halve-uae-home-down-payments/",
+    "https://www.khaleejtimes.com/dubai-first-time-homebuyers-can-halve-down-payment-says-new-property-platform",
+    "https://www.forbesmiddleeast.com/innovation/startups/sooner-raises-$20m-in-seed-funding-to-expand-uae-homebuyer-support"
+  ]
+}
