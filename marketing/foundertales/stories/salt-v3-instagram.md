@@ -132,3 +132,22 @@ FounderTales
 3. **Post now as it is.**
    - Sahill accepts the takedown risk: copyright claims from Gulf News, The National, About Her and others.
    - The founders also see it in public before they've seen it in private.
+
+## Results: first day (Metricool, read 16 Dec 2026)
+
+Compared against the account's 53 reels from 19 Oct to 2 Dec. Their numbers are lifetime totals; SALT's cover under a day.
+
+| Metric | SALT trial reel | Account median | Reading |
+|---|---|---|---|
+| Views | 432 | 1,266 | Day one only, shown to non-followers only |
+| Reach | 343 | 979 | |
+| Average watch time | **21.6 s** | 13.9 s | Better than 94% of the account's reels. But it's only 20% of the 108 s film |
+| 3-second view rate | 47% | 52% | |
+| Skip rate (gone within 3 s) | **53%** | 48% | Worse than 70% of the reels. **The opening is the weak spot** |
+| Shares + saves per 1,000 reached | **14.6** | 6.4 | More than double. People who stay value it |
+| Likes per 1,000 reached | 14.6 | 21.4 | Usual for non-follower trial audiences |
+
+**What we learned for the 30–40 s shorts:**
+- Put the hook as on-screen text in the first frame.
+- Open on the strongest image: the real founders' photo or the queue, not a slow establishing shot.
+- Get to the founders' names within 3 seconds.
