@@ -135,7 +135,11 @@ def main(story_path):
             kenburns(src, out, d, i, fin, fout)
         elif s["kind"] == "real":
             comp = os.path.join(work, f"real{i:02d}.png")
-            real_composite(src, comp, s.get("focus"))
+            if s.get("fill"):  # full-bleed crop of the real photo (stronger first frame)
+                crop = ["-gravity", "center", "-crop", s["focus"], "+repage"] if s.get("focus") else []
+                sh(["convert", src, *crop, "-resize", f"{W}x{H}^", "-gravity", "center", "-extent", f"{W}x{H}", comp])
+            else:
+                real_composite(src, comp, s.get("focus"))
             kenburns(comp, out, d, 0, fin, fout)
         elif s["kind"] == "clip":
             clip(src, out, d, s.get("start_at", 0.0), fin, fout)
@@ -202,7 +206,7 @@ def main(story_path):
         elif t["type"] == "big":
             ev("Big", a, b, "{\\pos(540,400)\\fad(200,200)\\fscx115\\fscy115\\t(0,600,\\fscx100\\fscy100)}" + esc(t["text"]), 2)
             if t.get("sub"):
-                ev("Sub", a + 0.3, b, "{\\pos(540,540)\\fad(250,200)}" + esc(t["sub"]), 2)
+                ev("Sub", a + 0.3, b, "{\\pos(540," + str(t.get("sub_y", 540)) + ")\\fad(250,200)}" + esc(t["sub"]), 2)
         elif t["type"] == "names":
             ev("Name", a, b, "{\\fad(200,200)}" + esc(t["text"]), 2)
             if t.get("sub"):
