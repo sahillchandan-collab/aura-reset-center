@@ -122,7 +122,7 @@ Add a row at 24 h and at 72 h. Verdict at 72 h: Keep / Fix / Drop (see the loop)
 | 15 Dec 21:13 | SALT v3 (trial) [link](https://www.instagram.com/reel/Dg-inPGg-7C/) | ≈100 s | Slow cinematic open, no frame-one text | 24 h | 432 | 343 | 21.6 s | 53% | – | – | – |
 | | | | | 41 h (17 Dec) | 1,376 | 1,177 | 26.6 s | 52.9% | 17 | 6 | Story holds (best avg watch ever), hook fails. Lesson: frame-one text, a person in conflict, the voice by 0.3 s |
 | | | | | ≈86 h (Sat 19 Dec check-in) | | | | | | | |
-| 18 Dec 01:06 | Talabat v3 (trial) | 39.4 s | He sold Talabat. / Then it raised $2 billion. | 24 h | | | | | | | |
+| 18 Dec 01:06 | Talabat v3 (trial) [link](https://www.instagram.com/reel/DhEGy3XM05b/) | 39.4 s | He sold Talabat. / Then it raised $2 billion. | 24 h | | | | | | | |
 | | | | | 72 h | | | | | | | |
 | 20 Dec 10:00 | Tabby v1 (trial) | 41.6 s | He left Namshi. / Then built a $6.5B company. | 24 h | | | | | | | |
 | | | | | 72 h | | | | | | | |
