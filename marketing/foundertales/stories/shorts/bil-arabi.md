@@ -1,6 +1,13 @@
 # Bil Arabi: 30–40 s short (Wed 30 Dec)
 
-Status: research and script, 16 Dec 2026. No credits spent. Not posted.
+Status: **IN PROGRESS, NOT SCHEDULED** (17 Dec 2026). Slot moved to **Sat 26 Dec 2026, 10:00 Dubai**. v1 render started in the Higgsfield sandbox (`~/ft/bil-arabi/bil-arabi_short_v1.mp4`, about 41.4 s, 15 cuts plus end card) but was not QA'd, uploaded or scheduled: a sandbox call was denied by the user mid-render, so work stopped there. Edit file: `bil-arabi.story.json` (real sources listed under `real_sources`).
+
+- **Credits spent:** about 4.8 (3 AI stills at 1 each, one voice-over about 1.8; no motion clip). Only stills A1 and A2 are used; A3 is unused.
+- **Music:** Epidemic Sound "Musical, Song & Phrase, Epic, Sentimental, Voice, Strings" (97 s, no loop needed), no credits.
+- **Frame-one hook:** `They hid their identity. / She wore it in gold.` over Nadine Kanso's own interview footage (kept, per the hook check).
+- **Real footage:** 4 clips from Bil Arabi's own YouTube video "Living in style with Nadine Kanso" (8bpoEWY_0JU, lower third confirms "Nadine Kanso, Creative Director, Bil Arabi"). Photos: Forbes ME portrait (end card), Milleworld, Bil Arabi "The Designer", Arab News 2019 jewellery shots, Arab News 2023 and LVMH Guerlain bottle images, Buro 24/7 book cover.
+- **Changes from the plan:** AI motion clip and A4 dropped (real clips replace them); A2 cropped to hide a Burj Khalifa skyline that would be an anachronism for 2006; the typeset ن graphic was left out (no Arabic font in the renderer). Voice tightened and sped up 2% to fit 42 s.
+- **Still to do:** QA contact sheet, upload, Metricool schedule for 26 Dec (tag `bilarabi` and `nadkanso`, both VERIFIED).
 
 Duplicate check: Bil Arabi is not in `../../playbook/existing-episodes.md`, which says "SALT, Kayali, Tabby and Bil Arabi have no episode yet". `founders.json` has an entry (`bil-arabi`) with no `covered` field. No episode yet.
 
