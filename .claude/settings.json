@@ -1,7 +1,9 @@
 {
   "permissions": {
     "allow": [
-      "mcp__Higgsfield__sandbox_exec"
+      "mcp__Higgsfield",
+      "mcp__Higgsfield__sandbox_exec",
+      "mcp__Metricool_Social_Media_Management"
     ]
   }
 }
