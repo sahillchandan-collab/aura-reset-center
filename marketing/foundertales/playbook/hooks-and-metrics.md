@@ -12,7 +12,7 @@ Every short gets measured, and what we learn changes the next hook. This file ho
    - **Drop** if skip rate is 50% or more. The hook failed. Write down why, and don't use that hook type again.
 4. **Apply.** Before the next short is rendered, check its hook against the rules below. Hook text and the first image cost 0 credits to change (it's a re-render). Changing the first spoken line costs about 1.8 credits (new voice).
 
-A recurring check-in runs this loop: every Tue, Thu and Sat at about 11:47 Dubai (scheduled task "FounderTales reel metrics check"). Tue covers Mon's 24 h; Thu covers Mon's 72 h and Wed's 24 h; Sat covers Wed's 72 h and Fri's 24 h; the following Tue covers Fri's ≈96 h.
+A daily check-in runs this loop at about 11:47 Dubai (scheduled task "FounderTales daily: metrics + next shorts"). It also keeps the next two every-second-day slots made and scheduled, without waiting for approval (Sahill's call, 18 Dec).
 
 ### Metrics we pull (Metricool, brand 7944625)
 
@@ -88,8 +88,8 @@ Checked 17 Dec against the rules. "Rewrite" = change the on-screen text (free) a
 
 | Date | Short | Planned frame-one text | Verdict | Proposed |
 |---|---|---|---|---|
-| Mon 21 Dec | Talabat | Talabat once made just $10,000 a month. | **Rewritten (v3)** | He sold Talabat. / Then it raised $2 billion. (F5, F9) |
-| Wed 23 Dec | Tabby | He left his own startup. Then built a $6.5B one. | Good: person + contrast | Add the brand: He left his own startup. / Then he built Tabby. (F2, F9) |
+| Fri 18 Dec | Talabat | Talabat once made just $10,000 a month. | **Rewritten (v3)** | He sold Talabat. / Then it raised $2 billion. (F5, F9) |
+| Sun 20 Dec | Tabby | He left his own startup. Then built a $6.5B one. | **Made** | He left Namshi. / Then built a $6.5B company. (F2, F9) |
 | Fri 25 Dec | Tamara | Saudi Arabia's first homegrown fintech unicorn started part-time. | Rewrite: company as subject | They built it part-time. / Now Tamara is a unicorn. (F4, F6) |
 | Mon 28 Dec | Sarwa | They said retail investing would never work here. | Good: people + doubt | Keep |
 | Wed 30 Dec | Bil Arabi | They hid their identity. She wore it in gold. | Good: person + conflict | Keep |
@@ -101,6 +101,18 @@ Checked 17 Dec against the rules. "Rewrite" = change the on-screen text (free) a
 | Wed 13 Jan | Chalhoub | Turmoil forced this family business to move three times | Rewrite: company as subject | The family had to start over three times. (C3–C5) |
 | Fri 15 Jan | Yalla | This Dubai app turned the Arab majlis into voice chat | Rewrite: no person, no stakes | Lead with the founder and what was at stake (Y-facts) |
 
+## Style log (what changes from one short to the next)
+
+Change one or two things per short, so the metrics can show which change helped.
+
+| Short | Style changes | Why |
+|---|---|---|
+| SALT v3 (15 Dec) | ≈100 s documentary, chapter cards, slow cinematic open | Baseline |
+| Talabat v3 (18 Dec) | 39 s; boxed hook text on frame one; full-bleed real photo first; voice at 0.3 s; epic orchestral bed | SALT lost 53% in the first 3 s |
+| Tabby v1 (20 Dec) | 11 cuts (none longer than 5 s); faster tech-pulse music; big-number cards (400–500%, UNICORN, $6.5B); AI scenes only | Test pace and music; compare its skip rate and avg watch with Talabat's |
+
+Ideas queued (try one at a time once Talabat and Tabby have 72 h data): a sound hit on the hook card; word-by-word captions with the key word highlighted; a 1 s motion clip as the very first shot; a pattern-interrupt cut at about 15 s; ending on the payoff number instead of the end card.
+
 ## Per-reel log
 
 Add a row at 24 h and at 72 h. Verdict at 72 h: Keep / Fix / Drop (see the loop).
@@ -110,5 +122,7 @@ Add a row at 24 h and at 72 h. Verdict at 72 h: Keep / Fix / Drop (see the loop)
 | 15 Dec 21:13 | SALT v3 (trial) [link](https://www.instagram.com/reel/Dg-inPGg-7C/) | ≈100 s | Slow cinematic open, no frame-one text | 24 h | 432 | 343 | 21.6 s | 53% | – | – | – |
 | | | | | 41 h (17 Dec) | 1,376 | 1,177 | 26.6 s | 52.9% | 17 | 6 | Story holds (best avg watch ever), hook fails. Lesson: frame-one text, a person in conflict, the voice by 0.3 s |
 | | | | | ≈86 h (Sat 19 Dec check-in) | | | | | | | |
-| 21 Dec 10:00 | Talabat (trial) | 39.4 s | He sold Talabat. / Then it raised $2 billion. | 24 h | | | | | | | |
+| 18 Dec 01:06 | Talabat v3 (trial) | 39.4 s | He sold Talabat. / Then it raised $2 billion. | 24 h | | | | | | | |
+| | | | | 72 h | | | | | | | |
+| 20 Dec 10:00 | Tabby v1 (trial) | 41.6 s | He left Namshi. / Then built a $6.5B company. | 24 h | | | | | | | |
 | | | | | 72 h | | | | | | | |

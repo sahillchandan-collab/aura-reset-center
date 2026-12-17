@@ -1,4 +1,6 @@
-# FounderTales content calendar: 3 posts a week, from 21 Dec 2026
+# FounderTales content calendar: a trial reel every second day, from 18 Dec 2026
+
+**Sahill's call (18 Dec):** post a trial reel every second day at 10:00 Dubai. He pushes the good ones to the feed by hand. Shorts are made and scheduled without waiting for his approval. A daily check-in (about 11:47 Dubai) logs the metrics, keeps the next two slots filled and improves hooks and style. Goal: 5,000 followers.
 
 Each film is published twice, on the same day:
 - as a **reel on Instagram**, posted as a trial reel first;
@@ -83,25 +85,25 @@ Public films may use only photos we have the rights to (`../template/README.md`)
 
 ## Calendar
 
-Every slot is a 30–40 s short (≈12 credits). Everything below has **no episode yet** in the 106 uploads. Names marked "to verify" are checked again during research.
+Every slot is a 30–40 s short (≈12 credits), posted every second day. Everything below has **no episode yet** in the 106 uploads. Names marked "to verify" are checked again during research.
 
 | Date | Slot | Subject | Founder(s) | Notes |
 |---|---|---|---|---|
 | Tue 15 Dec | (film) | **SALT** | Amal Al Marri & Deem Al Bassam | **Posted** (trial reel) |
-| Mon 21 Dec | S | **Talabat** | to verify | A household name across the Gulf |
-| Wed 23 Dec | S | **Tabby** | Hosam Arab, with Daniil Barkalov | Ask Tabby about photos now |
-| Fri 25 Dec | S | **Tamara** | to verify | Saudi fintech |
-| Mon 28 Dec | S | **Sarwa** | to verify | A Dubai investing app |
-| Wed 30 Dec | S | **Bil Arabi** | Nadine Kanso | Arabic-design jewellery. A small brand, likely to say yes |
-| Fri 1 Jan | S | **Swvl** | to verify | Cairo to Dubai to Nasdaq |
-| Mon 4 Jan | S | **Foodics** | to verify | Saudi restaurant tech |
-| Wed 6 Jan | S | **Kayali** | Mona Kattan (@monakattan) | Huda had 1.8k views, so her sister's story has an audience |
-| Fri 8 Jan | S | **Namshi** | to verify | UAE fashion e-commerce |
-| Mon 11 Jan | S | **Jahez** | to verify | Saudi delivery app, listed on the Saudi exchange |
-| Wed 13 Jan | S | **A prospect who approved their private film**, or **Chalhoub Group** | | |
-| Fri 15 Jan | S | **Yalla Group** | to verify | A Dubai voice-chat app |
+| Fri 18 Dec 01:06 | S | **Talabat** | Abdulaziz Al Loughani (ran it 2007–10) | **Posted early** (trial reel, Sahill asked for it now) |
+| Sun 20 Dec | S | **Tabby** | Hosam Arab, with Daniil Barkalov | **Scheduled** (trial reel). AI scenes only, no cleared photos |
+| Tue 22 Dec | S | **Tamara** | to verify | Saudi fintech |
+| Thu 24 Dec | S | **Sarwa** | to verify | A Dubai investing app |
+| Sat 26 Dec | S | **Bil Arabi** | Nadine Kanso | Arabic-design jewellery. A small brand, likely to say yes |
+| Mon 28 Dec | S | **Swvl** | to verify | Cairo to Dubai to Nasdaq |
+| Wed 30 Dec | S | **Foodics** | to verify | Saudi restaurant tech |
+| Fri 1 Jan | S | **Kayali** | Mona Kattan (@monakattan) | Huda had 1.8k views, so her sister's story has an audience |
+| Sun 3 Jan | S | **Namshi** | to verify | UAE fashion e-commerce |
+| Tue 5 Jan | S | **Jahez** | to verify | Saudi delivery app, listed on the Saudi exchange |
+| Thu 7 Jan | S | **A prospect who approved their private film**, or **Chalhoub Group** | | |
+| Sat 9 Jan | S | **Yalla Group** | to verify | A Dubai voice-chat app |
 
-**Pipeline after 15 Jan** (verify each one, then fill in the next weeks): Lean Technologies, Ziina, Baraka, Calo, Vezeeta, Brands For Less, Al Ghurair, Jumbo Electronics.
+**Pipeline after 9 Jan** (verify each one, then fill in the next weeks): Lean Technologies, Ziina, Baraka, Calo, Vezeeta, Brands For Less, Al Ghurair, Jumbo Electronics.
 
 **Lead times:**
 
