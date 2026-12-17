@@ -169,6 +169,7 @@ def main(story_path):
         f"Style: Label,Montserrat,38,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,100,3,0,1,2,1,7,60,60,110,1",
         f"Style: Credit,Montserrat,28,&H00DDDDDD,&H00DDDDDD,&H00000000,&H96000000,0,0,0,0,100,100,1,0,1,2,1,7,60,60,160,1",
         f"Style: Year,DM Serif Display,96,&H00{GOLD},&H00{GOLD},&H00000000,&H96000000,0,0,0,0,100,100,6,0,1,4,3,8,60,60,190,1",
+        f"Style: Hook,Montserrat,{st.get('hook_size', 84)},&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,100,1,0,1,6,4,5,70,70,0,1",
         f"Style: Chap,Montserrat,36,&H00{GOLD},&H00{GOLD},&H00000000,&H00000000,1,0,0,0,100,100,16,0,1,0,0,5,60,60,0,1",
         f"Style: ChapT,DM Serif Display,150,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,2,0,1,0,0,5,60,60,0,1",
         f"Style: Brand,Montserrat,92,&H00{AMBER},&H00{AMBER},&H00000000,&H96000000,1,0,0,0,100,100,10,0,1,4,3,5,60,60,0,1",
@@ -194,9 +195,11 @@ def main(story_path):
         ev("Chap", a + 0.15, b - 0.1, "{\\pos(540,850)\\fad(250,250)}" + esc(top), 2)
         ev("ChapT", a + 0.3, b - 0.1, "{\\pos(540,990)\\fad(300,250)\\fscx108\\fscy108\\t(0,900,\\fscx100\\fscy100)}" + esc(title), 2)
     for t in st.get("titles", []):
-        a = T(anchor(t["at"])) + t.get("off", 0.0)
+        a = t.get("off", 0.0) if t["at"] == 0 else T(anchor(t["at"])) + t.get("off", 0.0)
         b = a + t["d"]
-        if t["type"] == "big":
+        if t["type"] == "hook":  # frame-one on-screen text for shorts
+            ev("Hook", a, b, "{\\pos(540," + str(t.get("y", 560)) + ")\\fad(0,250)}" + esc(t["text"]), 2)
+        elif t["type"] == "big":
             ev("Big", a, b, "{\\pos(540,400)\\fad(200,200)\\fscx115\\fscy115\\t(0,600,\\fscx100\\fscy100)}" + esc(t["text"]), 2)
             if t.get("sub"):
                 ev("Sub", a + 0.3, b, "{\\pos(540,540)\\fad(250,200)}" + esc(t["sub"]), 2)
