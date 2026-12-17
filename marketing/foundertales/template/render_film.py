@@ -192,8 +192,9 @@ def main(story_path):
         nxt_card = min([c[0] for c in cards if c[0] > a2] + [endcard_t])
         ev("Cap", a2, min(b2, nxt_card), "{\\fad(80,60)}" + esc(txt))
     for i, s in enumerate(shots):
-        if s["kind"] == "real":
-            ev("Label", starts[i] + 0.1, ends[i], "{\\fad(150,100)}ORIGINAL PHOTO", 1)
+        if s["kind"] == "real" or (s["kind"] == "clip" and s.get("credit")):
+            lab = "ORIGINAL FOOTAGE" if s["kind"] == "clip" else "ORIGINAL PHOTO"
+            ev("Label", starts[i] + 0.1, ends[i], "{\\fad(150,100)}" + lab, 1)
             ev("Credit", starts[i] + 0.1, ends[i], "{\\fad(150,100)}" + esc(s["credit"]), 1)
     for a, b, (top, title) in cards:
         ev("Chap", a + 0.15, b - 0.1, "{\\pos(540,850)\\fad(250,250)}" + esc(top), 2)

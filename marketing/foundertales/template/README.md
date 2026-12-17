@@ -106,3 +106,12 @@ Same renderer, smaller recipe. A worked example is `stories/shorts/talabat.story
 - **Music:** Epidemic Sound via Higgsfield `search_sound_effects` + `download_sound_effect` (one download per video), `vol` about 0.28.
 - **Sandbox helpers:** `tighten.py` (cuts pauses over 0.4 s down to 0.3 s) and `words.py` (faster-whisper word timings) live in `~/ft/tpl/` in the Higgsfield sandbox. The renderer is fetched there from this repo's raw GitHub URL at a commit hash.
 - **Uploading the finished MP4:** the signed `upload_url` includes `if-none-match` in its signed headers, so the PUT **must** send `-H "If-None-Match: *"` as well as the content type, or it returns HTTP 400. Run the PUT with `background: true`; a 16 MB file takes about 40 s.
+
+## Real footage (from 18 Dec 2026)
+
+Every short uses real photos and video of the founder and the company (rule in `../playbook/content-calendar.md`).
+- **Interview clips:** `yt-dlp -f "bv*[height<=720][ext=mp4]+ba[ext=m4a]/b[height<=720]" --download-sections "*00:00-03:00" -o src.mp4 <url>` in the sandbox. Some channels (CNBC) hit YouTube's bot check; try another upload of the same interview.
+- **Cut to vertical, muted, ~5 s:** `ffmpeg -ss <t> -t 5.5 -i src.mp4 -an -vf "crop=405:720:<x>:0,scale=1080:1920,setsar=1,fps=30" clip.mp4`, with `<x>` centred on the face.
+- **In the story JSON:** `{"kind": "clip", "src": "real/clip.mp4", "credit": "… · Video: <source>"}`. A clip with a `credit` gets the "ORIGINAL FOOTAGE" label and the credit line, the same way real photos get "ORIGINAL PHOTO".
+- **`real` photos:** `fill: true` + `focus` (a crop geometry; with centre gravity, offsets move from the centre, e.g. `470x840-280+0`). Leave out `fill` for wide group photos that can't be cropped to 9:16.
+- When converting a downloaded image, don't name it `*.raw`: ImageMagick treats that as a camera RAW file.

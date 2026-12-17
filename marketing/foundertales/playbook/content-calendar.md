@@ -76,12 +76,25 @@ Every film's Metricool post invites the founder or brand as an Instagram **colla
 - **Trial reels:** if Instagram won't take a collaborator on a trial reel, the post fails in Metricool. Then schedule it again without `collaborators`, and add the collab from the app when sharing the reel to followers after 72 hours (Edit, then Invite collaborator).
 - **No automated DMs.** Instagram doesn't let a business send the first message through any tool, and DM bots risk a ban. The personal DM is sent by hand from the app (a template is in each film's `*-instagram.md`).
 
-## Rights rule for public films
+## Real photos and footage (Sahill's call, 18 Dec 2026)
 
-Public films may use only photos we have the rights to (`../template/README.md`). For each anchor, try these routes in order:
-1. **Ask the company**, two weeks ahead, for permission to use its photos and to tag it. That ask is also our first contact for the PR package.
-2. **Official press kit or newsroom photos** that are offered for editorial use. Check the terms and credit them on screen.
-3. **No real photos.** The film then uses AI scenes (no faces), title cards and archive-style text. It's weaker, so use it only if routes 1 and 2 fail.
+**Every short uses real photos and video of the actual founders and the company**, whatever is available online, whether or not we have permission. AI scenes only fill gaps (years before any photo exists, places, moods). They never stand in for a founder's face.
+
+Where to look, best first:
+1. **The company's newsroom or press kit,** and its own YouTube channel.
+2. **Government media offices** (Dubai Media Office, WAM, SPA) for listings, ceremonies and official visits.
+3. **TV and conference interviews on YouTube** (CNBC, Bloomberg, Al Arabiya, Step, Web Summit, GITEX, Atlantic Council). Download them with `yt-dlp` in the sandbox and cut 2–4 s of the founder talking or reacting. Keep it muted under our voice-over.
+4. **News articles' lead images** (Wamda, Magnitt, TechCrunch, The National, Arab News, Gulf Business, Forbes ME).
+5. **The founder's or the company's own Instagram and LinkedIn posts.**
+
+Rules that keep the account safer:
+- **Credit every real photo or clip on screen** ("Photo: Wamda", "Video: CNBC").
+- **Frame one should be a real face** (the founder) or a real, recognisable moment, full-bleed.
+- **Use short excerpts only:** a few seconds of any one clip, with our own voice-over, edit and commentary on top.
+- **If anyone asks us to remove something, replace it straight away.** Log it in the short's file.
+- **Never** alter a founder's face, put words in their mouth, or generate an AI likeness of a real person.
+
+**Risk Sahill accepted:** using material without permission can bring copyright claims or takedowns against the account. Repeated strikes can limit it. The credits and short excerpts reduce the risk but don't remove it.
 
 ## Calendar
 
@@ -91,7 +104,7 @@ Every slot is a 30–40 s short (≈12 credits), posted every second day. Everyt
 |---|---|---|---|---|
 | Tue 15 Dec | (film) | **SALT** | Amal Al Marri & Deem Al Bassam | **Posted** (trial reel) |
 | Fri 18 Dec 01:06 | S | **Talabat** | Abdulaziz Al Loughani (ran it 2007–10) | **Posted early** (trial reel, Sahill asked for it now) |
-| Sun 20 Dec | S | **Tabby** | Hosam Arab, with Daniil Barkalov | **Scheduled** (trial reel). AI scenes only, no cleared photos |
+| Sun 20 Dec | S | **Tabby** | Hosam Arab, with Daniil Barkalov | **Scheduled** (trial reel). v2 with real interview footage and photos |
 | Tue 22 Dec | S | **Tamara** | to verify | Saudi fintech |
 | Thu 24 Dec | S | **Sarwa** | to verify | A Dubai investing app |
 | Sat 26 Dec | S | **Bil Arabi** | Nadine Kanso | Arabic-design jewellery. A small brand, likely to say yes |

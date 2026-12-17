@@ -79,7 +79,7 @@ The story and the film style hold people. The cinematic, slow opening ("Two frie
 3. **Add one concrete number or odd detail,** ideally a small-to-huge contrast ($500 → an NFL team).
 4. **Name the brand viewers know inside that line,** not as the subject.
 5. **On-screen text is on frame one, at most 8 words,** in a boxed caption in the middle third. The voice starts by 0.3 s. No title card, no slow establishing shot first.
-6. **The first image is the strongest one:** a real face or a recognisable moment, full-bleed. Don't open on a skyline.
+6. **The first image is the strongest one:** the founder's real face (photo or interview clip) or a real, recognisable moment, full-bleed. Don't open on a skyline or an AI scene. Real material comes first in every short (see the real-photos rule in `content-calendar.md`).
 7. **Never open with** "It started in…", "From X to Y", "This [company]…", "Everyone knows…", or a question with no stakes.
 
 ## Hook check for the scheduled shorts
@@ -109,7 +109,7 @@ Change one or two things per short, so the metrics can show which change helped.
 |---|---|---|
 | SALT v3 (15 Dec) | ≈100 s documentary, chapter cards, slow cinematic open | Baseline |
 | Talabat v3 (18 Dec) | 39 s; boxed hook text on frame one; full-bleed real photo first; voice at 0.3 s; epic orchestral bed | SALT lost 53% in the first 3 s |
-| Tabby v1 (20 Dec) | 11 cuts (none longer than 5 s); faster tech-pulse music; big-number cards (400–500%, UNICORN, $6.5B); AI scenes only | Test pace and music; compare its skip rate and avg watch with Talabat's |
+| Tabby v2 (20 Dec) | Opens on a **real interview clip of the founder**; 11 cuts (none longer than 5 s); 3 real clips + 4 real photos; faster tech-pulse music; big-number cards (400–500%, UNICORN, $6.5B) | Test pace and music; compare its skip rate and avg watch with Talabat's |
 
 Ideas queued (try one at a time once Talabat and Tabby have 72 h data): a sound hit on the hook card; word-by-word captions with the key word highlighted; a 1 s motion clip as the very first shot; a pattern-interrupt cut at about 15 s; ending on the payoff number instead of the end card.
 
@@ -124,5 +124,5 @@ Add a row at 24 h and at 72 h. Verdict at 72 h: Keep / Fix / Drop (see the loop)
 | | | | | ≈86 h (Sat 19 Dec check-in) | | | | | | | |
 | 18 Dec 01:06 | Talabat v3 (trial) [link](https://www.instagram.com/reel/DhEGy3XM05b/) | 39.4 s | He sold Talabat. / Then it raised $2 billion. | 24 h | | | | | | | |
 | | | | | 72 h | | | | | | | |
-| 20 Dec 10:00 | Tabby v1 (trial) | 41.6 s | He left Namshi. / Then built a $6.5B company. | 24 h | | | | | | | |
+| 20 Dec 10:00 | Tabby v2 (trial) | 41.6 s | He left Namshi. / Then built a $6.5B company. | 24 h | | | | | | | |
 | | | | | 72 h | | | | | | | |

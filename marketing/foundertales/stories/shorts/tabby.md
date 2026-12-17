@@ -1,11 +1,12 @@
 # Tabby: 30–40 s short (research and script)
 
-Status: **SCHEDULED** for **Sun 20 Dec 2026, 10:00 Dubai** as a trial reel (Metricool post 473536447, autopublish). v1, 41.6 s. Made 18 Dec.
+Status: **SCHEDULED** for **Sun 20 Dec 2026, 10:00 Dubai** as a trial reel (Metricool post 473557875, autopublish). **v2**, 41.6 s. Made 18 Dec; v2 replaced v1 the same night (real footage).
 
-- **Video:** https://d2ol7oe51mr4n9.cloudfront.net/user_3NEvdEfOLIoKgY8FDswUQA0kDUN/73995ef3-7efc-43b3-bb4a-ebcd355d62d4.mp4 (Higgsfield media 73995ef3-7efc-43b3-bb4a-ebcd355d62d4). Edit file: `tabby.story.json`.
+- **Video (v2):** https://d2ol7oe51mr4n9.cloudfront.net/user_3NEvdEfOLIoKgY8FDswUQA0kDUN/2b593b60-e4f2-4e02-b472-280183726674.mp4 (Higgsfield media 2b593b60-e4f2-4e02-b472-280183726674). Edit file: `tabby.story.json`.
 - **Credits:** about 11.8 (5 stills, one 5 s clip, voice). Music: Epidemic Sound "Cinematic Bass Pulses, 130 Bpm, Tech Synth" loop, no credits.
 - **Frame-one hook:** `He left Namshi. / Then built a $6.5B company.` (person + brand + number; F2, F9). The voice keeps the scripted hook.
-- **No real photos:** Tabby's media kit wasn't cleared, so every shot is an AI scene, with no faces. The added still A5 shows the two co-founders from behind at a whiteboard.
+- **v2 (real footage, Sahill's rule of 18 Dec):** opens on Hosam Arab himself, from Property Finder's "Meet the Founders" interview (YouTube), with the hook text over it. Also used: the Wamda photo of both co-founders, and Tabby newsroom product shots for "Shop now", "Shopping moved online" and "$6.5B". AI scenes fill 2019, 2020 and the parcels beat. Every real shot is credited on screen; sources are listed in `tabby.story.json` → `real_sources`. The CNBC interview was blocked by YouTube's bot check.
+- **v1 (AI scenes only, replaced):** https://d2ol7oe51mr4n9.cloudfront.net/user_3NEvdEfOLIoKgY8FDswUQA0kDUN/73995ef3-7efc-43b3-bb4a-ebcd355d62d4.mp4
 - **Style changes vs Talabat:** 11 cuts instead of 9, no shot longer than 5 s; a faster tech-pulse music bed instead of the epic orchestral one; big-number cards for 400–500%, UNICORN and $6.5B.
 - **Tagging:** @tabbypay in the caption and tagged on the reel (trial reels drop collaborator invites).
 
