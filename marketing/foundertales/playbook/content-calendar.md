@@ -1,6 +1,6 @@
 # FounderTales content calendar: a trial reel every second day, from 18 Dec 2026
 
-**Sahill's call (18 Dec):** post a trial reel every second day at 10:00 Dubai. He pushes the good ones to the feed by hand. Shorts are made and scheduled without waiting for his approval. A daily check-in (about 11:47 Dubai) logs the metrics, keeps the next two slots filled and improves hooks and style. Goal: 5,000 followers.
+**Sahill's call (18 Dec):** post a trial reel every second day at 10:00 Dubai. He pushes the good ones to the feed by hand. Shorts are made and scheduled without waiting for his approval. A daily check-in (about 11:47 Dubai) logs the metrics, keeps the next two slots filled and improves hooks and style. Goal: 5,000 followers. **Every finished video is shown to Sahill (player and link) as soon as it's uploaded.**
 
 Each film is published twice, on the same day:
 - as a **reel on Instagram**, posted as a trial reel first;
