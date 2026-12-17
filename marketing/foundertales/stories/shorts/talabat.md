@@ -1,8 +1,12 @@
 # Talabat: 30–40 s short (research and script)
 
-Status: **MADE, waiting for Sahill's approval** (v2, 39.4 s, 17 Dec 2026). Not scheduled yet. Slot: **Mon 21 Dec, 10:00 Dubai**, trial reel.
+Status: **SCHEDULED** for **Mon 21 Dec 2026, 10:00 Dubai** as a trial reel (Metricool post 473508453, autopublish). v3, 39.4 s.
 
-- **Video:** https://d2ol7oe51mr4n9.cloudfront.net/user_3NEvdEfOLIoKgY8FDswUQA0kDUN/905ad34f-2284-4ab9-b403-8be80d93265f.mp4 (Higgsfield media 905ad34f-2284-4ab9-b403-8be80d93265f)
+- **v3 (17 Dec):** the frame-one text is now `He sold Talabat. / Then it raised $2 billion.`. The data in `../../playbook/hooks-and-metrics.md` shows hooks that open on a person in conflict hold far better than hooks that open on a company. Re-render only, 0 credits. The voice still opens "Talabat once made just ten thousand dollars a month."
+- **Scheduled video:** https://d2ol7oe51mr4n9.cloudfront.net/user_3NEvdEfOLIoKgY8FDswUQA0kDUN/e5fff513-e353-4533-84e4-5c1c4db89e66.mp4 (Higgsfield media e5fff513-e353-4533-84e4-5c1c4db89e66). Cover frame: 0.5 s.
+- **Tagging:** @talabatuae is mentioned in the caption and tagged on the reel. Metricool dropped the collaborator invite, as it did for SALT, because trial reels don't take collaborators. Send the invite by hand from the app after it posts if you want it.
+- v2 (previous hook, not used): https://d2ol7oe51mr4n9.cloudfront.net/user_3NEvdEfOLIoKgY8FDswUQA0kDUN/905ad34f-2284-4ab9-b403-8be80d93265f.mp4
+
 - **Credits:** 10.8 (4 stills, one 5 s clip, voice). Music: Epidemic Sound library ("Epic, Cinematic, Games, Hopeful, Heroic"), no credits.
 - **Edit file:** `talabat.story.json` (render with `template/render_film.py`).
 - **Real photo:** Dubai Media Office, "talabat-listing-on-dfm-2024-(1).jpg" from the 10 Dec 2024 release, credited on screen. Used twice (frame one and the $2B beat), full-bleed crops.
@@ -64,7 +68,7 @@ Status: **MADE, waiting for Sahill's approval** (v2, 39.4 s, 17 Dec 2026). Not s
 | 28–36 s | Payoff | In 2024, Talabat listed in Dubai, and raised two billion dollars. | F9 |
 | 36–40 s | Question | Would you have sold at four times your money? | |
 
-**On-screen text, frame one (7 words):** `Talabat once made just $10,000 a month.`
+**On-screen text, frame one (7 words):** `He sold Talabat. Then it raised $2 billion.` (v3; was `Talabat once made just $10,000 a month.`)
 **Name title (3–8 s):** `Abdulaziz Al Loughani · ran Talabat until 2010`. Not "founder".
 **Year cards:** 2004 · 2010 · 2015 · 2024.
 

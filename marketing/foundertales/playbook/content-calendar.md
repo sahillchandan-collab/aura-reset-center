@@ -14,6 +14,10 @@ FounderTales Instagram already has 60+ founder episodes. They're listed in `exis
 - **Before every new film,** check both lists. A founder who already has an episode gets a new film only as a clearly new angle, such as a sequel or an update. Sahill approves those.
 - **Post each film once.** Re-uploading the same reel splits its views.
 
+## Hooks
+
+Before any short is rendered, check its frame-one hook against `hooks-and-metrics.md`. A scheduled check-in (Tue, Thu, Sat) logs each reel's skip rate and average watch time, and updates the rules.
+
 ## Weekly rhythm (3 shorts a week, 30–40 s each)
 
 | Day | Format | Length | Credits | Behind the scenes |

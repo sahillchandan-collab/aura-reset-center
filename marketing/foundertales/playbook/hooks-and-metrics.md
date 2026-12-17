@@ -1,0 +1,114 @@
+# Hooks and metrics: learning from every reel
+
+Every short gets measured, and what we learn changes the next hook. This file holds the rules, the evidence behind them, and a log of each new short.
+
+## The loop
+
+1. **Post** a short as a trial reel at 10:00 Dubai (Mon, Wed, Fri).
+2. **24 h check** (next day, about 11:45 Dubai). Pull the reel's numbers from Metricool and log them below.
+3. **72 h check.** Pull the numbers again. This is the verdict for the reel.
+   - **Keep** if skip rate is under 40% and views are above the account median (≈1,400). Share it to the grid.
+   - **Fix** if skip rate is 40–50%. The story works, but the opening is soft. Rewrite the next hook.
+   - **Drop** if skip rate is 50% or more. The hook failed. Write down why, and don't use that hook type again.
+4. **Apply.** Before the next short is rendered, check its hook against the rules below. Hook text and the first image cost 0 credits to change (it's a re-render). Changing the first spoken line costs about 1.8 credits (new voice).
+
+A recurring check-in runs this loop: every Tue, Thu and Sat at about 11:47 Dubai (scheduled task "FounderTales reel metrics check"). Tue covers Mon's 24 h; Thu covers Mon's 72 h and Wed's 24 h; Sat covers Wed's 72 h and Fri's 24 h; the following Tue covers Fri's ≈96 h.
+
+### Metrics we pull (Metricool, brand 7944625)
+
+| Code | Metric | What it tells us |
+|---|---|---|
+| IGRE30 | **Skip rate** | % of viewers who swiped away in the first 3 s. **The hook score.** Target: under 40% |
+| IGRE28 | 3 s view rate | 100 − skip rate |
+| IGRE24 | Average watch time (s) | Does the story hold once people are in? Compare it with the video's length |
+| IGRE23 / IGRE11 | Views / reach | Distribution. Instagram gives reels more reach when fewer people skip them |
+| IGRE21 / IGRE12 | Shares / saves | Was it worth sending to someone? This drives follows |
+| IGRE10 / IGRE07 | Likes / comments | Comments answer the closing question |
+
+Metricool gives no second-by-second retention curve for these reels (IGRE27 comes back empty). Skip rate and average watch time are what we have.
+
+## What 89 past reels show (pulled 17 Dec 2026)
+
+All founder reels from 19 Oct to 15 Dec 2026. Full data: `getAnalyticsDataByMetrics`, brand 7944625.
+
+**1. Skip rate decides reach.** When few people skip, Instagram keeps showing the reel.
+
+| Skip rate | Reels | Median views | Median avg watch | Reels past 1,000 views |
+|---|---|---|---|---|
+| Under 35% | 19 | 1,591 | 20.7 s | **19 of 19** |
+| 35–50% | 39 | 1,449 | 14.9 s | 29 of 39 |
+| 50% or more | 31 | **309** | 8.6 s | 6 of 31 |
+
+The two outliers are both from 30–31 Oct. Kris Fade got 21.5k views with a 75% skip rate, and Stanford→Dubai got 4.1k with 65%. A wide test audience can push views up even when most people skip. They're exceptions.
+
+**2. The best hooks open on a person under pressure, with one odd, concrete detail.**
+
+| Hook (caption line) | Skip |
+|---|---|
+| Kylie Jenner "turned her biggest insecurity into" a $1.2B brand | 21–24% |
+| "Arrived with $500. Washed dishes for $1.20/hr. Now owns an NFL team." | 24–30% |
+| Ryan Reynolds "took a stake" instead of a paycheck | 27–33% |
+| Scale AI: "wanted to catch whoever kept stealing food from his MIT fridge" | 27–29% |
+| Telegram: "said no to the Russian government… Then France arrested him" | 28–30% |
+| Ben Sulayem: "family didn't want him racing, so he raced under another name" | 28% |
+
+**3. The worst hooks open on a company, a place or a building, with nothing at stake.**
+
+| Hook (caption line) | Skip |
+|---|---|
+| "It started in a tiny jewelry store in Kerala." | 73% |
+| "Binghatti could have been just another Dubai developer." | 66% |
+| "The son of a pearl trader… went on to build the world's tallest tower." | 62% |
+| "Everyone in Dubai has been to Ski Dubai…" | 60% |
+| "He already sold one company. Then he gambled on…" (SellAnyCar) | 60% |
+
+**4. A famous Gulf brand alone doesn't hold people.** Gulf brands people use every day had a median skip rate of 50%; globally famous names had 38%. The brand has to sit inside a human conflict.
+
+**5. SALT (15 Dec, the first doc-style short):**
+- skip rate 52.9%;
+- **average watch 26.6 s**, the best of all 89 reels.
+
+The story and the film style hold people. The cinematic, slow opening ("Two friends from the Gulf were tired of burning burgers…") loses half of them before second three.
+
+**Caveat:** most October reels were globally famous names, and most November reels were Gulf names. So "October vs November" (38% vs 50% median skip) mixes the hook with the subject and the visual style. The rules below come from comparing hooks inside the same month too, but each new short is the real test.
+
+## Hook rules (use for every short)
+
+1. **Start with a person, not a company.** He / She / They / a name. "He sold Talabat" beats "Talabat once made".
+2. **Put a conflict in it:** debt, rejection, a family saying no, an arrest, being laughed at, starting over.
+3. **Add one concrete number or odd detail,** ideally a small-to-huge contrast ($500 → an NFL team).
+4. **Name the brand viewers know inside that line,** not as the subject.
+5. **On-screen text is on frame one, at most 8 words,** in a boxed caption in the middle third. The voice starts by 0.3 s. No title card, no slow establishing shot first.
+6. **The first image is the strongest one:** a real face or a recognisable moment, full-bleed. Don't open on a skyline.
+7. **Never open with** "It started in…", "From X to Y", "This [company]…", "Everyone knows…", or a question with no stakes.
+
+## Hook check for the scheduled shorts
+
+Checked 17 Dec against the rules. "Rewrite" = change the on-screen text (free) and, where noted, the first voice line. Every rewrite must still trace to the facts table in that short's file. Check this when making the short.
+
+| Date | Short | Planned frame-one text | Verdict | Proposed |
+|---|---|---|---|---|
+| Mon 21 Dec | Talabat | Talabat once made just $10,000 a month. | **Rewritten (v3)** | He sold Talabat. / Then it raised $2 billion. (F5, F9) |
+| Wed 23 Dec | Tabby | He left his own startup. Then built a $6.5B one. | Good: person + contrast | Add the brand: He left his own startup. / Then he built Tabby. (F2, F9) |
+| Fri 25 Dec | Tamara | Saudi Arabia's first homegrown fintech unicorn started part-time. | Rewrite: company as subject | They built it part-time. / Now Tamara is a unicorn. (F4, F6) |
+| Mon 28 Dec | Sarwa | They said retail investing would never work here. | Good: people + doubt | Keep |
+| Wed 30 Dec | Bil Arabi | They hid their identity. She wore it in gold. | Good: person + conflict | Keep |
+| Fri 1 Jan | Swvl | From Cairo's traffic to the Nasdaq opening bell | Rewrite: "From X to Y" | Lead with the founder and the traffic problem (F3), then Nasdaq (F8) |
+| Mon 4 Jan | Foodics | One iPad menu job led to a $170M raise. | OK; make it about people | They took a small iPad-menu job. / It led to a $170M raise. (F4, F8) |
+| Wed 6 Jan | Kayali | She spent her first paycheck on perfume. At 14. | Good: person + odd detail | Keep |
+| Fri 8 Jan | Namshi | Noon paid $335M for a startup its own leaders co-founded. | OK: intrigue | Keep, or lead with the co-founder (N12) |
+| Mon 11 Jan | Jahez | This Riyadh delivery app listed at $2.4 billion | Rewrite: company as subject | Lead with a founder or a setback from the facts table, then the $2.4B listing (J8) |
+| Wed 13 Jan | Chalhoub | Turmoil forced this family business to move three times | Rewrite: company as subject | The family had to start over three times. (C3–C5) |
+| Fri 15 Jan | Yalla | This Dubai app turned the Arab majlis into voice chat | Rewrite: no person, no stakes | Lead with the founder and what was at stake (Y-facts) |
+
+## Per-reel log
+
+Add a row at 24 h and at 72 h. Verdict at 72 h: Keep / Fix / Drop (see the loop).
+
+| Posted (Dubai) | Reel | Length | Frame-one hook | Check | Views | Reach | Avg watch | Skip | Shares | Saves | Verdict / lesson |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 15 Dec 21:13 | SALT v3 (trial) [link](https://www.instagram.com/reel/Dg-inPGg-7C/) | ≈100 s | Slow cinematic open, no frame-one text | 24 h | 432 | 343 | 21.6 s | 53% | – | – | – |
+| | | | | 41 h (17 Dec) | 1,376 | 1,177 | 26.6 s | 52.9% | 17 | 6 | Story holds (best avg watch ever), hook fails. Lesson: frame-one text, a person in conflict, the voice by 0.3 s |
+| | | | | ≈86 h (Sat 19 Dec check-in) | | | | | | | |
+| 21 Dec 10:00 | Talabat (trial) | 39.4 s | He sold Talabat. / Then it raised $2 billion. | 24 h | | | | | | | |
+| | | | | 72 h | | | | | | | |
