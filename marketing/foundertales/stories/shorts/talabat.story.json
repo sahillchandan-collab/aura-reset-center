@@ -1,0 +1,135 @@
+{
+ "voice": "audio/voice.wav",
+ "words": "words_t.json",
+ "lead": 0.3,
+ "hold": 2.4,
+ "end_after": 0.3,
+ "out": "talabat_short_v2.mp4",
+ "fontsdir": "/home/user/ft/fonts2",
+ "max_words": 5,
+ "script": "Talabat once made just $10,000 a month. Abdulaziz Al Loughani bet on it anyway. Nobody believed in him. Talabat launched in Kuwait in 2004. He found only about one in a hundred users ever ordered, and he was deep in debt. In 2010, he sold it to a restaurant owner on the platform for four times his money. Five years later, Rocket Internet bought Talabat for about $170 million. In 2024, Talabat listed in Dubai and raised $2 billion. Would you have sold at four times your money?",
+ "shots": [
+  {
+   "at": 0,
+   "kind": "real",
+   "fill": true,
+   "src": "real/dmo1.jpg",
+   "focus": "878x1562+0+0",
+   "credit": "Talabat's listing on the Dubai Financial Market, 10 Dec 2024 · Photo: Dubai Media Office"
+  },
+  {
+   "at": "Abdulaziz",
+   "kind": "ai",
+   "src": "img/a1.png"
+  },
+  {
+   "at": "Talabat launched",
+   "kind": "ai",
+   "src": "img/a3.png"
+  },
+  {
+   "at": "He found only",
+   "kind": "ai",
+   "src": "img/a1.png",
+   "crop": "600x1000+0+0",
+   "gravity": "southwest"
+  },
+  {
+   "at": "In 2010,",
+   "kind": "ai",
+   "src": "img/a2.png"
+  },
+  {
+   "at": "Five years later,",
+   "kind": "clip",
+   "src": "img/c1.mp4"
+  },
+  {
+   "at": "for about $170 million.",
+   "kind": "ai",
+   "src": "img/a4.png"
+  },
+  {
+   "at": "In 2024,",
+   "kind": "real",
+   "fill": true,
+   "src": "real/dmo1.jpg",
+   "focus": "1000x1562+560+0",
+   "credit": "Talabat's listing ceremony, DFM, 2024 · Photo: Dubai Media Office"
+  },
+  {
+   "at": "Would you have sold",
+   "kind": "ai",
+   "src": "img/a2.png",
+   "crop": "560x900+0+40",
+   "gravity": "center"
+  }
+ ],
+ "titles": [
+  {
+   "type": "hook",
+   "at": 0,
+   "off": 0,
+   "d": 3.0,
+   "y": 760,
+   "text": "Talabat once made just\n$10,000 a month."
+  },
+  {
+   "type": "names",
+   "at": "Abdulaziz",
+   "off": 0.1,
+   "d": 3.6,
+   "text": "ABDULAZIZ AL LOUGHANI",
+   "sub": "ran Talabat until 2010",
+   "sub_y": 420
+  },
+  {
+   "type": "year",
+   "at": "launched in Kuwait",
+   "off": 0.2,
+   "d": 2.2,
+   "text": "2004"
+  },
+  {
+   "type": "year",
+   "at": "In 2010,",
+   "off": 0.0,
+   "d": 2.2,
+   "text": "2010"
+  },
+  {
+   "type": "year",
+   "at": "Five years later,",
+   "off": 0.3,
+   "d": 2.2,
+   "text": "2015"
+  },
+  {
+   "type": "year",
+   "at": "In 2024,",
+   "off": 0.0,
+   "d": 2.0,
+   "text": "2024"
+  },
+  {
+   "type": "big",
+   "at": "raised $2 billion.",
+   "off": 0.2,
+   "d": 2.6,
+   "text": "$2B",
+   "sub": "raised at the Dubai listing",
+   "sub_y": 530
+  }
+ ],
+ "music": {
+  "src": "audio/music.mp3",
+  "vol": 0.28,
+  "duck_threshold": 0.03,
+  "duck_ratio": 6
+ },
+ "end_bg": "img/a4.png",
+ "end_top": "Whose story should we tell next?",
+ "end_line": "Tell us in the comments",
+ "small_print": "Real photos credited on screen. AI scenes are illustrations.",
+ "crf": 21
+}

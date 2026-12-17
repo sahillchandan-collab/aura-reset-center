@@ -1,6 +1,12 @@
 # Talabat: 30–40 s short (research and script)
 
-Status: researched 16 Dec 2026 for the **Mon 21 Dec** slot. Not made, no credits spent.
+Status: **MADE, waiting for Sahill's approval** (v2, 39.4 s, 17 Dec 2026). Not scheduled yet. Slot: **Mon 21 Dec, 10:00 Dubai**, trial reel.
+
+- **Video:** https://d2ol7oe51mr4n9.cloudfront.net/user_3NEvdEfOLIoKgY8FDswUQA0kDUN/905ad34f-2284-4ab9-b403-8be80d93265f.mp4 (Higgsfield media 905ad34f-2284-4ab9-b403-8be80d93265f)
+- **Credits:** 10.8 (4 stills, one 5 s clip, voice). Music: Epidemic Sound library ("Epic, Cinematic, Games, Hopeful, Heroic"), no credits.
+- **Edit file:** `talabat.story.json` (render with `template/render_film.py`).
+- **Real photo:** Dubai Media Office, "talabat-listing-on-dfm-2024-(1).jpg" from the 10 Dec 2024 release, credited on screen. Used twice (frame one and the $2B beat), full-bleed crops.
+- **Changes from the plan:** no Al Loughani portrait (no permission), so the name card sits over the AI desk scene; the city still (A3) covers "launched in Kuwait"; the close reuses the 2010 handshake scene under the question.
 
 **How this was checked:** web fetch and direct site access were blocked in this session, so every fact below was confirmed through web-search results that quote the cited pages. Someone should open each URL once before the film is made. This matters most for the rows marked *single source*.
 

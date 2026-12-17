@@ -94,3 +94,15 @@ Actual: SALT v2 cost **44.35** credits (15 stills, 5 clips, voice; no retakes).
 - Feature reels need the signed release (likeness, voice, story approval) before generation.
 - Paid placements in other publications are labelled as sponsored. FounderTales never promises
   editorial coverage it does not control.
+
+## 30–40 s shorts (Dec 2026)
+
+Same renderer, smaller recipe. A worked example is `stories/shorts/talabat.story.json`.
+
+- **Frame-one hook:** a title with `"type": "hook", "at": 0` (optional `y`, default 560; `hook_size` at the top level, default 84). It is white Montserrat on a translucent black box, so it reads over any photo.
+- **Full-bleed real photos:** add `"fill": true` to a `real` shot. `focus` then picks the crop (ImageMagick geometry from the centre, e.g. `878x1562+0+0` for a 9:16 slice of a landscape photo). The ORIGINAL PHOTO label and credit still show.
+- **Big titles:** `sub_y` moves the subtitle (default 540).
+- **No chapter cards** in shorts. `hold` about 2.4 s, `end_after` 0.3. The end card reads "Whose story should we tell next?" / "Tell us in the comments", and the small print says "Real photos credited on screen. AI scenes are illustrations." Never "spec" on public posts.
+- **Music:** Epidemic Sound via Higgsfield `search_sound_effects` + `download_sound_effect` (one download per video), `vol` about 0.28.
+- **Sandbox helpers:** `tighten.py` (cuts pauses over 0.4 s down to 0.3 s) and `words.py` (faster-whisper word timings) live in `~/ft/tpl/` in the Higgsfield sandbox. The renderer is fetched there from this repo's raw GitHub URL at a commit hash.
+- **Uploading the finished MP4:** the signed `upload_url` includes `if-none-match` in its signed headers, so the PUT **must** send `-H "If-None-Match: *"` as well as the content type, or it returns HTTP 400. Run the PUT with `background: true`; a 16 MB file takes about 40 s.
