@@ -173,7 +173,7 @@ def main(story_path):
         f"Style: Label,Montserrat,38,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,100,3,0,1,2,1,7,60,60,110,1",
         f"Style: Credit,Montserrat,28,&H00DDDDDD,&H00DDDDDD,&H00000000,&H96000000,0,0,0,0,100,100,1,0,1,2,1,7,60,60,160,1",
         f"Style: Year,DM Serif Display,96,&H00{GOLD},&H00{GOLD},&H00000000,&H96000000,0,0,0,0,100,100,6,0,1,4,3,8,60,60,190,1",
-        f"Style: Hook,Montserrat,{st.get('hook_size', 84)},&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,100,1,0,1,6,4,5,70,70,0,1",
+        f"Style: Hook,Montserrat,{st.get('hook_size', 84)},&H00FFFFFF,&H00FFFFFF,&H50000000,&H50000000,1,0,0,0,100,100,1,0,3,22,0,5,70,70,0,1",
         f"Style: Chap,Montserrat,36,&H00{GOLD},&H00{GOLD},&H00000000,&H00000000,1,0,0,0,100,100,16,0,1,0,0,5,60,60,0,1",
         f"Style: ChapT,DM Serif Display,150,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,2,0,1,0,0,5,60,60,0,1",
         f"Style: Brand,Montserrat,92,&H00{AMBER},&H00{AMBER},&H00000000,&H96000000,1,0,0,0,100,100,10,0,1,4,3,5,60,60,0,1",
