@@ -1,0 +1,181 @@
+{
+ "voice": "audio/voice2.wav",
+ "words": "words_t.json",
+ "lead": 0.3,
+ "hold": 2.4,
+ "end_after": 0.3,
+ "out": "namshi_short_v2.mp4",
+ "fontsdir": "/home/user/ft/fonts2",
+ "max_words": 5,
+ "script": "He co-founded Namshi. Years later, the company he ran bought it for $335 million. Faraz Khalid built Namshi with Hisham Zarka and Hosam Arab. Their bet, in-season fashion, in stock, Zappos style, for the Gulf. The catch, shoppers didn't trust paying online. Most paid cash at the door. They built anyway. Emaar Malls bought Namshi, and the founders went on to build again. Hosam Arab co-founded Tabby. Faraz Khalid became Noon's CEO. In 2023, Noon bought Namshi. Full circle. Who would you build with again?",
+ "music": {
+  "src": "audio/music.mp3",
+  "vol": 0.24,
+  "duck_threshold": 0.03,
+  "duck_ratio": 6
+ },
+ "end_bg": "real/r6.jpg",
+ "end_top": "Whose story should we tell next?",
+ "end_line": "Tell us in the comments",
+ "small_print": "Real photos and footage credited on screen. AI scenes are illustrations.",
+ "crf": 21,
+ "shots": [
+  {
+   "at": 0,
+   "kind": "clip",
+   "src": "real/faraz_a.mp4",
+   "credit": "Faraz Khalid, co-founder, Namshi · Video: Homegrown DXB, Dubai One"
+  },
+  {
+   "at": "Years later",
+   "kind": "real",
+   "src": "real/r5.jpg",
+   "credit": "Faraz Khalid, CEO, Noon · Photo: Entrepreneur Middle East",
+   "fill": true
+  },
+  {
+   "at": "Faraz Khalid built",
+   "kind": "clip",
+   "src": "real/faraz_b.mp4",
+   "credit": "Faraz Khalid · Video: noon / YouTube"
+  },
+  {
+   "at": "Hisham Zarka",
+   "kind": "real",
+   "src": "real/r1.jpg",
+   "credit": "Hisham Zarka and Hosam Arab · Photo: Namshi via The National"
+  },
+  {
+   "at": "Their bet",
+   "kind": "ai",
+   "src": "img/a1.png"
+  },
+  {
+   "at": "The catch",
+   "kind": "ai",
+   "src": "img/a2.png"
+  },
+  {
+   "at": "Most paid cash",
+   "kind": "real",
+   "src": "real/r6.jpg",
+   "credit": "Namshi's team, 2013 · Photo: Wamda"
+  },
+  {
+   "at": "They built anyway",
+   "kind": "real",
+   "src": "real/r3.jpg",
+   "credit": "Hisham Zarka and Hosam Arab · Photo: Namshi via The National",
+   "fill": true
+  },
+  {
+   "at": "Emaar Malls bought",
+   "kind": "ai",
+   "src": "img/a3.png"
+  },
+  {
+   "at": "Hosam Arab co-founded",
+   "kind": "ai",
+   "src": "img/a4.png"
+  },
+  {
+   "at": "Faraz Khalid became",
+   "kind": "clip",
+   "src": "real/faraz_c.mp4",
+   "credit": "Faraz Khalid · Video: noon / YouTube"
+  },
+  {
+   "at": "In 2023",
+   "kind": "real",
+   "src": "real/r4.jpg",
+   "credit": "The Namshi app · Image: Wamda",
+   "fill": true
+  },
+  {
+   "at": "Who would you",
+   "kind": "real",
+   "src": "real/r1.jpg",
+   "credit": "Hisham Zarka and Hosam Arab · Photo: Namshi via The National",
+   "fill": true
+  }
+ ],
+ "titles": [
+  {
+   "type": "hook",
+   "at": 0,
+   "off": 0,
+   "d": 3.0,
+   "y": 760,
+   "text": "He co-founded Namshi.\nThen Noon paid $335M."
+  },
+  {
+   "type": "big",
+   "at": "$335 million",
+   "off": 0.1,
+   "d": 2.6,
+   "text": "$335M",
+   "sub": "Noon buys Namshi, 2023",
+   "sub_y": 530
+  },
+  {
+   "type": "names",
+   "at": "Faraz Khalid built",
+   "off": 0.1,
+   "d": 2.6,
+   "text": "FARAZ KHALID",
+   "sub": "co-founder, Namshi",
+   "sub_y": 420
+  },
+  {
+   "type": "names",
+   "at": "Hisham Zarka",
+   "off": 0.1,
+   "d": 2.8,
+   "text": "HISHAM ZARKA\n& HOSAM ARAB",
+   "sub": "co-founders, Namshi",
+   "sub_y": 420
+  },
+  {
+   "type": "names",
+   "at": "Emaar Malls bought",
+   "off": 0.1,
+   "d": 2.6,
+   "text": "EMAAR MALLS",
+   "sub": "bought Namshi, 2017–2019",
+   "sub_y": 420
+  },
+  {
+   "type": "names",
+   "at": "Hosam Arab co-founded",
+   "off": 0.1,
+   "d": 2.6,
+   "text": "TABBY",
+   "sub": "co-founded by Hosam Arab",
+   "sub_y": 420
+  },
+  {
+   "type": "names",
+   "at": "Faraz Khalid became",
+   "off": 0.1,
+   "d": 2.6,
+   "text": "NOON'S CEO",
+   "sub": "Faraz Khalid, from 2017",
+   "sub_y": 420
+  },
+  {
+   "type": "year",
+   "at": "In 2023",
+   "off": 0,
+   "d": 1.6,
+   "text": "2023"
+  }
+ ],
+ "real_sources": [
+  "Video: https://www.youtube.com/watch?v=vvnZ9QRazRI (Dubai One, 'Homegrown DXB | Hosam Arab, Faraz Khalid, and Hisham Zarka: Namshi')",
+  "Video: https://www.youtube.com/watch?v=_FGNkkYDrAc (noon channel, 'Misfits of Scale: Interview with Faraz Khalid'; burned-in subtitles cropped out)",
+  "Photo: https://www.thenationalnews.com/business/emaar-malls-takes-51-per-cent-stake-in-online-fashion-retailer-namshi-1.60869 (Hisham Zarka and Hosam Arab, Namshi-supplied)",
+  "Photo: https://mena.entrepreneur.com/leadership/the-100-faraz-khalid-ceo-noon/484919 (Faraz Khalid)",
+  "Image: https://www.wamda.com/2022/08/emaar-sell-namshi-noon (Namshi app)",
+  "Photo: https://www.wamda.com/2013/08/rocket-internet-namshi-same-day-delivery (Namshi team, 2013)"
+ ]
+}

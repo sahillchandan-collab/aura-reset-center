@@ -1,0 +1,162 @@
+{
+ "voice": "audio/voice2.wav",
+ "words": "words_t.json",
+ "lead": 0.3,
+ "hold": 2.4,
+ "end_after": 0.3,
+ "out": "kayali_short_v2.mp4",
+ "fontsdir": "/home/user/ft/fonts2",
+ "max_words": 5,
+ "script": "She spent her first paycheck on perfume at 14. Mona Kattan dreamed of her own perfume brand. But first, Huda Beauty, the company she built with her sisters, took off. Her dream waited for years. In 2018, she finally launched KAYALI, Arabic for my imagination, built on a Middle Eastern ritual, layering scents. In 2025, she and General Atlantic bought KAYALI, and she left Huda Beauty to run it. In October, KAYALI opened in more than 300 Sephora stores in China. Her words, every delay has a blessing. What dream are you still waiting on?",
+ "music": {
+  "src": "audio/music.mp3",
+  "vol": 0.22,
+  "duck_threshold": 0.03,
+  "duck_ratio": 6
+ },
+ "end_bg": "real/r3.jpg",
+ "end_top": "Whose story should we tell next?",
+ "end_line": "Tell us in the comments",
+ "small_print": "Real photos and footage credited on screen. AI scenes are illustrations.",
+ "crf": 21,
+ "shots": [
+  {
+   "at": 0,
+   "kind": "clip",
+   "src": "real/mona_c.mp4",
+   "credit": "Mona Kattan, founder & CEO, KAYALI · Video: Mona Kattan / YouTube"
+  },
+  {
+   "at": "Mona Kattan dreamed",
+   "kind": "clip",
+   "src": "real/mona_a.mp4",
+   "credit": "Mona Kattan · Video: Sephora / YouTube"
+  },
+  {
+   "at": "But first",
+   "kind": "ai",
+   "src": "img/a1.png"
+  },
+  {
+   "at": "Her dream waited",
+   "kind": "ai",
+   "src": "img/a3.png"
+  },
+  {
+   "at": "In 2018",
+   "kind": "real",
+   "src": "real/r5.jpg",
+   "credit": "KAYALI fragrance · Photo: KAYALI",
+   "fill": true
+  },
+  {
+   "at": "Arabic for",
+   "kind": "real",
+   "src": "real/r3.jpg",
+   "credit": "KAYALI fragrance · Photo: KAYALI",
+   "fill": true
+  },
+  {
+   "at": "layering scents",
+   "kind": "ai",
+   "src": "img/a2.png"
+  },
+  {
+   "at": "In 2025",
+   "kind": "real",
+   "src": "real/r4.jpg",
+   "credit": "KAYALI fragrance · Photo: KAYALI",
+   "fill": true
+  },
+  {
+   "at": "and she left",
+   "kind": "clip",
+   "src": "real/mona_b.mp4",
+   "credit": "Mona Kattan · Video: Sephora / YouTube"
+  },
+  {
+   "at": "In October",
+   "kind": "ai",
+   "src": "img/a4.png"
+  },
+  {
+   "at": "Her words",
+   "kind": "clip",
+   "src": "real/mona_d.mp4",
+   "credit": "Mona Kattan · Video: Mona Kattan / YouTube"
+  },
+  {
+   "at": "What dream",
+   "kind": "real",
+   "src": "real/r5.jpg",
+   "credit": "KAYALI fragrance · Photo: KAYALI",
+   "fill": true,
+   "focus": "600x1067+200+0"
+  }
+ ],
+ "titles": [
+  {
+   "type": "hook",
+   "at": 0,
+   "off": 0,
+   "d": 3.0,
+   "y": 760,
+   "text": "She spent her first paycheck\non perfume. At 14."
+  },
+  {
+   "type": "names",
+   "at": "Mona Kattan dreamed",
+   "off": 0.1,
+   "d": 2.6,
+   "text": "MONA KATTAN",
+   "sub": "founder & CEO, KAYALI",
+   "sub_y": 420
+  },
+  {
+   "type": "year",
+   "at": "In 2018",
+   "off": 0,
+   "d": 1.6,
+   "text": "2018"
+  },
+  {
+   "type": "names",
+   "at": "Arabic for",
+   "off": 0.1,
+   "d": 2.6,
+   "text": "KAYALI",
+   "sub": "Arabic for \"my imagination\"",
+   "sub_y": 420
+  },
+  {
+   "type": "year",
+   "at": "In 2025",
+   "off": 0,
+   "d": 1.6,
+   "text": "2025"
+  },
+  {
+   "type": "big",
+   "at": "more than 300",
+   "off": 0.1,
+   "d": 2.6,
+   "text": "300+",
+   "sub": "Sephora stores in China",
+   "sub_y": 530
+  },
+  {
+   "type": "names",
+   "at": "Her words",
+   "off": 0.1,
+   "d": 3.0,
+   "text": "MONA KATTAN",
+   "sub": "\"Every delay\nhas a blessing.\"",
+   "sub_y": 420
+  }
+ ],
+ "real_sources": [
+  "Video: https://www.youtube.com/watch?v=PIOlG59dIXE (Mona Kattan channel, 'Kayali Fragrances, How It All Started', 2020)",
+  "Video: https://www.youtube.com/watch?v=M3ZfaXabB5Q (Sephora channel, 'Behind the Scenes with Mona Kattan Ft. KAYALI', 2022)",
+  "Photos: KAYALI product images (brand imagery; source page not recorded, re-check before T-3)"
+ ]
+}

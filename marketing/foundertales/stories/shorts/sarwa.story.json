@@ -1,0 +1,174 @@
+{
+ "voice": "audio/voice2.wav",
+ "words": "words_t.json",
+ "lead": 0.3,
+ "hold": 2.4,
+ "end_after": 0.3,
+ "out": "sarwa_short_v2.mp4",
+ "fontsdir": "/home/user/ft/fonts2",
+ "max_words": 5,
+ "script": "They said everyday investing would never work in the Middle East. Mark Chahwan, Jad Sayegh, and Nadine Mezher built Sarwa anyway. In 2016, Mark was a consultant in Canada, watching robo-advisers cut investing fees for ordinary people. Here, nothing like it existed yet. So, they built it. Sarwa became the first firm with the Dubai regulator's test licence and the first to graduate from its sandbox. In 2026, Sarwa passed $1 billion in client assets. Mark's words, it proves otherwise. Who's doubting your idea right now?",
+ "music": {
+  "src": "audio/music.mp3",
+  "vol": 0.24,
+  "duck_threshold": 0.03,
+  "duck_ratio": 6
+ },
+ "end_bg": "real/r1.jpg",
+ "end_top": "Whose story should we tell next?",
+ "end_line": "Tell us in the comments",
+ "small_print": "Real photos and footage credited on screen. AI scenes are illustrations.",
+ "crf": 21,
+ "shots": [
+  {
+   "at": 0,
+   "kind": "clip",
+   "src": "real/mark_a.mp4",
+   "credit": "Mark Chahwan, FinX Awards 2018 · Video: Fintech Galaxy"
+  },
+  {
+   "at": "Mark Chahwan",
+   "kind": "real",
+   "src": "real/r1.jpg",
+   "credit": "Jad Sayegh, Nadine Mezher and Mark Chahwan · Photo: Entrepreneur Middle East"
+  },
+  {
+   "at": "In 2016",
+   "kind": "real",
+   "src": "real/r1.jpg",
+   "credit": "Mark Chahwan · Photo: Entrepreneur Middle East",
+   "fill": true,
+   "focus": "600x1068+500+0"
+  },
+  {
+   "at": "watching",
+   "kind": "ai",
+   "src": "img/a1.png"
+  },
+  {
+   "at": "Here, nothing",
+   "kind": "ai",
+   "src": "img/a2.png"
+  },
+  {
+   "at": "So they built it",
+   "kind": "clip",
+   "src": "real/mark_b.mp4",
+   "credit": "Mark Chahwan, FinX Awards 2018 · Video: Fintech Galaxy"
+  },
+  {
+   "at": "Sarwa became the first",
+   "kind": "real",
+   "src": "real/r4.jpg",
+   "credit": "DIFC Innovation Hub, Dubai · Photo: Dubai Media Office",
+   "fill": true,
+   "focus": "600x1064+0+0"
+  },
+  {
+   "at": "the first to graduate",
+   "kind": "real",
+   "src": "real/r3.jpg",
+   "credit": "Sarwa's co-founders · Photo: Wamda"
+  },
+  {
+   "at": "In 2026",
+   "kind": "clip",
+   "src": "real/mark_c.mp4",
+   "credit": "Mark Chahwan on CNBC, 2026 · Video: CNBC"
+  },
+  {
+   "at": "Sarwa passed",
+   "kind": "real",
+   "src": "real/r6.jpg",
+   "credit": "The Sarwa team · Image: Atlantic Council"
+  },
+  {
+   "at": "Mark's words",
+   "kind": "real",
+   "src": "real/r2.jpg",
+   "credit": "Sarwa's co-founders, 2021 · Photo: Wamda"
+  },
+  {
+   "at": "Who's doubting",
+   "kind": "ai",
+   "src": "img/a4.png"
+  }
+ ],
+ "titles": [
+  {
+   "type": "hook",
+   "at": 0,
+   "off": 0,
+   "d": 3.0,
+   "y": 1150,
+   "text": "They said it'd never work.\nSarwa hit $1 billion."
+  },
+  {
+   "type": "names",
+   "at": "Mark Chahwan",
+   "off": 0.1,
+   "d": 4.0,
+   "text": "THE CO-FOUNDERS",
+   "sub": "Mark Chahwan, Jad Sayegh\nand Nadine Mezher",
+   "sub_y": 420
+  },
+  {
+   "type": "year",
+   "at": "In 2016",
+   "off": 0,
+   "d": 1.6,
+   "text": "2016"
+  },
+  {
+   "type": "big",
+   "at": "the first firm",
+   "off": 0.1,
+   "d": 2.6,
+   "text": "1ST",
+   "sub": "firm with the DFSA's\ntest licence",
+   "sub_y": 530
+  },
+  {
+   "type": "names",
+   "at": "first to graduate",
+   "off": 0.1,
+   "d": 2.6,
+   "text": "1ST TO GRADUATE",
+   "sub": "from the DFSA sandbox, 2018",
+   "sub_y": 420
+  },
+  {
+   "type": "year",
+   "at": "In 2026",
+   "off": 0,
+   "d": 1.6,
+   "text": "2026"
+  },
+  {
+   "type": "big",
+   "at": "Sarwa passed",
+   "off": 0.1,
+   "d": 2.6,
+   "text": "$1B",
+   "sub": "in client assets",
+   "sub_y": 530
+  },
+  {
+   "type": "names",
+   "at": "Mark's words",
+   "off": 0.1,
+   "d": 2.6,
+   "text": "\"IT PROVES OTHERWISE\"",
+   "sub": "Mark Chahwan, 2026",
+   "sub_y": 420
+  }
+ ],
+ "real_sources": [
+  "Video: Fintech Galaxy, FinX Awards 2018 (Mark Chahwan interview)",
+  "Video: CNBC, 2026 (Mark Chahwan)",
+  "Photo: Entrepreneur Middle East (co-founders)",
+  "Photo: Wamda (co-founders, 2021 Series B coverage)",
+  "Photo: Dubai Media Office (DIFC Innovation Hub)",
+  "Image: Atlantic Council (Sarwa team)"
+ ]
+}
