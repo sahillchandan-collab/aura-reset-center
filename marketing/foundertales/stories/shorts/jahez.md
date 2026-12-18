@@ -1,6 +1,6 @@
 # Jahez: 30–40 s short (research and script)
 
-Status: researched and scripted on 16 Dec 2026. Slot: **Mon 11 Jan 2027**. Nothing made, no credits spent.
+Status: **SCHEDULED** as an Instagram trial reel for **Tue 5 Jan 2027, 10:00 Dubai** (Metricool post 473964139). Video: https://d2ol7oe51mr4n9.cloudfront.net/user_3NEvdEfOLIoKgY8FDswUQA0kDUN/8aa38012-d7e7-4d72-b180-741d8da48947.mp4 (media id 8aa38012-d7e7-4d72-b180-741d8da48947), 42.0 s, v2 inspiring rewrite. Frame-one hook: "His app, Jahez, went public / worth $2.4 billion.". Real photos and footage are credited on screen; sources are listed under `real_sources` in `jahez.story.json`. Earlier slot dates and scripts further down this file are superseded by the story file.
 - **No duplicate.** Jahez isn't in `../../playbook/existing-episodes.md` or `founders.json`. Talabat (Mon 21 Dec) and Careem/Kitopi are other delivery stories, so this film must lead with the Saudi stock market angle, not "a delivery app".
 - **How this was researched:** web search only. Direct page fetches were blocked in this session (wamda.com and arab.news would not resolve), so each fact below comes from the search result's text of the linked page. **Before T-2, someone opens each URL once and ticks it.**
 

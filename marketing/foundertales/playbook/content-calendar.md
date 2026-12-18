@@ -105,16 +105,16 @@ Every slot is a 30–40 s short (≈12 credits), posted every second day. Everyt
 | Tue 15 Dec | (film) | **SALT** | Amal Al Marri & Deem Al Bassam | **Posted** (trial reel) |
 | Fri 18 Dec 01:06 | S | **Talabat** | Abdulaziz Al Loughani (ran it 2007–10) | **Posted early** (trial reel, Sahill asked for it now) |
 | Sun 20 Dec | S | **Tabby** | Hosam Arab, with Daniil Barkalov | **Scheduled** (trial reel). v2 with real interview footage and photos |
-| Tue 22 Dec | S | **Tamara** | to verify | Saudi fintech |
-| Thu 24 Dec | S | **Sarwa** | to verify | A Dubai investing app |
-| Sat 26 Dec | S | **Bil Arabi** | Nadine Kanso | Arabic-design jewellery. A small brand, likely to say yes |
-| Mon 28 Dec | S | **Swvl** | to verify | Cairo to Dubai to Nasdaq |
-| Wed 30 Dec | S | **Foodics** | to verify | Saudi restaurant tech |
-| Fri 1 Jan | S | **Kayali** | Mona Kattan (@monakattan) | Huda had 1.8k views, so her sister's story has an audience |
-| Sun 3 Jan | S | **Namshi** | to verify | UAE fashion e-commerce |
-| Tue 5 Jan | S | **Jahez** | to verify | Saudi delivery app, listed on the Saudi exchange |
-| Thu 7 Jan | S | **A prospect who approved their private film**, or **Chalhoub Group** | | |
-| Sat 9 Jan | S | **Yalla Group** | to verify | A Dubai voice-chat app |
+| Tue 22 Dec | S | **Tamara** | to verify | **Scheduled** (trial reel, post 473596232), v1 |
+| Thu 24 Dec | S | **Sarwa** | to verify | **Scheduled** (trial reel, post 473930143), v2 inspiring rewrite |
+| Sat 26 Dec | S | **Bil Arabi** | Nadine Kanso | **Scheduled** (trial reel, post 473596258), v1 |
+| Mon 28 Dec | S | **Swvl** | to verify | **Scheduled** (trial reel, post 473930163), v2 inspiring rewrite |
+| Wed 30 Dec | S | **Foodics** | to verify | **Scheduled** (trial reel, post 473930181), v2 inspiring rewrite |
+| Fri 1 Jan | S | **Kayali** | Mona Kattan (@monakattan) | **Scheduled** (trial reel, post 473943519), v2 inspiring rewrite |
+| Sun 3 Jan | S | **Namshi** | to verify | **Scheduled** (trial reel, post 473951235), v2 inspiring rewrite |
+| Tue 5 Jan | S | **Jahez** | to verify | **Scheduled** (trial reel, post 473964139), v2 inspiring rewrite |
+| Thu 7 Jan | S | **Chalhoub Group** | Michel & Widad Chalhoub; CEO Michael Chalhoub | **Scheduled** (trial reel, post 473961083), v2 inspiring rewrite |
+| Sat 9 Jan | S | **Yalla Group** | to verify | **Scheduled** (trial reel, post 473960132), v2 inspiring rewrite |
 
 **Pipeline after 9 Jan** (verify each one, then fill in the next weeks): Lean Technologies, Ziina, Baraka, Calo, Vezeeta, Brands For Less, Al Ghurair, Jumbo Electronics.
 

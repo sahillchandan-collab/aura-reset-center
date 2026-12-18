@@ -1,6 +1,6 @@
 # Foodics: Ahmad Al-Zaini & Mosab Al-Othmani (30–40 s short)
 
-Slot: **Mon 4 Jan 2027, 10:00** (content calendar). Status: researched and scripted on 16 Dec 2026. Nothing generated, no credits spent.
+Status: **SCHEDULED** as an Instagram trial reel for **Wed 30 Dec 2026, 10:00 Dubai** (Metricool post 473930181). Video: https://d2ol7oe51mr4n9.cloudfront.net/user_3NEvdEfOLIoKgY8FDswUQA0kDUN/cfd7858a-7d16-49d7-92d1-88e6f6700997.mp4 (media id cfd7858a-7d16-49d7-92d1-88e6f6700997), 40.8 s, v2 inspiring rewrite. Frame-one hook: "They took one small job. / Foodics raised $170M.". Real photos and footage are credited on screen; sources are listed under `real_sources` in `foodics.story.json`. Earlier slot dates and scripts further down this file are superseded by the story file.
 
 **Duplicate check:** Foodics, Ahmad Al-Zaini and Mosab Al-Othmani are not in `../../playbook/existing-episodes.md` and have no `covered` entry in `founders.json`. Clear to make.
 

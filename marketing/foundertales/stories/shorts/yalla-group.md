@@ -1,6 +1,6 @@
 # Yalla Group: 30–40 s short (research and script)
 
-Status: researched and scripted on 16 Dec 2026. Slot: **Fri 15 Jan 2027**. Nothing made, no credits spent.
+Status: **SCHEDULED** as an Instagram trial reel for **Sat 9 Jan 2027, 10:00 Dubai** (Metricool post 473960132). Video: https://d2ol7oe51mr4n9.cloudfront.net/user_3NEvdEfOLIoKgY8FDswUQA0kDUN/6fbb3cea-9d76-4006-8237-1bf6240bd7e9.mp4 (media id 6fbb3cea-9d76-4006-8237-1bf6240bd7e9), 39.8 s, v2 inspiring rewrite. Frame-one hook: "He bet on voice, not text. / Yalla: $148M profit.". Real photos and footage are credited on screen; sources are listed under `real_sources` in `yalla-group.story.json`. Earlier slot dates and scripts further down this file are superseded by the story file.
 - **No duplicate.** Yalla isn't in `../../playbook/existing-episodes.md` or `founders.json`. The nearest episode is **BOTIM (5 Nov)**, a different calling app (Astra Tech). Don't compare the two. The unnamed **"$850M empire" (27 Nov)** reel has no subject on file; open it in the app before publishing to rule Yalla out.
 - **How this was researched:** web search only. Direct page fetches were blocked in this session, so each fact comes from the search result's text of the linked page. **Before T-2, someone opens each URL once and ticks it.**
 

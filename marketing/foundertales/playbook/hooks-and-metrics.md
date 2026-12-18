@@ -90,16 +90,16 @@ Checked 17 Dec against the rules. "Rewrite" = change the on-screen text (free) a
 |---|---|---|---|---|
 | Fri 18 Dec | Talabat | Talabat once made just $10,000 a month. | **Rewritten (v3)** | He sold Talabat. / Then it raised $2 billion. (F5, F9) |
 | Sun 20 Dec | Tabby | He left his own startup. Then built a $6.5B one. | **Made** | He left Namshi. / Then built a $6.5B company. (F2, F9) |
-| Fri 25 Dec | Tamara | Saudi Arabia's first homegrown fintech unicorn started part-time. | Rewrite: company as subject | They built it part-time. / Now Tamara is a unicorn. (F4, F6) |
-| Mon 28 Dec | Sarwa | They said retail investing would never work here. | Good: people + doubt | Keep |
-| Wed 30 Dec | Bil Arabi | They hid their identity. She wore it in gold. | Good: person + conflict | Keep |
-| Fri 1 Jan | Swvl | From Cairo's traffic to the Nasdaq opening bell | Rewrite: "From X to Y" | Lead with the founder and the traffic problem (F3), then Nasdaq (F8) |
-| Mon 4 Jan | Foodics | One iPad menu job led to a $170M raise. | OK; make it about people | They took a small iPad-menu job. / It led to a $170M raise. (F4, F8) |
-| Wed 6 Jan | Kayali | She spent her first paycheck on perfume. At 14. | Good: person + odd detail | Keep |
-| Fri 8 Jan | Namshi | Noon paid $335M for a startup its own leaders co-founded. | OK: intrigue | Keep, or lead with the co-founder (N12) |
-| Mon 11 Jan | Jahez | This Riyadh delivery app listed at $2.4 billion | Rewrite: company as subject | Lead with a founder or a setback from the facts table, then the $2.4B listing (J8) |
-| Wed 13 Jan | Chalhoub | Turmoil forced this family business to move three times | Rewrite: company as subject | The family had to start over three times. (C3–C5) |
-| Fri 15 Jan | Yalla | This Dubai app turned the Arab majlis into voice chat | Rewrite: no person, no stakes | Lead with the founder and what was at stake (Y-facts) |
+| Tue 22 Dec | Tamara | Saudi Arabia's first homegrown fintech unicorn started part-time. | **Made** | They built it part-time. / Now Tamara's a unicorn. |
+| Thu 24 Dec | Sarwa | They said retail investing would never work here. | **Made** | They said it'd never work. / Sarwa hit $1 billion. |
+| Sat 26 Dec | Bil Arabi | They hid their identity. She wore it in gold. | **Made** | They hid their identity. / She wore it in gold. |
+| Mon 28 Dec | Swvl | From Cairo's traffic to the Nasdaq opening bell | **Made** | He rang Nasdaq's bell. / Then Swvl's shares fell 95%. |
+| Wed 30 Dec | Foodics | One iPad menu job led to a $170M raise. | **Made** | They took one small job. / Foodics raised $170M. |
+| Fri 1 Jan | Kayali | She spent her first paycheck on perfume. At 14. | **Made** | She spent her first paycheck / on perfume. At 14. |
+| Sun 3 Jan | Namshi | Noon paid $335M for a startup its own leaders co-founded. | **Made** | He co-founded Namshi. / Then Noon paid $335M. |
+| Tue 5 Jan | Jahez | This Riyadh delivery app listed at $2.4 billion | **Made** | His app, Jahez, went public / worth $2.4 billion. |
+| Thu 7 Jan | Chalhoub | Turmoil forced this family business to move three times | **Made** | They started over 3 times. / Chalhoub kept building. |
+| Sat 9 Jan | Yalla | This Dubai app turned the Arab majlis into voice chat | **Made** | He bet on voice, not text. / Yalla: $148M profit. |
 
 ## Style log (what changes from one short to the next)
 
@@ -110,6 +110,8 @@ Change one or two things per short, so the metrics can show which change helped.
 | SALT v3 (15 Dec) | ≈100 s documentary, chapter cards, slow cinematic open | Baseline |
 | Talabat v3 (18 Dec) | 39 s; boxed hook text on frame one; full-bleed real photo first; voice at 0.3 s; epic orchestral bed | SALT lost 53% in the first 3 s |
 | Tabby v2 (20 Dec) | Opens on a **real interview clip of the founder**; 11 cuts (none longer than 5 s); 3 real clips + 4 real photos; faster tech-pulse music; big-number cards (400–500%, UNICORN, $6.5B) | Test pace and music; compare its skip rate and avg watch with Talabat's |
+
+| 8 inspiring rewrites (24 Dec – 9 Jan) | New voice-overs with an underdog arc: setback, grit, turning point, payoff, then an uplifting closing line before the question (Sarwa, Swvl, Foodics, KAYALI, Namshi, Jahez, Chalhoub, Yalla) | Sahill asked for more inspiring storylines (18 Dec). Compare avg watch and shares with Tamara and Bil Arabi (v1 scripts) |
 
 Ideas queued (try one at a time once Talabat and Tabby have 72 h data): a sound hit on the hook card; word-by-word captions with the key word highlighted; a 1 s motion clip as the very first shot; a pattern-interrupt cut at about 15 s; ending on the payoff number instead of the end card.
 
@@ -125,4 +127,24 @@ Add a row at 24 h and at 72 h. Verdict at 72 h: Keep / Fix / Drop (see the loop)
 | 18 Dec 01:06 | Talabat v3 (trial) [link](https://www.instagram.com/reel/DhEGy3XM05b/) | 39.4 s | He sold Talabat. / Then it raised $2 billion. | 24 h | | | | | | | |
 | | | | | 72 h | | | | | | | |
 | 20 Dec 10:00 | Tabby v2 (trial) | 41.6 s | He left Namshi. / Then built a $6.5B company. | 24 h | | | | | | | |
+| | | | | 72 h | | | | | | | |
+| Tue 22 Dec 10:00 | Tamara (v1, trial) | 41.8 s | They built it part-time. / Now Tamara's a unicorn. | 24 h | | | | | | | |
+| | | | | 72 h | | | | | | | |
+| Thu 24 Dec 10:00 | Sarwa (v2, trial) | 41.2 s | They said it'd never work. / Sarwa hit $1 billion. | 24 h | | | | | | | |
+| | | | | 72 h | | | | | | | |
+| Sat 26 Dec 10:00 | Bil Arabi (v1, trial) | 41.4 s | They hid their identity. / She wore it in gold. | 24 h | | | | | | | |
+| | | | | 72 h | | | | | | | |
+| Mon 28 Dec 10:00 | Swvl (v2, trial) | 44.1 s | He rang Nasdaq's bell. / Then Swvl's shares fell 95%. | 24 h | | | | | | | |
+| | | | | 72 h | | | | | | | |
+| Wed 30 Dec 10:00 | Foodics (v2, trial) | 40.8 s | They took one small job. / Foodics raised $170M. | 24 h | | | | | | | |
+| | | | | 72 h | | | | | | | |
+| Fri 1 Jan 10:00 | Kayali (v2, trial) | 45.0 s | She spent her first paycheck / on perfume. At 14. | 24 h | | | | | | | |
+| | | | | 72 h | | | | | | | |
+| Sun 3 Jan 10:00 | Namshi (v2, trial) | 42.2 s | He co-founded Namshi. / Then Noon paid $335M. | 24 h | | | | | | | |
+| | | | | 72 h | | | | | | | |
+| Tue 5 Jan 10:00 | Jahez (v2, trial) | 42.0 s | His app, Jahez, went public / worth $2.4 billion. | 24 h | | | | | | | |
+| | | | | 72 h | | | | | | | |
+| Thu 7 Jan 10:00 | Chalhoub (v2, trial) | 44.0 s | They started over 3 times. / Chalhoub kept building. | 24 h | | | | | | | |
+| | | | | 72 h | | | | | | | |
+| Sat 9 Jan 10:00 | Yalla Group (v2, trial) | 39.8 s | He bet on voice, not text. / Yalla: $148M profit. | 24 h | | | | | | | |
 | | | | | 72 h | | | | | | | |
