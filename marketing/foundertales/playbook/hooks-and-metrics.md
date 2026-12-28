@@ -80,6 +80,7 @@ The story and the film style hold people. The cinematic, slow opening ("Two frie
 4. **Name the brand viewers know inside that line,** not as the subject.
 5. **On-screen text is on frame one, at most 8 words,** in a boxed caption in the middle third. The voice starts by 0.3 s. No title card, no slow establishing shot first.
 6. **The first image is the strongest one:** the founder's real face (photo or interview clip) or a real, recognisable moment, full-bleed. Don't open on a skyline or an AI scene. Real material comes first in every short (see the real-photos rule in `content-calendar.md`).
+8. **Lead with identity and emotion, not money (28 Dec data).** Bil Arabi ("They hid their identity. / She wore it in gold.") got 1,702 views and 36% skip; the valuation hooks (Tabby, Tamara, Sarwa) got 155-289 views and 60-65% skip. Put pride, belonging, culture or a personal sacrifice first; keep the big number for later in the reel.
 7. **Never open with** "It started in…", "From X to Y", "This [company]…", "Everyone knows…", or a question with no stakes.
 
 ## Hook check for the scheduled shorts
@@ -113,6 +114,8 @@ Change one or two things per short, so the metrics can show which change helped.
 
 | 8 inspiring rewrites (24 Dec – 9 Jan) | New voice-overs with an underdog arc: setback, grit, turning point, payoff, then an uplifting closing line before the question (Sarwa, Swvl, Foodics, KAYALI, Namshi, Jahez, Chalhoub, Yalla) | Sahill asked for more inspiring storylines (18 Dec). Compare avg watch and shares with Tamara and Bil Arabi (v1 scripts) |
 
+| Lesson (28 Dec) | Bil Arabi is the only short to break out (1,702 views, 14.8 s avg watch, 36% skip). Its open is emotional and cultural, not financial | Next new shorts lead with identity / emotion (hook rule 8). The rewrites already scheduled to 9 Jan keep their money-led hooks, so they also serve as a comparison |
+
 Ideas queued (try one at a time once Talabat and Tabby have 72 h data): a sound hit on the hook card; word-by-word captions with the key word highlighted; a 1 s motion clip as the very first shot; a pattern-interrupt cut at about 15 s; ending on the payoff number instead of the end card.
 
 ## Per-reel log
@@ -127,13 +130,13 @@ Add a row at 24 h and at 72 h. Verdict at 72 h: Keep / Fix / Drop (see the loop)
 | 18 Dec 01:06 | Talabat v3 (trial) [link](https://www.instagram.com/reel/DhEGy3XM05b/) | 39.4 s | He sold Talabat. / Then it raised $2 billion. | 24 h | | | | | | | |
 | | | | | 72 h | | | | | | | |
 | 20 Dec 10:00 | Tabby v2 (trial) | 41.6 s | He left Namshi. / Then built a $6.5B company. | 24 h | | | | | | | |
-| | | | | 72 h | | | | | | | |
+| | | | | as of 28 Dec (8 days) | 155 | 131 | 6.3 s | 59.6% | 0 | 2 | **Fix.** Exit-and-valuation hook didn't stop the scroll; real interview clip open didn't save it |
 | Tue 22 Dec 10:00 | Tamara (v1, trial) | 41.8 s | They built it part-time. / Now Tamara's a unicorn. | 24 h | | | | | | | |
-| | | | | 72 h | | | | | | | |
+| | | | | as of 28 Dec (6 days) | 289 | 254 | 7.3 s | 63.2% | 1 | 1 | **Fix.** "Unicorn" and part-time angle too abstract; money hooks keep losing ~60% in 3 s |
 | Thu 24 Dec 10:00 | Sarwa (v2, trial) | 41.2 s | They said it'd never work. / Sarwa hit $1 billion. | 24 h | | | | | | | |
-| | | | | 72 h | | | | | | | |
+| | | | | as of 28 Dec (4 days) | 176 | 130 | 5.1 s | 65.0% | 0 | 3 | **Drop the framing.** "They said it'd never work" + $1B is generic; worst avg watch so far |
 | Sat 26 Dec 10:00 | Bil Arabi (v1, trial) | 41.4 s | They hid their identity. / She wore it in gold. | 24 h | | | | | | | |
-| | | | | 72 h | | | | | | | |
+| | | | | as of 28 Dec (2 days) | 1,702 | 1,474 | 14.8 s | 36.0% | 8 | 6 | **Keep.** 6-10x the views of every other short, best skip rate. Identity and pride beat money: a woman, a culture, a feeling. 43 likes, 6 comments |
 | Mon 28 Dec 10:00 | Swvl (v2, trial) | 44.1 s | He rang Nasdaq's bell. / Then Swvl's shares fell 95%. | 24 h | | | | | | | |
 | | | | | 72 h | | | | | | | |
 | Wed 30 Dec 10:00 | Foodics (v2, trial) | 40.8 s | They took one small job. / Foodics raised $170M. | 24 h | | | | | | | |
