@@ -1,6 +1,6 @@
 # Kayali: Mona Kattan (30–40 s short)
 
-Slot: **Wed 6 Jan 2027, 10:00** (content calendar). Status: researched and scripted on 16 Dec 2026. Nothing generated, no credits spent.
+Status: **SCHEDULED** as an Instagram trial reel for **Fri 1 Jan 2027, 10:00 Dubai** (Metricool post 473943519). Video: https://d2ol7oe51mr4n9.cloudfront.net/user_3NEvdEfOLIoKgY8FDswUQA0kDUN/9ad7e4eb-b761-433b-be2a-3048d5fd82e7.mp4 (media id 9ad7e4eb-b761-433b-be2a-3048d5fd82e7), 45.0 s, v2 inspiring rewrite. Frame-one hook: "She spent her first paycheck / on perfume. At 14.". Real photos and footage are credited on screen; sources are listed under `real_sources` in `kayali.story.json`. Earlier slot dates and scripts further down this file are superseded by the story file.
 
 **Duplicate check:** Kayali and Mona Kattan have no episode (`../../playbook/existing-episodes.md`: "SALT, Kayali, Tabby and Bil Arabi have no episode yet"). **Huda Beauty was covered on 27–28 Oct**, so this film is Mona's story. Her sister Huda is never named in the voice-over. "Huda Beauty" appears only as the company Kayali left, and the story doesn't rely on viewers having seen that episode.
 

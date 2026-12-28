@@ -1,6 +1,6 @@
 # Tamara: 30–40 s short (research and script)
 
-Status: researched 16 Dec 2026 for the **Fri 25 Dec** slot. Not made, no credits spent.
+Status: **SCHEDULED** as an Instagram trial reel for **Tue 22 Dec 2026, 10:00 Dubai** (Metricool post 473596232). Video: https://d2ol7oe51mr4n9.cloudfront.net/user_3NEvdEfOLIoKgY8FDswUQA0kDUN/89ec3a77-6d00-4050-86c2-f6f7ea7bedec.mp4 (media id 89ec3a77-6d00-4050-86c2-f6f7ea7bedec), 41.8 s, v1 (original script). Frame-one hook: "They built it part-time. / Now Tamara's a unicorn.". Real photos and footage are credited on screen; sources are listed under `real_sources` in `tamara.story.json`. Earlier slot dates and scripts further down this file are superseded by the story file.
 
 **How this was checked:** web fetch and direct site access were blocked in this session, so every fact below was confirmed through web-search results that quote the cited pages. Someone should open each URL once before the film is made.
 

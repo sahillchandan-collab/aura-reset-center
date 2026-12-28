@@ -1,6 +1,6 @@
 # Sarwa: 30–40 s short (Mon 28 Dec)
 
-Status: research and script, 16 Dec 2026. No credits spent. Not posted.
+Status: **SCHEDULED** as an Instagram trial reel for **Thu 24 Dec 2026, 10:00 Dubai** (Metricool post 473930143). Video: https://d2ol7oe51mr4n9.cloudfront.net/user_3NEvdEfOLIoKgY8FDswUQA0kDUN/29079bc5-4d4c-4c7b-a92b-069e5067d56e.mp4 (media id 29079bc5-4d4c-4c7b-a92b-069e5067d56e), 41.2 s, v2 inspiring rewrite. Frame-one hook: "They said it'd never work. / Sarwa hit $1 billion.". Real photos and footage are credited on screen; sources are listed under `real_sources` in `sarwa.story.json`. Earlier slot dates and scripts further down this file are superseded by the story file.
 
 Duplicate check: Sarwa is not in `../../playbook/existing-episodes.md` and has no entry in `founders.json`. No episode yet.
 

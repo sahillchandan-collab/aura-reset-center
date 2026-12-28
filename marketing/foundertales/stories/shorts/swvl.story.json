@@ -1,0 +1,187 @@
+{
+ "voice": "audio/voice2.wav",
+ "words": "words_t.json",
+ "lead": 0.3,
+ "hold": 2.4,
+ "end_after": 0.3,
+ "out": "swvl_short_v2.mp4",
+ "fontsdir": "/home/user/ft/fonts2",
+ "max_words": 5,
+ "script": "He rang the Nasdaq bell. Within months, Swvl's shares had fallen 95%. Mostafa Kandil started Swvl in Cairo in 2017 with two school friends. Commuters, he said, were torn between expensive ride hailing and poor public transport. So Swvl sold seats on buses with fixed routes. In 2022, it listed on Nasdaq, valued at about $1.5 billion. Then came the crash and two rounds of layoffs. Kandil didn't walk away. He kept rebuilding. In 2025, Swvl turned a profit. What would you rebuild after a fall?",
+ "music": {
+  "src": "audio/music.mp3",
+  "vol": 0.25,
+  "duck_threshold": 0.03,
+  "duck_ratio": 6
+ },
+ "end_bg": "real/r3.jpg",
+ "end_top": "Whose story should we tell next?",
+ "end_line": "Tell us in the comments",
+ "small_print": "Real photos and footage credited on screen. AI scenes are illustrations.",
+ "crf": 21,
+ "shots": [
+  {
+   "at": 0,
+   "kind": "clip",
+   "src": "real/kandil_a.mp4",
+   "credit": "Mostafa Kandil, Swvl co-founder & CEO · Video: The Kenyan Wall Street"
+  },
+  {
+   "at": "Within months",
+   "kind": "ai",
+   "src": "img/a4.png"
+  },
+  {
+   "at": "Mostafa Kandil started",
+   "kind": "clip",
+   "src": "real/founders.mp4",
+   "credit": "Swvl's three co-founders · Video: Forbes Middle East"
+  },
+  {
+   "at": "Commuters",
+   "kind": "ai",
+   "src": "img/a1.png"
+  },
+  {
+   "at": "poor public",
+   "kind": "ai",
+   "src": "img/a2.png"
+  },
+  {
+   "at": "So Swvl sold",
+   "kind": "clip",
+   "src": "real/bus.mp4",
+   "credit": "A Swvl bus in Cairo · Video: Forbes Middle East"
+  },
+  {
+   "at": "In 2022",
+   "kind": "clip",
+   "src": "real/podium.mp4",
+   "credit": "Mostafa Kandil at Nasdaq MarketSite · Video: Search Engine Bay Egypt"
+  },
+  {
+   "at": "listed on Nasdaq",
+   "kind": "clip",
+   "src": "real/bell.mp4",
+   "credit": "Swvl rings the Nasdaq opening bell · Video: Forbes Middle East"
+  },
+  {
+   "at": "valued at",
+   "kind": "real",
+   "src": "real/r1.jpg",
+   "credit": "Swvl's Nasdaq debut, 2022 · Photo: Swvl via The National",
+   "fill": true,
+   "focus": "600x1067-20+0"
+  },
+  {
+   "at": "Then came the crash",
+   "kind": "ai",
+   "src": "img/a4.png",
+   "crop": "600x1066+150+150"
+  },
+  {
+   "at": "Kandil didn't",
+   "kind": "clip",
+   "src": "real/kandil_b.mp4",
+   "credit": "Mostafa Kandil · Video: The Kenyan Wall Street"
+  },
+  {
+   "at": "He kept rebuilding",
+   "kind": "ai",
+   "src": "img/a3.png"
+  },
+  {
+   "at": "In 2025",
+   "kind": "real",
+   "src": "real/r7.jpg",
+   "credit": "The Swvl app · Photo: Swvl",
+   "fill": true,
+   "focus": "422x750+80+0"
+  },
+  {
+   "at": "What would you",
+   "kind": "real",
+   "src": "real/r4.jpg",
+   "credit": "A Swvl van in Times Square, 2022 · Photo: TechCrunch"
+  }
+ ],
+ "titles": [
+  {
+   "type": "hook",
+   "at": 0,
+   "off": 0,
+   "d": 3.0,
+   "y": 760,
+   "text": "He rang Nasdaq's bell.\nThen Swvl's shares fell 95%."
+  },
+  {
+   "type": "big",
+   "at": "Within months",
+   "off": 0.1,
+   "d": 2.6,
+   "text": "-95%",
+   "sub": "Swvl's share price, 2022",
+   "sub_y": 530
+  },
+  {
+   "type": "names",
+   "at": "Mostafa Kandil started",
+   "off": 0.1,
+   "d": 2.6,
+   "text": "MOSTAFA KANDIL",
+   "sub": "co-founder & CEO, Swvl",
+   "sub_y": 420
+  },
+  {
+   "type": "names",
+   "at": "two school friends",
+   "off": 0.1,
+   "d": 2.6,
+   "text": "SABBAH & NOUH",
+   "sub": "co-founders, Cairo, 2017",
+   "sub_y": 420
+  },
+  {
+   "type": "year",
+   "at": "In 2022",
+   "off": 0,
+   "d": 1.6,
+   "text": "2022"
+  },
+  {
+   "type": "big",
+   "at": "valued at",
+   "off": 0.1,
+   "d": 2.6,
+   "text": "$1.5B",
+   "sub": "valuation at listing, 2022",
+   "sub_y": 530
+  },
+  {
+   "type": "names",
+   "at": "two rounds",
+   "off": 0.1,
+   "d": 2.6,
+   "text": "2 ROUNDS OF LAYOFFS",
+   "sub": "2022",
+   "sub_y": 420
+  },
+  {
+   "type": "big",
+   "at": "In 2025",
+   "off": 0.1,
+   "d": 3.0,
+   "text": "PROFIT",
+   "sub": "net income, 2025",
+   "sub_y": 530
+  }
+ ],
+ "real_sources": [
+  "Video: The Kenyan Wall Street (Mostafa Kandil interview)",
+  "Video: Forbes Middle East (co-founders, Swvl bus, Nasdaq bell)",
+  "Video: Search Engine Bay Egypt (Kandil at Nasdaq MarketSite)",
+  "Photo: Swvl via The National (Nasdaq debut, 2022)",
+  "Photo: Swvl (app)",
+  "Photo: TechCrunch (Swvl van in Times Square, 2022)"
+ ]
+}

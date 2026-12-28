@@ -1,6 +1,6 @@
 # Chalhoub Group: 30–40 s short (research and script)
 
-Status: researched and scripted on 16 Dec 2026. Slot: **Wed 13 Jan 2027** (if no prospect has approved a private film). Nothing made, no credits spent.
+Status: **SCHEDULED** as an Instagram trial reel for **Thu 7 Jan 2027, 10:00 Dubai** (Metricool post 473961083). Video: https://d2ol7oe51mr4n9.cloudfront.net/user_3NEvdEfOLIoKgY8FDswUQA0kDUN/a85aa0a4-103a-4c5d-b494-4aa529e409da.mp4 (media id a85aa0a4-103a-4c5d-b494-4aa529e409da), 44.0 s, v2 inspiring rewrite. Frame-one hook: "They started over 3 times. / Chalhoub kept building.". Real photos and footage are credited on screen; sources are listed under `real_sources` in `chalhoub-group.story.json`. Earlier slot dates and scripts further down this file are superseded by the story file.
 - **No duplicate.** Chalhoub isn't in `../../playbook/existing-episodes.md` or `founders.json`. Nearby episodes: Al-Futtaim (30 Nov), Landmark Group (14 Nov), Ounass (24 Nov, Al Tayer's site, not Chalhoub). One unnamed reel, **"$850M empire" (27 Nov)**, has no subject on file. It's very unlikely to be Chalhoub, but open it in the app before publishing.
 - **How this was researched:** web search only. Direct page fetches were blocked in this session, so each fact comes from the search result's text of the linked page. **Before T-2, someone opens each URL once and ticks it.**
 

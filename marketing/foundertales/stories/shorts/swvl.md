@@ -1,6 +1,6 @@
 # Swvl: 30–40 s short (Fri 1 Jan)
 
-Status: research and script, 16 Dec 2026. No credits spent. Not posted.
+Status: **SCHEDULED** as an Instagram trial reel for **Mon 28 Dec 2026, 10:00 Dubai** (Metricool post 473930163). Video: https://d2ol7oe51mr4n9.cloudfront.net/user_3NEvdEfOLIoKgY8FDswUQA0kDUN/28b96fe2-9d6f-4799-a7f6-58387ddb032b.mp4 (media id 28b96fe2-9d6f-4799-a7f6-58387ddb032b), 44.1 s, v2 inspiring rewrite. Frame-one hook: "He rang Nasdaq's bell. / Then Swvl's shares fell 95%.". Real photos and footage are credited on screen; sources are listed under `real_sources` in `swvl.story.json`. Earlier slot dates and scripts further down this file are superseded by the story file.
 
 Duplicate check: Swvl is not in `../../playbook/existing-episodes.md` and has no entry in `founders.json` (it is mentioned only as the former employer of Qureos's founders). No episode yet. Careem, an investor in Swvl, already has an episode (3–4 Nov), so mention Careem in one line only and keep the focus on Swvl.
 

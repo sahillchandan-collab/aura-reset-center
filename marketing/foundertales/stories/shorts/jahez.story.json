@@ -1,0 +1,156 @@
+{
+ "voice": "audio/voice2.wav",
+ "words": "words_t.json",
+ "lead": 0.3,
+ "hold": 2.4,
+ "end_after": 0.3,
+ "out": "jahez_short_v2.mp4",
+ "fontsdir": "/home/user/ft/fonts2",
+ "max_words": 5,
+ "script": "He launched a delivery app in Riyadh. It went public worth $2.4 billion. Ghassab Bin Mandeel started Jahez in 2016 inside a tech company called Alamat. One app, one city. By 2020, investors put in $36 million called the biggest venture deal a Saudi startup had done. In January 2022, Jahez listed on the Saudi exchange. On day one, its shares jumped more than 10%. Last year, it delivered over 111 million orders. Every giant starts in one city. Where will yours start?",
+ "music": {
+  "src": "audio/music.mp3",
+  "vol": 0.24,
+  "duck_threshold": 0.03,
+  "duck_ratio": 6
+ },
+ "end_bg": "real/r3.jpg",
+ "end_top": "Whose story should we tell next?",
+ "end_line": "Tell us in the comments",
+ "small_print": "Real photos and footage credited on screen. AI scenes are illustrations.",
+ "crf": 21,
+ "shots": [
+  {
+   "at": 0,
+   "kind": "clip",
+   "src": "real/ghassab_a.mp4",
+   "credit": "Ghassab Bin Mandeel, co-founder & CEO, Jahez · Video: Arrajol magazine / YouTube"
+  },
+  {
+   "at": "It went public",
+   "kind": "clip",
+   "src": "real/ghassab_d.mp4",
+   "credit": "Ghassab Bin Mandeel · Video: Arrajol magazine / YouTube"
+  },
+  {
+   "at": "Ghassab Bin Mandeel started",
+   "kind": "clip",
+   "src": "real/ghassab_b.mp4",
+   "credit": "Ghassab Bin Mandeel · Video: Arrajol magazine / YouTube"
+  },
+  {
+   "at": "inside a tech",
+   "kind": "ai",
+   "src": "img/a2.png"
+  },
+  {
+   "at": "One app",
+   "kind": "ai",
+   "src": "img/a1.png"
+  },
+  {
+   "at": "By 2020",
+   "kind": "ai",
+   "src": "img/a3.png"
+  },
+  {
+   "at": "In January 2022",
+   "kind": "real",
+   "src": "real/r3.jpg",
+   "credit": "Jahez delivery · Photo: Jahez",
+   "fill": true
+  },
+  {
+   "at": "On day one",
+   "kind": "clip",
+   "src": "real/ghassab_c.mp4",
+   "credit": "Ghassab Bin Mandeel · Video: Arrajol magazine / YouTube"
+  },
+  {
+   "at": "Last year",
+   "kind": "real",
+   "src": "real/r4.jpg",
+   "credit": "A Jahez courier · Photo: Jahez",
+   "fill": true
+  },
+  {
+   "at": "Every giant",
+   "kind": "real",
+   "src": "real/r6.jpg",
+   "credit": "A Jahez courier · Photo: Jahez",
+   "fill": true
+  },
+  {
+   "at": "Where will yours",
+   "kind": "ai",
+   "src": "img/a4.png"
+  }
+ ],
+ "titles": [
+  {
+   "type": "hook",
+   "at": 0,
+   "off": 0,
+   "d": 3.0,
+   "y": 760,
+   "text": "His app, Jahez, went public\nworth $2.4 billion."
+  },
+  {
+   "type": "big",
+   "at": "It went public",
+   "off": 0.1,
+   "d": 2.6,
+   "text": "$2.4B",
+   "sub": "market value at listing, 2022",
+   "sub_y": 530
+  },
+  {
+   "type": "names",
+   "at": "Ghassab Bin Mandeel started",
+   "off": 0.1,
+   "d": 2.6,
+   "text": "GHASSAB BIN MANDEEL",
+   "sub": "co-founder & CEO, Jahez",
+   "sub_y": 420
+  },
+  {
+   "type": "big",
+   "at": "$36 million",
+   "off": 0.1,
+   "d": 2.6,
+   "text": "$36M",
+   "sub": "Series A, 2020",
+   "sub_y": 530
+  },
+  {
+   "type": "year",
+   "at": "In January 2022",
+   "off": 0,
+   "d": 1.6,
+   "text": "2022"
+  },
+  {
+   "type": "big",
+   "at": "more than 10",
+   "off": 0.1,
+   "d": 2.6,
+   "text": "+10%",
+   "sub": "on day one",
+   "sub_y": 530
+  },
+  {
+   "type": "big",
+   "at": "111 million",
+   "off": 0.1,
+   "d": 2.6,
+   "text": "111M+",
+   "sub": "orders in 2025",
+   "sub_y": 530
+  }
+ ],
+ "real_sources": [
+  "Video: https://www.youtube.com/watch?v=EnUVw0jMPlY (Arrajol magazine, interview with Ghassab Al-Mandeel, 2022)",
+  "Video: https://www.youtube.com/watch?v=oFONn41BXiU (Arrajol magazine, 2022)",
+  "Photos: Jahez brand images (delivery, couriers; source page not recorded, re-check before T-3)"
+ ]
+}

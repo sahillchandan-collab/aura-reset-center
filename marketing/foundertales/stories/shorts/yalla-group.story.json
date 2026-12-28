@@ -1,0 +1,145 @@
+{
+ "voice": "audio/voice2.wav",
+ "words": "words_t.json",
+ "lead": 0.3,
+ "hold": 2.4,
+ "end_after": 0.3,
+ "out": "yalla_short_v2.mp4",
+ "fontsdir": "/home/user/ft/fonts2",
+ "max_words": 5,
+ "script": "He bet on voice, not text. Last year, that bet made $148 million in profit. Yang Tao had run ZTE's business in the UAE. In 2016, he launched Yalla, built around one idea, voice. Group chat rooms, like a majlis or a café, where people talk, play games, and send digital gifts. In 2020, Yalla listed on the New York Stock Exchange and raised about $140 million. He didn't fight the culture, he built for it. What would you build for the people around you?",
+ "music": {
+  "src": "audio/music.mp3",
+  "vol": 0.24,
+  "duck_threshold": 0.03,
+  "duck_ratio": 6
+ },
+ "end_bg": "real/r4.jpg",
+ "end_top": "Whose story should we tell next?",
+ "end_line": "Tell us in the comments",
+ "small_print": "Real photos and footage credited on screen. AI scenes are illustrations.",
+ "crf": 21,
+ "shots": [
+  {
+   "at": 0,
+   "kind": "clip",
+   "src": "real/bell_a.mp4",
+   "credit": "Yalla Group at the NYSE, 2025 · Video: New York Stock Exchange"
+  },
+  {
+   "at": "Last year",
+   "kind": "real",
+   "src": "real/r4.jpg",
+   "credit": "The Yalla app · Image: Yalla via The China Project"
+  },
+  {
+   "at": "Yang Tao had run",
+   "kind": "ai",
+   "src": "img/a2.png"
+  },
+  {
+   "at": "In 2016",
+   "kind": "ai",
+   "src": "img/a1.png"
+  },
+  {
+   "at": "Group chat rooms",
+   "kind": "real",
+   "src": "real/r4.jpg",
+   "credit": "The Yalla app · Image: Yalla via The China Project"
+  },
+  {
+   "at": "where people talk",
+   "kind": "clip",
+   "src": "real/launch_b.mp4",
+   "credit": "Yalla's IPO launch event, Dubai, 2020 · Video: Yalla Group / YouTube"
+  },
+  {
+   "at": "In 2020",
+   "kind": "clip",
+   "src": "real/countdown.mp4",
+   "credit": "Yalla listing countdown · Video: Yalla Group / YouTube"
+  },
+  {
+   "at": "raised about",
+   "kind": "clip",
+   "src": "real/bell_b.mp4",
+   "credit": "Yalla Group at the NYSE, 2025 · Video: New York Stock Exchange"
+  },
+  {
+   "at": "He didn't fight",
+   "kind": "ai",
+   "src": "img/a3.png"
+  },
+  {
+   "at": "He built for it",
+   "kind": "clip",
+   "src": "real/launch_a.mp4",
+   "credit": "Yalla's IPO launch event, Dubai, 2020 · Video: Yalla Group / YouTube"
+  },
+  {
+   "at": "What would you",
+   "kind": "ai",
+   "src": "img/a1.png",
+   "crop": "600x1066+100+150"
+  }
+ ],
+ "titles": [
+  {
+   "type": "hook",
+   "at": 0,
+   "off": 0,
+   "d": 3.0,
+   "y": 760,
+   "text": "He bet on voice, not text.\nYalla: $148M profit."
+  },
+  {
+   "type": "big",
+   "at": "Last year",
+   "off": 0.1,
+   "d": 2.6,
+   "text": "$148M",
+   "sub": "net income, 2025",
+   "sub_y": 530
+  },
+  {
+   "type": "names",
+   "at": "Yang Tao had run",
+   "off": 0.1,
+   "d": 2.6,
+   "text": "YANG TAO",
+   "sub": "founder, chairman & CEO, Yalla",
+   "sub_y": 420
+  },
+  {
+   "type": "year",
+   "at": "In 2016",
+   "off": 0,
+   "d": 1.6,
+   "text": "2016"
+  },
+  {
+   "type": "year",
+   "at": "In 2020",
+   "off": 0,
+   "d": 1.6,
+   "text": "2020"
+  },
+  {
+   "type": "big",
+   "at": "raised about",
+   "off": 0.1,
+   "d": 2.6,
+   "text": "$140M",
+   "sub": "NYSE listing, 2020",
+   "sub_y": 530
+  }
+ ],
+ "real_sources": [
+  "Video: https://www.youtube.com/watch?v=8QT1sBR7F6E (New York Stock Exchange, Yalla 5th listing anniversary, 2025)",
+  "Video: https://www.youtube.com/watch?v=Ph0yi5hgOis (Yalla Group, IPO launch event, Dubai, 2020)",
+  "Video: https://www.youtube.com/watch?v=48v8erv6D1g (Yalla Group, NYSE listing countdown)",
+  "Image: https://thechinaproject.com/2020/10/02/chinese-owned-arabic-social-media-app-yalla-ipos/ (Yalla app)",
+  "Note: no verified footage of Yang Tao's face was found, so the film opens on the real NYSE bell ceremony"
+ ]
+}

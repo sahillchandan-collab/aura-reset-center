@@ -1,0 +1,158 @@
+{
+ "voice": "audio/voice2.wav",
+ "words": "words_t.json",
+ "lead": 0.3,
+ "hold": 2.4,
+ "end_after": 0.3,
+ "out": "foodics_short_v2.mp4",
+ "fontsdir": "/home/user/ft/fonts2",
+ "max_words": 5,
+ "script": "They took one small job, a menu customers could order from, on an iPad. Ahmad Al-Zaini and Mosab Al-Othmani were friends from King Fahd University in Saudi Arabia, running a small tech services company. But that one job opened their eyes. Restaurants ran on paper. Changing a menu meant printing it again. So they built their own system to run restaurants. They called it Foodics. In 2022, Foodics raised $170 million. Big companies can start with small jobs. What small job could change your life?",
+ "music": {
+  "src": "audio/music.mp3",
+  "vol": 0.24,
+  "duck_threshold": 0.03,
+  "duck_ratio": 6
+ },
+ "end_bg": "real/r1.jpg",
+ "end_top": "Whose story should we tell next?",
+ "end_line": "Tell us in the comments",
+ "small_print": "Real photos and footage credited on screen. AI scenes are illustrations.",
+ "crf": 21,
+ "shots": [
+  {
+   "at": 0,
+   "kind": "clip",
+   "src": "real/zaini_a.mp4",
+   "credit": "Ahmad Al-Zaini, co-founder & CEO, Foodics · Video: Asharq News"
+  },
+  {
+   "at": "a menu customers",
+   "kind": "ai",
+   "src": "img/a2.png"
+  },
+  {
+   "at": "Ahmad Al-Zaini",
+   "kind": "clip",
+   "src": "real/zaini_b.mp4",
+   "credit": "Ahmad Al-Zaini · Video: Asharq News"
+  },
+  {
+   "at": "Mosab Al-Othmani",
+   "kind": "real",
+   "src": "real/r3.jpg",
+   "credit": "Foodics point of sale · Image: Wamda",
+   "fill": true,
+   "focus": "407x723+215+0"
+  },
+  {
+   "at": "friends from",
+   "kind": "clip",
+   "src": "real/zaini_c.mp4",
+   "credit": "Ahmad Al-Zaini · Video: Asharq News"
+  },
+  {
+   "at": "running a small",
+   "kind": "ai",
+   "src": "img/a1.png",
+   "crop": "600x1066+0+200"
+  },
+  {
+   "at": "But that one job",
+   "kind": "real",
+   "src": "real/r4.jpg",
+   "credit": "Foodics Black launch · Photo: Foodics via Zawya",
+   "fill": true,
+   "focus": "356x633+70+0"
+  },
+  {
+   "at": "Restaurants ran",
+   "kind": "ai",
+   "src": "img/a3.png"
+  },
+  {
+   "at": "So they built",
+   "kind": "clip",
+   "src": "real/zaini_stage.mp4",
+   "credit": "Ahmad Al-Zaini · Video: Atlantic Council"
+  },
+  {
+   "at": "called it",
+   "kind": "real",
+   "src": "real/r6.jpg",
+   "credit": "Foodics point of sale · Image: Foodics",
+   "fill": true,
+   "focus": "482x857+0+0"
+  },
+  {
+   "at": "In 2022",
+   "kind": "real",
+   "src": "real/r1.jpg",
+   "credit": "Ahmad Al-Zaini, Series C release · Photo: Foodics",
+   "fill": true,
+   "focus": "364x648+150+0"
+  },
+  {
+   "at": "Big companies",
+   "kind": "ai",
+   "src": "img/a4.png"
+  },
+  {
+   "at": "What small job",
+   "kind": "clip",
+   "src": "real/zaini_quote.mp4",
+   "credit": "Ahmad Al-Zaini · Video: Atlantic Council"
+  }
+ ],
+ "titles": [
+  {
+   "type": "hook",
+   "at": 0,
+   "off": 0,
+   "d": 3.0,
+   "y": 760,
+   "text": "They took one small job.\nFoodics raised $170M."
+  },
+  {
+   "type": "names",
+   "at": "Ahmad Al-Zaini",
+   "off": 0.1,
+   "d": 1.8,
+   "text": "AHMAD AL-ZAINI",
+   "sub": "co-founder & CEO, Foodics",
+   "sub_y": 420
+  },
+  {
+   "type": "names",
+   "at": "Mosab Al-Othmani",
+   "off": 0,
+   "d": 1.7,
+   "text": "MOSAB AL-OTHMANI",
+   "sub": "co-founder, Foodics",
+   "sub_y": 420
+  },
+  {
+   "type": "year",
+   "at": "In 2022",
+   "off": 0,
+   "d": 1.6,
+   "text": "2022"
+  },
+  {
+   "type": "big",
+   "at": "raised $170",
+   "off": 0.1,
+   "d": 2.6,
+   "text": "$170M",
+   "sub": "Series C, 2022",
+   "sub_y": 530
+  }
+ ],
+ "real_sources": [
+  "Video: Asharq News (Ahmad Al-Zaini interview)",
+  "Video: Atlantic Council (Ahmad Al-Zaini on stage)",
+  "Image: Wamda (Foodics point of sale)",
+  "Photo: Foodics via Zawya (Foodics Black launch)",
+  "Image/Photo: Foodics (point of sale; Series C release portrait)"
+ ]
+}

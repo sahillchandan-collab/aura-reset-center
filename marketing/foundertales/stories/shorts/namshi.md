@@ -1,6 +1,6 @@
 # Namshi: the founders who came full circle (30–40 s short)
 
-Slot: **Fri 8 Jan 2027, 10:00** (content calendar). Status: researched and scripted on 16 Dec 2026. Nothing generated, no credits spent.
+Status: **SCHEDULED** as an Instagram trial reel for **Sun 3 Jan 2027, 10:00 Dubai** (Metricool post 473951235). Video: https://d2ol7oe51mr4n9.cloudfront.net/user_3NEvdEfOLIoKgY8FDswUQA0kDUN/146835ae-9e43-422e-9474-32081706d1ff.mp4 (media id 146835ae-9e43-422e-9474-32081706d1ff), 42.2 s, v2 inspiring rewrite. Frame-one hook: "He co-founded Namshi. / Then Noon paid $335M.". Real photos and footage are credited on screen; sources are listed under `real_sources` in `namshi.story.json`. Earlier slot dates and scripts further down this file are superseded by the story file.
 
 **Duplicate check:** Namshi and its co-founders are not in `../../playbook/existing-episodes.md` and have no `covered` entry in `founders.json`. Clear on that count, but there are **three overlaps that need Sahill's call**:
 1. **Tabby (Wed 23 Dec)** is about **Hosam Arab**, a Namshi co-founder, and its story already uses "his first startup, Namshi". By 8 Jan, Hosam will have an episode. This script isn't his story: it's the story of the founding *team*, and it ends on Noon. Hosam gets one line ("Hosam Arab built Tabby"), which can work as a cross-reference to the Tabby reel. If Sahill prefers no overlap, cut that line and say "One built a fintech unicorn" instead.
