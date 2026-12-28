@@ -7,3 +7,6 @@ client-reports/**/*.html
 
 # Python bytecode
 __pycache__/
+
+# Owner ID, passport, bank and phone details: local only, never pushed
+private/
