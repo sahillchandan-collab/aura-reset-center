@@ -138,8 +138,8 @@ Add a row at 24 h and at 72 h. Verdict at 72 h: Keep / Fix / Drop (see the loop)
 | Sat 26 Dec 10:00 | Bil Arabi (v1, trial) | 41.4 s | They hid their identity. / She wore it in gold. | 24 h | | | | | | | |
 | | | | | as of 28 Dec (2 days) | 1,702 | 1,474 | 14.8 s | 36.0% | 8 | 6 | **Keep.** 6-10x the views of every other short, best skip rate. Identity and pride beat money: a woman, a culture, a feeling. 43 likes, 6 comments |
 | Mon 28 Dec 10:00 | Swvl (v2, trial) | 44.1 s | He rang Nasdaq's bell. / Then Swvl's shares fell 95%. | 24 h | 193 | 172 | 6.4 s | 50.6% | 0 | 0 | Comeback hook (fall then rebuild) did better than pure valuation hooks on skip (51% vs 60-65%), but avg watch is still short |
-| | | | | 72 h | | | | | | | |
-| Wed 30 Dec 10:00 | Foodics (v2, trial) | 40.8 s | They took one small job. / Foodics raised $170M. | 24 h | | | | | | | |
+| | | | | 72 h | 212 | 190 | 6.9 s | 49.5% | 0 | 0 | **Fix.** Comeback angle cuts the 3 s drop to ~50% (best after Bil Arabi), but avg watch stays under 7 s: the middle of the reel loses people |
+| Wed 30 Dec 10:00 | Foodics (v2, trial) | 40.8 s | They took one small job. / Foodics raised $170M. | 24 h | 198 | 174 | 7.4 s | 56.3% | 1 | 3 | Small-job-to-$170M hook; in line with the money-led shorts |
 | | | | | 72 h | | | | | | | |
 | Fri 1 Jan 10:00 | Kayali (v2, trial) | 45.0 s | She spent her first paycheck / on perfume. At 14. | 24 h | | | | | | | |
 | | | | | 72 h | | | | | | | |
