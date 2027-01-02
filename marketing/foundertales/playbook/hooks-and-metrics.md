@@ -80,7 +80,7 @@ The story and the film style hold people. The cinematic, slow opening ("Two frie
 4. **Name the brand viewers know inside that line,** not as the subject.
 5. **On-screen text is on frame one, at most 8 words,** in a boxed caption in the middle third. The voice starts by 0.3 s. No title card, no slow establishing shot first.
 6. **The first image is the strongest one:** the founder's real face (photo or interview clip) or a real, recognisable moment, full-bleed. Don't open on a skyline or an AI scene. Real material comes first in every short (see the real-photos rule in `content-calendar.md`).
-8. **Lead with identity and emotion, not money (28 Dec data).** Bil Arabi ("They hid their identity. / She wore it in gold.") got 1,702 views and 36% skip; the valuation hooks (Tabby, Tamara, Sarwa) got 155-289 views and 60-65% skip. Put pride, belonging, culture or a personal sacrifice first; keep the big number for later in the reel.
+8. **Lead with identity and emotion, not money (28 Dec data).** Bil Arabi ("They hid their identity. / She wore it in gold.") got 1,702 views and 36% skip; the valuation hooks (Tabby, Tamara, Sarwa) got 155-289 views and 60-65% skip. Put pride, belonging, culture or a personal sacrifice first; keep the big number for later in the reel. **Confirmed 2 Jan:** Kayali ("She spent her first paycheck / on perfume. At 14.") hit 1,194 views in 24 h with 36% skip and 13.2 s avg watch. Both breakouts are women founders opened on a personal, emotional detail; every money-led open has stalled at 155-290 views. Prioritise women founders and personal-story openings for the next batch.
 7. **Never open with** "It started in…", "From X to Y", "This [company]…", "Everyone knows…", or a question with no stakes.
 
 ## Hook check for the scheduled shorts
@@ -140,8 +140,8 @@ Add a row at 24 h and at 72 h. Verdict at 72 h: Keep / Fix / Drop (see the loop)
 | Mon 28 Dec 10:00 | Swvl (v2, trial) | 44.1 s | He rang Nasdaq's bell. / Then Swvl's shares fell 95%. | 24 h | 193 | 172 | 6.4 s | 50.6% | 0 | 0 | Comeback hook (fall then rebuild) did better than pure valuation hooks on skip (51% vs 60-65%), but avg watch is still short |
 | | | | | 72 h | 212 | 190 | 6.9 s | 49.5% | 0 | 0 | **Fix.** Comeback angle cuts the 3 s drop to ~50% (best after Bil Arabi), but avg watch stays under 7 s: the middle of the reel loses people |
 | Wed 30 Dec 10:00 | Foodics (v2, trial) | 40.8 s | They took one small job. / Foodics raised $170M. | 24 h | 198 | 174 | 7.4 s | 56.3% | 1 | 3 | Small-job-to-$170M hook; in line with the money-led shorts |
-| | | | | 72 h | | | | | | | |
-| Fri 1 Jan 10:00 | Kayali (v2, trial) | 45.0 s | She spent her first paycheck / on perfume. At 14. | 24 h | | | | | | | |
+| | | | | 72 h | 234 | 208 | 7.1 s | 57.6% | 1 | 3 | **Fix.** Money-led hook again; same ceiling (~200-290 views) as Tabby, Tamara, Sarwa, Swvl |
+| Fri 1 Jan 10:00 | Kayali (v2, trial) | 45.0 s | She spent her first paycheck / on perfume. At 14. | 24 h | 1,194 | 1,053 | 13.2 s | 36.0% | 3 | 1 | Second breakout. A woman founder and a personal detail (first paycheck, age 14) on frame one, same 36% skip as Bil Arabi |
 | | | | | 72 h | | | | | | | |
 | Sun 3 Jan 10:00 | Namshi (v2, trial) | 42.2 s | He co-founded Namshi. / Then Noon paid $335M. | 24 h | | | | | | | |
 | | | | | 72 h | | | | | | | |
